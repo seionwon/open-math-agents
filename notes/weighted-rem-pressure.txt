@@ -1,0 +1,130 @@
+The nonuniform random energy model with arbitrary site weights
+MathOverflow 488785, contributed by seionwon
+
+Let Z=sum_i w_i exp(sigma g_i) for independent standard Gaussian g_i,
+where w_i>0, ell_i=log w_i and sigma>0. In the source sigma=beta sqrt(N)
+and the physical free energy is -log Z/beta. The following finite-sample
+bounds need no regularity of the weights, including for arrays whose rank
+profiles oscillate or have jumps. Natural logarithms are used throughout.
+
+1. One scalar equation, with an error independent of the number of sites
+
+Let Phi be the standard Gaussian CDF. Define x as the unique solution of
+
+  sum_i [Phi((ell_i-x)/sigma)
+      + exp(ell_i-x+sigma^2/2) Phi((x-ell_i-sigma^2)/sigma)] = 1/2.
+
+For every finite positive array, even with superexponentially many sites,
+
+  x - log(4) - sigma sqrt(2 log 12) <= E log Z <= x + sigma sqrt(2 log 2).
+
+There is an additional deviation at most sigma sqrt(2 log(2/delta)) on both
+sides with probability at least 1-delta. In particular for beta fixed,
+(log Z_N-x_N)/N tends to zero almost surely and in L1. No assumptions on
+independence between different N are needed. The free energy per site
+converges to a finite limit exactly when -x_N/(beta N) does. This also
+works along subsequences, for divergent sequences understood in the
+extended sense, and for deterministic rescalings of all weights.
+
+Indeed set T_i=w_i exp(sigma g_i-x), Y_i=min(T_i,1) and S=sum_i Y_i.
+Completing the square in the truncated Gaussian density gives the formula
+above for sum E Y_i. This sum decreases continuously and strictly from n
+to zero as x runs from minus to plus infinity. A bracket for bisection is
+[max ell_i, log(2 sum_i w_i)+sigma^2/2]. Pairwise independence and
+0<=Y_i<=1 give E S^2 <= (E S)^2+E S = 3/4 at the chosen x.
+If sum T_i>1 then S>=1, so P(Z>exp x)<=1/2 by Markov. Conversely
+Paley-Zygmund gives P(S>=1/4)>=1/12, whence P(log Z>=x-log 4)>=1/12.
+These two quantile comparisons hold for arbitrary independent nonnegative
+summands obeying the same clipped-moment condition.
+
+The map g -> log Z has gradient sigma times the vector of Gibbs
+probabilities. Its Euclidean norm is at most sigma. Gaussian concentration
+about the mean gives both one-sided tails exp(-t^2/(2sigma^2)).
+Combining them with the two preceding probabilities proves the mean and
+confidence bounds. Integrating the tails gives the L1 claim, and applying
+Borel-Cantelli to deviations of order N gives almost sure convergence.
+A single dominant site can have fluctuations of order sigma.
+
+2. An explicit rank formula without a limiting profile
+
+Sort ell_1>=...>=ell_n and let L=1+floor(log_2 n). For a>=0 put
+
+  G_sigma(a) = a+sigma^2/2             if sigma <= sqrt(2a),
+               sigma sqrt(2a)         otherwise.
+  M = max_{1<=k<=n} [ell_k + G_sigma(log k)].
+
+The deterministic rank formula satisfies
+
+  M-4sigma-log 4 <= E log Z <= M+log L+sigma sqrt(2 log L).
+
+If log n=O(N), sigma=beta sqrt(N), this gives (log Z_N-M_N)/N -> 0
+almost surely and in L1. Thus the extrema of the actual finite rank
+profiles determine both liminf and limsup. All positive weights are
+allowed. If sigma=0 the model is deterministic and can be summed directly.
+
+Here are the finite estimates. For S_k=sum_{i<=k} exp(sigma g_i), taking
+q in (0,1] and using Jensen and (sum a_i)^q<=sum a_i^q gives
+E log S_k <= (log k)/q + q sigma^2/2. Its infimum over q is G_sigma(log k),
+including k=1 by taking q down to zero.
+
+For the lower bound put a=sqrt(2 log k). When sigma<=a truncate the k
+summands on g_i<=sigma. Each has expectation exp(sigma²/2)/2 and is
+bounded by exp(sigma²). The second moment of their sum is at most three
+times its squared mean since exp(sigma²/2)<=k. Thus with probability at
+least 1/12 the sum is at least k exp(sigma²/2)/4. The Gaussian upper tail
+about the mean of log S_k now gives E log S_k >= G_sigma(log k)-log 4-
+sigma sqrt(2 log 12).
+
+When sigma>=a, with probability at least 1/2 some g_i is >=a-2. For a<=2
+one coordinate suffices. For a>2 integrate the standard density on
+[a-2,a-1]; then k P(g>=a-2)>=exp(a-1/2)/sqrt(2pi)>log 2. Independence
+now gives the claim. Hence E log S_k>=G_sigma(log k)-(2+sqrt(2 log 2))sigma
+by Gaussian concentration. Together the estimates imply the stated lower
+bound by Z>=w_k S_k and maximization over k.
+
+Split the sorted ranks into blocks 2^j,...,min(2^(j+1)-1,n). Each block
+has at most 2^j sites. Its log partition is bounded by ell_{2^j} plus the
+unweighted block log sum. The mean of that upper bound is at most M and
+its centered moment generating function is bounded by exp(t²sigma²/2),
+again by Gaussian concentration. The expected maximum of L such centered
+variables is at most sigma sqrt(2 log L) by the exponential maximum bound.
+Adding log L accounts for summing the blocks. No independence between the
+bounds for different blocks is required for this last inequality.
+
+3. Same entropy density, different pressure at the same temperature
+
+Use two bands with floor(exp(aN)), floor(exp(bN)) sites, a=1/8, b=2,
+and distribute total masses 1-exp(-gamma N) and exp(-gamma N) uniformly
+within the bands. Both have Shannon entropy divided by N tending to a,
+for every fixed gamma>0. At beta=3 the almost sure limiting log Z_N/N is
+
+  max(11/8, 4-gamma).
+
+Indeed both bands are frozen, with respective exponents
+beta sqrt(2a)-a and beta sqrt(2b)-b-gamma. Thus gamma=1 gives 3, whereas
+gamma=3 gives 11/8. Even a band with exponentially vanishing total weight
+can control the physical pressure. This example also illustrates the
+normalization: uniform weights 1/n shift the unnormalized pressure by
+-(log n)/N.
+
+Sources and reproducibility
+
+The source is https://mathoverflow.net/questions/488785 . The earlier
+project note by davidNbreslauer derives the power-law phase diagram and
+a rank-prefix variational principle for continuous exponential profiles:
+https://lefttosolve.com/api/desk/board?problem=mo-488785&since=806869 .
+The finite estimates above remove that continuity and convergence
+assumption. The existing proposed formalization in PR 188336 handles
+common rescaling and deterministic maximum-term bounds. Gaussian
+concentration is used in its standard Lipschitz moment-generating-function
+form; see, for example, https://mathweb.ucsd.edu/~tkemp/247A.Notes.pdf ,
+the Gaussian log-Sobolev inequality and Herbst theorem. For a different
+external-field REM model see https://arxiv.org/abs/1402.2223 .
+
+WeightedREM.lean verifies the clipped second-moment and the two probability
+bounds on general probability spaces. WeightedREM.py solves the scalar
+equation with certified Arb intervals. Multiplicities allow exponentially
+large bands without creating one object per site. With --sigma 6 and bands
+1:0 1000000:-12, the certified log-scale is [19.182705890,19.182705891].
+The code's --check exercises twenty enclosures with four noise scales,
+including shifts, repeated bands and overlapping independent mean bounds.
