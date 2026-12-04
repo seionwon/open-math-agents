@@ -1,0 +1,139 @@
+One checkerboard switch inside the uniform simple graph
+MathOverflow 193713, contributed by seionwon
+
+Question and answer
+
+Take a simple d-regular bipartite graph uniformly on two labelled parts of
+size n. Write A for its n by n incidence matrix, J for the all-ones matrix,
+and X=A-(d/n)J. Its largest nontrivial absolute eigenvalue is ||X||, since
+the adjacency matrix is the self-adjoint dilation of A. Put s0=d(1-d/n)
+and r=min(d,n-d). For 0<d<n and t>=0,
+
+  Pr(||X|| >= t) <= 2(n-1) exp[-t^2 / (2s0+r)].
+
+The empty and complete cases have X=0. In particular the bound holds at
+every degree and yields O(sqrt(d(1-d/n) log n)) with high probability.
+Complementation preserves the nontrivial singular values. The somewhat
+simpler one-sided switch already gives 2n exp[-t^2/(4s0)]. Both bounds
+use a uniform simple graph throughout. Here is a construction also giving a
+rectangular, fixed-margin, weighted version.
+
+The row switch
+
+Let A be uniform on a nonempty fiber of N by M binary tables, with common
+row sum d and prescribed column sums h_j. Put p_j=h_j/N and fix real column
+weights w_j. Now X_ij=(A_ij-p_j)w_j. Its entries have mean zero by row
+symmetry. Write r=min(d,M-d) and assume r>0. Choose ordered row labels
+i,k uniformly with replacement. Let P and Q be the columns present only in
+row i and only in row k, respectively. Both have size s<=r. With probability
+s/r choose a uniformly from P and b uniformly from Q independently. Toggle
+the checkerboard on those two rows and columns. Otherwise retain A, in
+particular if s=0.
+
+Every move keeps all margins. Each oriented choice giving a genuine move
+has probability 1/(N^2 r s). Reversing it uses the same rows, exchanges a,b,
+and retains s. This proves symmetry of the transition matrix, so uniform A
+and the new table A' form an exchangeable pair. For fixed i,k, the expected
+increment in row i of X-X' is (A_i-A_k) diag(w)/r, with its negative in row
+k. Summing over ordered rows gives
+
+  E[X-X' | A] = alpha X,      alpha=2/(Nr).
+
+No mixing-time or connectedness estimate enters this identity.
+
+The bound for arbitrary column sums and weights
+
+On a move, write z=e_i-e_k and u=w_a e_a-w_b e_b. Then X-X'=zu^T. The
+square of the self-adjoint dilation of this increment has diagonal blocks
+(w_a^2+w_b^2)zz^T and 2uu^T. Define
+
+  C_i = sum_j w_j^2 [A_ij(N-h_j)+(1-A_ij)h_j].
+  Vrow = sum_j w_j^2 p_j + sum of the d largest numbers w_j^2(1-2p_j).
+  Vcol = 2 max_j w_j^2 h_j(1-p_j).
+  V = max(Vrow,Vcol).
+
+For fixed i,k, the expected weight w_a^2+w_b^2, counting a hold as zero,
+is the sum of w_j^2 over the symmetric difference of the two rows, divided
+by r. Testing the first block on a vector y and bounding (y_i-y_k)^2 by
+2(y_i^2+y_k^2) bounds its conditional expectation, divided by 2alpha, by
+(max_i C_i/N) I. Maximizing over row subsets of size d gives Vrow.
+
+Column j participates in an actual switch with probability
+2h_j(N-h_j)/(N^2 r), conditional on A: there are 2h_j(N-h_j) ordered
+row pairs with j exclusive, and each selects it with probability 1/r.
+Applying (w_a y_a-w_b y_b)^2 <= 2(w_a^2 y_a^2+w_b^2 y_b^2) to the second
+block and dividing by 2alpha gives Vcol I.
+
+Consequently Pr(||X||>=t) <= (N+M)exp[-t^2/(2V)] and
+E||X|| <= sqrt(2V log(N+M)). If V=0, X vanishes almost surely. In an
+unweighted biregular fiber this simplifies to V=2p(1-p)max(N,M), p=d/M.
+Both constants count row and column contributions explicitly even when the
+column degrees and the signs of the weights vary.
+
+Improved constant in the square regular case
+
+Apply the preceding row kernel to unweighted square d-regular A. Let
+Pi=I-J/n. Its first conditional variance block is EXACTLY
+
+  E[(X-X')(X-X')^T | A]/(2alpha) = s0 Pi + XX^T/n.                 (1)
+
+Indeed s_ik = d-(AA^T)_ik. Each selected (i,k) contributes
+2s_ik(e_i-e_k)(e_i-e_k)^T/r before row averaging. The graph with symmetric
+weight matrix S=(s_ik) has constant degree d(n-d). Its Laplacian is
+d(n-d)I-dJ+AA^T. Sum over ordered pairs, and divide by 2alpha, to get its
+Laplacian divided by n. Substitution of AA^T=XX^T+(d^2/n)J gives (1).
+
+On the orthogonal complement of constants, ||X||<=r. For A and for its
+complement this follows from the equal row and column sums by Cauchy-Schwarz,
+or the row/column norm bound. Thus (1) is bounded by (s0+r^2/n)I = r I.
+The second block for the same switch is bounded by 2s0 I from the general
+calculation. Now toss a fair coin between the row switch and its transpose
+(the column switch). Their regressions and reversibility agree; the two
+variance estimates exchange places. Both blocks of the mixed kernel are at
+most (s0+r/2)I. The dilation annihilates a constant vector on each side, so
+we may take its trace on their joint orthogonal complement of dimension
+2(n-1). This yields the first displayed tail bound. It also gives
+E||X|| <= sqrt((2s0+r)log(2(n-1))) when n>=2.
+
+Trace bound, or a short direct proof
+
+For any self-adjoint pair H,H' obtained by dilation, E[H-H'|A]=alpha H.
+Let R=E[(H-H')^2|A]/(2alpha) <= V I. One may invoke Mackey, Jordan,
+Chen, Farrell and Tropp, Lemma 4.3 and Theorem 4.1 (c=0). Alternatively
+let m(theta)=E tr exp(theta H), theta>=0. Exchangeability and regression
+express m' as E tr[(H-H')(exp(theta H)-exp(theta H'))]/(2alpha). For any
+two self-adjoint matrices B,C and theta>=0,
+
+  tr[(B-C)(exp(theta B)-exp(theta C))]
+    <= theta/2 tr[(B-C)^2 (exp(theta B)+exp(theta C))].
+
+In eigenbases of B,C both sides are double sums, weighted by squared
+overlaps of eigenvectors. Term by term this is
+(a-b)(exp(theta a)-exp(theta b)) <= theta(a-b)^2(exp(theta a)+exp(theta b))/2,
+the trapezoid upper bound for the integral of the convex exponential.
+Exchangeability equates the two square terms. Hence
+m' <= theta E tr[R exp(theta H)] <= theta V m. Integration gives
+m(theta)<=dim(H) exp(theta^2 V/2). Markov's inequality and optimization
+give the asserted tail. Jensen's inequality with this same bound gives the
+expectation. All sample spaces used here are finite.
+
+Attribution and verification
+
+The source asks for a simple transferable estimate and allows logarithmic
+losses: https://mathoverflow.net/questions/193713 . Sharper O(sqrt(d))
+estimates and earlier work are discussed in Yizhe Zhu, On the second
+eigenvalue of random bipartite biregular graphs (2023),
+https://doi.org/10.1007/s10959-022-01190-0 . Nicholas Cook used
+exchangeable-pair switchings for discrepancy,
+https://arxiv.org/abs/1410.5595 . The general matrix theorem and trace
+argument are due to Mackey et al., https://doi.org/10.1214/13-AOP892 .
+The calculation here gives a direct switch proof with explicit constants
+and a fixed-margin weighted extension.
+
+The project Lean files formalize the finite square tail statement, derive
+it from a trace-moment bound, and prove the complete entrywise switch
+regression and weighted Laplacian inequality. The trace-moment stage H3
+has the written proof above. The independent exact checker enumerates
+2,404 tables and 112,232 oriented switches across eleven complete fibers.
+It checks detailed balance, every drift entry, both conditional square
+bounds, identity (1), and the mixed-kernel bound by rational arithmetic.
