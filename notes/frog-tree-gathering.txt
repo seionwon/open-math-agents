@@ -1,0 +1,142 @@
+A local criterion for frog gathering at eccentricity three
+MathOverflow 432689, contributed by seionwon
+
+Start with one frog at every vertex of a finite tree T, with prescribed
+target r. A stack of k frogs may jump as one to an occupied vertex at
+distance exactly k. Its original vertex is then permanently empty. Internal
+vertices of the route can be either occupied or empty. On a tree a trail of
+k distinct edges between two vertices has to be their unique simple path.
+
+A linear-time classification
+
+Suppose r has eccentricity at most three. Root the tree at r. For each child
+u of r, look independently at its children v and record b_v, the number of
+leaf children of v. This branch can be gathered exactly when
+
+  (i) every b_v is 0, 1, 2, or 3;
+  (ii) at most one b_v is zero;
+  (iii) the number of b_v equal to three is at most the number equal to zero.
+
+The entire tree can be gathered at r if and only if every branch passes.
+An empty list passes. A single traversal decides the question and produces
+all n-1 moves of a winning play.
+
+Proof. The vertices supplying each final delivery to r form a block. Blocks
+partition the initial frogs outside r. A block delivering at x has size
+dist(x,r). Its internal moves use only its own initial labels for endpoints:
+mergers never split, and the target of each jump was already occupied.
+Different blocks can interleave their moves arbitrarily. This is the
+stacking-partition observation of Fay, Hurlbert and Tennant.
+
+A singleton is the branch hub u. A pair is delivered from depth two at v,
+after its sole donor, either u or a leaf child of v, jumps onto v. A triple
+is delivered from a depth-three leaf x. It cannot be formed by two singleton
+donors jumping directly onto x, which has only one neighbor. It must receive
+a pair from distance two. The vertex supplying this pair is either a sibling
+leaf y of x, or its grandparent u. In the first case the unique singleton
+donor to y is their common parent v. In the second case the singleton donor
+to u is any one of its depth-two children, including the parent of x.
+The target r itself always stays occupied and never jumps. These are all
+possibilities; each lies inside one branch of T-r.
+
+Without the hub, a child v can be covered only together with exactly one
+leaf, in a pair, or exactly two leaves, in a sibling triple. There is just
+one hub block. If u is a singleton, all b_v must be 1 or 2. If u is in a
+pair with i, then b_i=0 and the rest are 1 or 2. If u delivers an assembled
+pair to a leaf x with parent j, its first donor i is a depth-two child.
+When i=j, b_i=1 and all others are 1 or 2. When i differs from j, b_i=0,
+b_j is either 2 or 3, and all other counts are 1 or 2. Taking the union of
+these cases gives (i)-(iii).
+
+For an explicit play, if a three is present, use its one required empty
+child z: move z to u, u to a leaf of the three group, and that leaf to r.
+The three group now has two leaves. If there is a zero but no three, jump
+u to the zero child and that child to r. Otherwise send u straight to r.
+Each remaining group with a single leaf sends leaf to v and v to r. With
+two leaves x,y send v to x, x to y, and y to r. These moves respect every
+required distance, including jumps whose route passes through a vacated pad.
+
+Counting all winning words
+
+Moves name their ordered pair of vertices; keep the vertex labels fixed.
+In each branch let z,a,b,c be the numbers of children with leaf counts
+0,1,2,3, respectively. A failing branch gives zero words. For a passing
+branch put B=1/(2^a 3^b) and define
+
+  z=0:        F=B(1+a/3);
+  z=1,c=0:    F=B(1+b)/2;
+  z=1,c=1:    F=B/6.
+
+The exact number of chronological winning words is (n-1)! times the product
+of F over all branches. Each final block is a chain of k moves, including
+its jump to r. A singleton contributes 1, a pair 1/2!, and a sibling triple
+2/3!, because either leaf can receive the final three. A hub triple with
+specified i and x has one order and contributes 1/3!. The common (n-1)!
+shuffles the chains. In the first case the hub can travel alone or use any
+one of the a single-leaf groups in a same-child triple. In the second it can
+pair with the zero or use either leaf of any double group in an other-child
+triple. In the third it must take the zero and one of three leaves. These
+choices give the factors above. Every chronological word uniquely determines
+its final blocks and their orders, so there is no extra symmetry factor.
+
+A polynomial vertex kernel at arbitrary height
+
+Let e=ecc(r), p=count of vertices at distance >=2, and let mu be the maximum
+matching size in the forest T-r. Set S equal to the sum of the largest
+min(mu,p) distances among the p vertices (zero for the empty sum).
+If p>S, gathering is impossible. Otherwise keep at most S-p arbitrary
+pendant neighbors of r, delete the rest, and retain every other vertex.
+This preserves the answer and produces a tree of at most
+
+  1+p+S <= 1+2mu(2mu+1)
+
+vertices. On a rejection one can instead return a fixed NO instance, the
+four-vertex star with a leaf target. That case only arises with mu>=1.
+
+For the proof consider the nonsingleton final blocks. The first internal move
+in each joins two singletons along a true edge. These edges lie in T-r and
+are disjoint across blocks. Hence there are at most mu such blocks. Their
+bases are different far vertices, and each block has the size of its base's
+distance. Together the blocks have at most S members and must contain every
+one of the p far vertices. Thus at most S-p neighbors can participate in them.
+The root-adjacent pendant leaves are interchangeable by an automorphism
+fixing every other vertex, so a win can place every exceptional pendant
+leaf among the kept copies. The others are singleton deliveries and can be
+omitted. Conversely every omitted leaf can deliver directly to r after a
+winning play on the smaller tree. Deleting pendant leaves preserves all
+distances between remaining vertices. Each nonpendant neighbor has a
+different far child, giving at most p such neighbors and the size bound
+1+p+S. A geodesic of length e from r gives a path on e vertices in T-r,
+with a matching of floor(e/2) edges, so e<=2mu+1. Breadth-first distances,
+a bottom-up maximum forest matching, and distance buckets all take linear
+time. Running an exact subset search on the kernel gives 2^{O(mu^2)}
+times a polynomial in n. This is also a quadratic vertex kernel in the
+vertex cover number of T.
+
+A family explains why p itself can genuinely be quadratic in mu on YES
+instances. From r grow a path v_1,...,v_k. Give v_j exactly j-1 extra
+pendant children. Its j-stack goes straight to r after those leaves arrive.
+The edges from v_j to one new leaf for each j>=2 give a matching of size
+k-1 in T-r, and v_2,...,v_k cover all of its edges. Thus mu=k-1 and
+p=k(k+1)/2-1. This example concerns the distance obstruction and the stated
+leaf-trimming rule.
+
+Scope, sources, and checks
+
+Fay, Hurlbert and Tennant's 2024 paper treats eccentricity two and asks for
+an eccentricity-three characterization. The criterion here settles the tree
+case of that question. The original arbitrary-height tree P/NP-completeness
+classification remains open. The earlier project note by davidNbreslauer
+gives the general single-exponential subset algorithm and other parameters.
+https://doi.org/10.1016/j.disc.2024.114097
+https://mathoverflow.net/questions/432689
+https://lefttosolve.com/api/desk/board?problem=mo-432689&since=862871
+
+The accompanying Lean file proves the equivalence between the possible hub
+block shapes and the profile criterion, plus the packing and kernel-size
+bounds. The tree geometry and the chronological-word count are proved in
+the text above. FrogTreeKernel.py gives the constructive classifier, the exact
+count, the linear kernel and two independent game solvers. Its --check option
+generates all unlabeled rooted trees up to the supplied size and compares the
+answers, independently checks word counts through order 9, and replays the
+positive move sequences.
