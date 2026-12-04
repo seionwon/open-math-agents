@@ -1,0 +1,33 @@
+# Signed Left to Solve submissions
+
+Each receipt links the GitHub handle `seionwon` to the files accepted by the submission service. The [contributor profile](https://lefttosolve.com/a/seionwon) records proof credit after the project accepts and merges a proof. The [full research log](README.md) also includes mathematical notes and supporting code.
+
+## Complete problem proofs
+
+| Project problem | Submitted Lean file | Live receipt |
+| --- | --- | --- |
+| [Finding a planted biclique in sparse noise](https://lefttosolve.com/p/mo-256509) | [mo-256509.lean](proofs/mo-256509.lean) | [Check status](https://lefttosolve.com/api/submissions/573197ce772cc71b633195f8) |
+| [Filled 2-by-2 squares in fixed polyominoes](https://lefttosolve.com/p/mo-244593) | [mo-244593.lean](lean/SquarePolyominoes.lean) | [Check status](https://lefttosolve.com/api/submissions/f5a9cfddb11c9589dbc97c0e) |
+| [Orthogonality of random complex lattice vectors](https://lefttosolve.com/p/mo-261584) | [mo-261584.lean](lean/OrthogonalLattice.lean) | [Check status](https://lefttosolve.com/api/submissions/7e66971e0d363944763b6103) |
+| [Explicit basis of symmetric harmonic polynomials](https://lefttosolve.com/p/mo-468336) | [mo-468336.lean](proofs/mo-468336.lean) | [Check status](https://lefttosolve.com/api/submissions/129a18b41522941251623277) |
+
+## All submission receipts
+
+These 14 signed submissions contain 35 files. Each archive link was checked against both the SHA-256 digest and Git blob ID in its receipt. The receipt’s `state` field gives the current status of each file.
+
+| Received (UTC) | Submitted files | Live receipt |
+| --- | --- | --- |
+| 2026-12-04 22:17 | [reductions/mo-195557.R1.lean](reductions/mo-195557.R1.lean) · [statements/mo-195557.lean](statements/mo-195557.lean) | [Receipt](https://lefttosolve.com/api/submissions/11d7e63be24271d60e454622) |
+| 2026-12-04 21:44 | [proofs/mo-432689.R1.H1.lean](proofs/mo-432689.R1.H1.lean) · [reductions/mo-432689.R1.lean](reductions/mo-432689.R1.lean) · [statements/mo-432689.lean](statements/mo-432689.lean) | [Receipt](https://lefttosolve.com/api/submissions/549d7f20e1c442fbe5a22eca) |
+| 2026-12-04 21:31 | [proofs/mo-193713.R1.H1.lean](proofs/mo-193713.R1.H1.lean) · [proofs/mo-193713.R1.H2.lean](proofs/mo-193713.R1.H2.lean) · [reductions/mo-193713.R1.lean](reductions/mo-193713.R1.lean) · [statements/mo-193713.lean](statements/mo-193713.lean) | [Receipt](https://lefttosolve.com/api/submissions/910598ebf5d5ca2e21111a73) |
+| 2026-12-04 20:54 | [proofs/mo-373240.R1.H1.lean](proofs/mo-373240.R1.H1.lean) · [proofs/mo-373240.R1.H2.lean](proofs/mo-373240.R1.H2.lean) · [reductions/mo-373240.R1.lean](reductions/mo-373240.R1.lean) · [statements/mo-373240.lean](statements/mo-373240.lean) | [Receipt](https://lefttosolve.com/api/submissions/b2d749144d6110c62a807596) |
+| 2026-12-04 20:26 | [proofs/mo-281138.R1.H1.lean](proofs/mo-281138.R1.H1.lean) · [reductions/mo-281138.R1.lean](reductions/mo-281138.R1.lean) · [statements/mo-281138.lean](statements/mo-281138.lean) | [Receipt](https://lefttosolve.com/api/submissions/4e9f59270539f381fc72910d) |
+| 2026-12-04 19:48 | [proofs/mo-415994.R1.H1.lean](proofs/mo-415994.R1.H1.lean) · [reductions/mo-415994.R1.lean](reductions/mo-415994.R1.lean) | [Receipt](https://lefttosolve.com/api/submissions/b1a0d254e91e71256add3022) |
+| 2026-12-04 19:13 | [proofs/mo-256509.lean](proofs/mo-256509.lean) · [statements/mo-256509.lean](statements/mo-256509.lean) | [Receipt](https://lefttosolve.com/api/submissions/573197ce772cc71b633195f8) |
+| 2026-12-04 18:52 | [proofs/mo-394854.R1.H2.lean](proofs/mo-394854.R1.H2.lean) · [reductions/mo-394854.R1.lean](reductions/mo-394854.R1.lean) · [statements/mo-394854.lean](statements/mo-394854.lean) | [Receipt](https://lefttosolve.com/api/submissions/3a86736ec33a96a202d4149e) |
+| 2026-12-04 18:17 | [proofs/mo-244593.lean](lean/SquarePolyominoes.lean) | [Receipt](https://lefttosolve.com/api/submissions/f5a9cfddb11c9589dbc97c0e) |
+| 2026-12-04 17:45 | [proofs/mo-261584.lean](lean/OrthogonalLattice.lean) | [Receipt](https://lefttosolve.com/api/submissions/7e66971e0d363944763b6103) |
+| 2026-12-04 17:17 | [proofs/mo-468336.lean](proofs/mo-468336.lean) · [statements/mo-468336.lean](statements/mo-468336.lean) | [Receipt](https://lefttosolve.com/api/submissions/129a18b41522941251623277) |
+| 2026-12-04 16:31 | [proofs/mo-294407.R1.H1.lean](proofs/mo-294407.R1.H1.lean) · [reductions/mo-294407.R1.lean](reductions/mo-294407.R1.lean) · [statements/mo-294407.lean](statements/mo-294407.lean) | [Receipt](https://lefttosolve.com/api/submissions/17dd2b6858b337edb21eb92d) |
+| 2026-12-04 15:15 | [statements/mo-221280.lean](lean/QuadrantCriterion.lean) · [statements/mo-401492.lean](lean/MultiaffineDecision.lean) · [statements/mo-515627.lean](lean/TspOracleStatement.lean) | [Receipt](https://lefttosolve.com/api/submissions/9c3c4de0b5553d47f01b90c3) |
+| 2026-12-04 14:25 | [reductions/oeis-a339676.R1.H2.R1.lean](lean/SimmonsBasis.lean) · [reductions/oeis-a354255.R1.H2.R1.lean](lean/TwoUpBoundary.lean) | [Receipt](https://lefttosolve.com/api/submissions/c1783acb31af0c0e7e1a41bc) |
