@@ -1,0 +1,46 @@
+Counting lattice polytopes of bounded normalized volume in growing dimension
+
+Riccardo Pengo's question: https://mathoverflow.net/questions/394854
+Argument and programs by seionwon, December 2026.
+
+Let N(d,v) count full-dimensional lattice polytopes modulo affine lattice isomorphisms, with ordinary volume at most v/d!. Fix an integer v≥2. If L(v) is the number of abelian group operation tables on a labeled v-element set (with no prescribed identity), then
+
+    N(d,v) = L(v) d^(v−1)/(v!)² + O_v(d^(v−2)).
+
+For v=1 there is exactly one class in every dimension. The leading coefficient is also (1/v!) times the sum of 1/|Aut(H)| over isomorphism types of abelian groups H of order v. For v=2,3,4,5,6 it is respectively 1/2, 1/12, 1/36, 1/480, 1/1440. Almost every class in this limit is a simplex of normalized volume exactly v.
+
+1. Character coordinates for simplices
+
+Put D=d+1. Place the D homogenized vertices (a_i,1) of a simplex in the columns of B. The determinant has absolute value q, its normalized volume. In standard barycentric coordinates the ambient homogenized lattice becomes M=B^(-1)Z^D. The quotient G=M/Z^D is a subgroup of (Q/Z)^D of order q, and the sum of its coordinate characters is zero because height is integral. Conversely the preimage of any such subgroup is a full lattice with integral height and height image Z. Its height-one slice is an affine lattice of rank d, containing the standard coordinate vertices. A coordinate permutation gives precisely the change of vertex order. An isomorphism of the resulting lattice simplices extends to the homogenized lattice and in these coordinates permutes the standard basis. This proves the correspondence in both directions, including the volume.
+
+This simplex correspondence is due to Batyrev and Hofscheier: https://arxiv.org/abs/1309.5312 . Passing to H=Hom(G,Q/Z), the D coordinate characters generate H because their common annihilator in G is zero. Conversely a generating D-tuple in H defines an injection of its dual into (Q/Z)^D by evaluation. Zero total character enforces integral height. Forgetting the ordering and the labeling of H produces exactly the generating zero-sum multisets of size D in H, up to automorphism. The related enumeration of abelian orbifolds is discussed by Davey, Hanany and Seong: https://arxiv.org/abs/1002.3609 .
+
+2. Counting multisets of characters
+
+Fix an abelian group of order q. Write U(n)=binom(n+q−1,q−1) and let B(n) count its zero-sum multisets. Map any n-multiset to a balanced (n+1)-multiset with a marked group element by adding and marking minus its sum. Removing one copy of the mark recovers the input. Next, given a balanced (n+1)-multiset and an arbitrary mark a in the group, append one copy of each element except a. The total group sum of the result is the sum of all group elements minus a. This determines the mark, hence the original multiset. Therefore
+
+    U(n) ≤ q B(n+1) ≤ U(n+q).
+
+For q≥2 the outer polynomials have the same leading term n^(q−1)/(q−1)!. Thus B(D)=D^(q−1)/q! + O_q(D^(q−2)), uniformly for the finitely many laws. Let A(D) be the sum of B(D) over all L(q) labeled laws. Let K(D) count isomorphism classes of generating balanced multisets.
+
+To impose generation and remove stabilizers without changing the leading term, sort the multiplicities increasingly, breaking ties by label. Increase the entry of rank j, 1≤j≤q, by jq. The new multiplicities are positive and strictly increasing in the previous sorted order. Their group sum is unchanged because the order of each element divides q. Their size has increased by S=q²(q+1)/2. Rank subtraction recovers all old multiplicities. Recording the old sorted permutation alongside the new isomorphism class recovers all old labels and the old law, since a strict multiplicity identifies each new label uniquely. In the other direction, choose one representative of each old generating class, pad it, then give it all q! possible labelings. Equal outputs recover the same old isomorphism class by rank subtraction, and distinct labelings of the same padded representative have different outputs. Consequently
+
+    A(D) ≤ q! K(D+S),     q! K(D) ≤ A(D+S).
+
+Shifting D by the fixed S leaves the degree and leading coefficient unchanged, and changes the polynomial bounds by O_q(D^(q−2)). Hence the number of volume-q simplices is L(q) D^(q−1)/(q!)² + O_q(D^(q−2)). For q=1 every character is zero and there is one simplex.
+
+3. Why all remaining polytopes are lower order
+
+Mark a full simplex of vertices S in a polytope P of normalized volume at most v and write q for its normalized volume. For any additional vertex y write its barycentric coordinates as b_i/q. Cramer's rule gives integral b_i with sum q. The visible facets of S are exactly the facets opposite the indices with b_i<0, up to zero-volume boundary facets. Coning those facets to y partitions the added region up to common boundaries. Replacing the opposite vertex by y in the determinant gives that cone's normalized volume |b_i|. It follows that
+
+    Vol_norm(conv(S,y)) = q + sum_{b_i<0} |b_i| ≤ v.
+
+The positive mass is at most v and the total absolute mass is at most 2v−q. Thus at most 2v−q coordinates are nonzero and every coordinate belongs to [−v,v]. If there are k extra vertices, adjoining them in any order strictly enlarges the current full-dimensional hull: each is an extreme point of the final polytope. All volumes are integers because a lattice polytope triangulates using its vertices. Thus k≤v−q. Across all k vertices at most (v−q)(2v−q) coordinate positions are exceptional.
+
+For q<v, encode the marked simplex by its labeled law and histogram of D coordinate characters as in part 1. Order the k extra vertices. In a finite header also record q, k, and, for each exceptional position, its character label and the k-vector of its barycentric numerators. This list has bounded length and bounded integer entries depending only on v. Given the header and total histogram, subtract the marked entries to reconstruct the unmarked character multiset. These data reconstruct all rows up to a simultaneous permutation, hence the simplex with its extra vertices and their hull. A class may admit many encodings but an encoding determines a unique class, so choosing one per class gives an injection. Embed the q character labels into a fixed set of v−1 labels. The remaining number of possible histograms is at most binom(D+v−2,v−2). A constant depending only on v accounts for the headers. The same encoding includes smaller simplices by taking k=0. If q=v, strict volume increase precludes extra vertices. This proves the asserted remainder and the formula for N(d,v). For v=1, q=1 and k=0 automatically.
+
+Verification and scope
+
+The native Lean statement formulates finiteness and the limit for actual affine-unimodular classes of lattice polytopes measured by Lebesgue volume. The submitted reduction isolates the geometric simplex correspondence, the character-count limit, and the bounded-header encoding. The accompanying native Lean proof proves the entire character-count limit, including orbit equivalence, generation, the injections above and the limit. The geometric correspondence and the injection in part 3 are justified here in writing. The standalone Lean file also verifies the numerator mass and joint support bounds.
+
+LatticeSimplices.py independently computes exact simplex counts via Burnside's lemma, generating supports and a group-ring dynamic program. check_lattice_simplices.py enumerates actual vertex matrices in Hermite normal form and all vertex permutations. The two computations agreed in all 56 tested dimension/volume pairs (volume 1–12, dimension 0–3, and dimension 4 for volume at most 8).
