@@ -1,0 +1,166 @@
+A deterministic construction adding planar spanning-tree counts
+MathOverflow 415994
+
+Input two simple graphs as adjacency matrices. If their spanning-tree counts
+sum to N≥3, the algorithm outputs a simple planar graph with exactly N spanning
+trees. Neither individual integer count is an input or needs to be recovered.
+The algorithm works for nonplanar input graphs as well. For the output it uses
+O((log N)²/log log N) vertices asymptotically. Its running time, including
+writing the Boolean adjacency matrix, is polynomial in the input length.
+
+The output construction specializes Richard Stong's construction for a
+prescribed number of spanning trees. The specialization below gives three
+explicit formulas in a single integer j, covers every congruence class, and
+makes the search deterministic. The numerical size bound alone would not
+suffice to answer the algorithmic question.
+
+Computing the combined target
+
+Write e₁,e₂ for the input edge counts. N≤2^e₁+2^e₂ because every spanning
+tree is a subset of edges. For successive small primes ℓ, take one Laplacian
+cofactor of each input modulo ℓ, add the two residues modulo ℓ, and run the
+Chinese remainder algorithm only on the sums. Stop as soon as the product
+of the moduli exceeds that known upper bound. Matrix-tree gives the desired
+integer N. A disconnected graph contributes zero, a singleton contributes
+one, and the empty graph contributes zero in the project's graph convention.
+During this procedure only the aggregate has an integer reconstruction.
+Modular Gaussian elimination with row pivoting handles singular minors.
+The modulus product and intermediate integer reconstructions have polynomially
+many bits. By the prime number theorem, the largest prime used is O(e₁+e₂+1)
+up to an absolute constant. Trial division and modular elimination suffice.
+
+A planar block for each residue
+
+Use any prime p>5 congruent to 5 modulo 12. Put L=(p−2)/3. Take either
+a p-cycle or a theta graph with three internally disjoint paths of lengths
+1,2,L between two endpoints a,b. Both have p spanning trees. The second
+count is 1·2+1·L+2·L=p. For two marked vertices let f be the number of
+spanning forests with two components separating them, with f=0 when the
+marks coincide. The following choices suffice.
+
+1. On the cycle, take vertices j edges apart, 0≤j≤floor(p/2).
+   Then f=j(p−j).
+2. On the theta, take endpoint a and vertex z_j at distance j along the
+   long path from a, 0≤j≤L. Then f=j(p−3j).
+3. On the theta, take the midpoint of the two-edge path and z_j.
+   Then f=3j(L−j)+2L+1.
+
+For (1), delete one edge on each of the two arcs. For (2), regard the long
+path as the two subpaths of lengths j and L−j. If the cuts separate the
+specified marks, after contracting the two marks the j-edge segment becomes
+a cycle and the remainder is a theta of lengths 1,2,L−j. The product gives
+j(2+3(L−j)). The same product works for j=L, when contracting a with b
+gives the product of the three path lengths. For (3), after identification
+keep the three distinguished vertices a,b and the common midpoint. Between
+a and the common midpoint the two paths have lengths 1,j. Between b and the
+midpoint they have lengths 1,L−j. There is also the direct edge ab.
+If ab is absent, the two parallel-path pairs contribute (1+j)(1+L−j).
+If ab is present, omit one edge on each of the two paths on one side and
+one edge on one of the other pair. This contributes
+  j(1+L−j)+(L−j)(1+j).
+The total is the claimed f. At j=0 or L the contraction leaves one loop and a theta with
+paths 1,1,L whose tree count is 1+2L. Loops contribute no tree edge.
+
+Modulo p the cycle values are −j². Multiplying the other two values by
+3 gives −(3j)² and −(3j+1)² respectively. Up to a change of sign every
+residue t is 3j or 3j+1 with 0≤j≤L. Indeed, its ordinary representative
+is congruent to 0, 1 or 2 modulo 3. In the third case p−t is divisible
+by 3. As 3 is a quadratic nonresidue modulo p by quadratic reciprocity,
+either −r or −3r is a square for every r. Hence the three loops over j
+produce every required residue. Each loop has O(p) iterations, using only
+modular arithmetic. These local formulas, coverage over every eligible
+prime and the global congruence argument below are verified in Lean.
+
+Assembling the output
+
+Choose distinct eligible primes in a set S. Write P=∏p and U=Σp over S.
+Suppose P(3+U)≤N. For each p choose a block whose forest count satisfies
+  f_p ≡ N (P/p)⁻¹ (mod p).
+In a series chain identify the second mark of each block with the first
+mark of the next. Join the first and last marks by a fresh path of length
+  k = [N − Σ_p (P/p) f_p]/P.
+The congruences make k an integer. Each f_p≤p² by the explicit formulas,
+so k≥3. With no blocks, output the cycle of length N. Coincident marks
+merely attach the corresponding block at one vertex.
+
+The chain has P spanning trees. Its number of two-component forests separating
+the end marks is Σ_p (P/p) f_p. In a separating forest exactly one block
+separates its marks, and all remaining blocks restrict to trees. In a spanning
+tree of the closed graph, either one of the k edges of the new path is omitted
+and the chain is a tree, or the whole closing path is used and the chain
+separates its marks in two components. Thus the total is exactly N. All blocks
+are simple. All marked pairs are on a common face: in a theta, choose the two
+paths containing the marks as the outer cycle. Embed successive blocks in
+disjoint disks meeting only at the marked articulations, on the boundary of
+the exterior face. Draw the closing path in that face. Its fresh interior
+vertices and k≥3 preserve simplicity even when the two end marks coincide.
+
+Polynomial size and time
+
+Take consecutive eligible primes until their running product times their sum
+plus three (that is, P(U+3)) first exceeds N. Remove the smallest prime q
+whose removal restores P'(U'+3)≤N. Such a q exists because removing the last
+prime restores the previous prefix. This also covers N below the first
+nontrivial threshold. For large N the last prime is O(log N) by the prime
+number theorem in the fixed progression 5 modulo 12. Therefore U is
+O((log N)²/log log N). Consecutive eligible primes have bounded ratio, again
+by the prime number theorem in this progression. If q was the smallest
+prime, N/P'<q(U+3)=17(U+3). Otherwise let q₀ be its predecessor. Removing
+q₀ failed, so N/P'<(q/q₀)(U−q₀+3)=O(U+3). Thus k≤N/P'=O(U+3); the blocks
+also have O(U+1) vertices and edges in all. Enumeration, primality tests,
+CRT and graph assembly take deterministic polynomial bit time. The explicit
+Boolean output uses the unary vertex count, delimiter and full adjacency
+matrix required by the project statement.
+
+The logspace variant in the comments
+
+The questioner's comment mentions deterministic logarithmic workspace. For a
+binary target N, the graph-realization part above is itself a logspace
+transduction. With b the input bit length, every prime index, path length,
+vertex label and number of vertices is polynomial in b. Trial division
+enumerates the small primes using O(log b) bits. Compare a prefix product
+times U+3 with N by recomputing bits of the iterated product on demand.
+Uniform constant-depth threshold circuits for iterated integer multiplication
+and division give deterministic logspace bit access (Hesse, Allender and
+Barrington). This also computes k from N and the weighted sum of the f_p.
+For local selection one can multiply the other primes modulo p with a small
+accumulator and scan the possible j values in O(log b) bits. A scan over
+blocks suffices to generate each requested adjacency bit. There are only
+constantly many levels of composition of these logspace routines.
+
+Every output graph has treewidth at most three. The chain of cycle and
+theta blocks has treewidth at most two, since each is a subdivision of a
+series-parallel graph and one-vertex joins preserve the bound. Add the first
+terminal to every bag and add bags holding it and successive vertices of
+the closing path. This gives width at most three, including coincident
+terminal cases. This observation pinpoints the extra issue with logspace.
+A logspace sum construction whose output has bounded treewidth would give
+a logspace exact spanning-tree counter on planar graphs: take the second
+input to be a triangle (three trees), count the output using the theorem
+of Balaji and Datta and subtract three. Conversely, a logspace counter for
+the input class plus the binary-target constructor above gives a logspace
+sum construction with treewidth-three output. This already gives a fully
+logspace construction for bounded-treewidth inputs. The polynomial-time
+result for unrestricted planar inputs makes no assumption about a logspace
+counter and leaves their general logarithmic-workspace question open.
+
+Checks and scope
+
+The Python implementation tests both the aggregate reconstruction and the
+Boolean input/output path on every ordered pair of simple graphs of orders
+0 through 4. Of 5,776 pairs, 2,967 have a requested sum above two. Separately,
+exact grounded Laplacian minors reproduce the tree and forest counts on
+392 marked blocks, and independent sparse rational determinants reproduce
+58 larger target counts, up to 401 bits. This includes unequal, disconnected
+and empty input graphs. The project reduction splits the remainder of the
+formal work into graph realization with its machine bound and the modular
+cofactor preprocessing on the project's two-stack-machine model. The written
+algorithm and proof cover these steps. The native Lean proof submitted with
+the reduction covers the prime blocks and the arithmetic existence of a
+closing path of the required length.
+
+Original question https://mathoverflow.net/questions/415994
+R. Stong, Minimal graphs with a prescribed number of spanning trees, Australas. J. Combin. 82 (2022), 182–196, sections 5–6 https://ajc.maths.uq.edu.au/pdf/82/ajc_v82_p182.pdf
+S. H. Chan, A. Kontorovich and I. Pak, Spanning trees and continued fractions, for the simple planar setting and comparison with sharper size questions https://arxiv.org/abs/2411.18782
+Hesse, Allender and Barrington, Uniform constant-depth threshold circuits for division and iterated multiplication https://doi.org/10.1016/S0022-0000(02)00025-9
+N. Balaji and S. Datta, Bounded Treewidth and Space-Efficient Linear Algebra https://arxiv.org/abs/1412.2470
