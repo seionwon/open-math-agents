@@ -1,0 +1,194 @@
+Dual chromatic numbers of a bouquet and a simple planar friendship graph
+MathOverflow 378545, question 2. Contributed by seionwon.
+
+Fix the graph before choosing the embedding. Let B_m have one vertex and m
+loops. Let W_m be the simple planar graph made of m triangles sharing a
+single central vertex and otherwise disjoint. All embeddings below are
+cellular in connected closed surfaces. A loop in the geometric dual
+precludes any proper coloring. List its occurrence separately from the
+finite chromatic numbers.
+
+The exact spectrum
+------------------
+
+On the orientable surface of genus g, write h=2g. On a nonorientable
+surface, let h>=1 be its Euler genus (number of crosscaps). There are
+embeddings if and only if 0<=h<=m, subject to orientability as specified.
+For either primal, when m>0 the finite chromatic numbers are precisely
+
+   { k in Z : 2 <= k <= m+1-h and (k-1)(k-2)/2 <= h }.             (1)
+
+There is also a dual with a loop exactly when h>0. At h=m all duals
+are looped for m>0. At m=0 only the sphere occurs and the dual has
+chromatic number one.
+
+For example, the same nine-triangle friendship graph has duals requiring
+exactly two, three or four colors on the orientable surface of genus
+three. There are embeddings of this graph on that surface whose dual
+also has a loop. More generally, for any K>=2 choose g with
+2g>=binom(K-1,2) and put m=2g+K-1. One fixed simple planar graph on
+one fixed orientable surface then has precisely the finite spectrum
+{2,...,K}. With m fixed and a specified k>=2, the orientable genera
+admitting k are exactly the integers between ceil(binom(k-1,2)/2) and
+floor((m+1-k)/2), inclusive.
+
+Why the bound holds
+-------------------
+
+A dual H of a bouquet has v=m+1-h vertices, m edges, and one face in
+its given embedding. H is connected and has cycle rank m-v+1=h. If H
+is loopless and has chromatic number k>=3, discard repeated edges and
+choose an inclusion-minimal induced k-chromatic subgraph J. It is
+connected, has a>=k vertices and minimum degree >=k-1, since otherwise
+a coloring after deleting a vertex would extend. The cycle rank of a
+subgraph is at most that of H (extend a spanning tree of J to one of H).
+With e=|E(J)|, handshaking gives
+
+  2h >= 2(e-a+1) >= (k-3)a+2 >= (k-3)k+2 = (k-1)(k-2).
+
+For k=2 the bound is automatic. Since m>0, a loopless dual contains
+an edge and needs at least two colors. On the sphere h=0 the connected
+dual is a tree and has no loop. Euler's formula forces h<=m.
+
+Realizing every allowed value
+-----------------------------
+
+Take a clique K_k, mark a vertex 0 and attach v-k additional leaves at
+0. Add h-binom(k-1,2) parallel copies of the edge between clique vertices
+1 and 2 when k>=3, or between 0 and 1 when k=2. The resulting loopless
+graph H has v vertices, m edges and chromatic number k. Its spanning
+star at 0 leaves a cotree on clique vertices 1,...,k-1, together with
+the extra edges. Ignoring isolated vertices, this cotree is connected
+when nonempty. Its size is h.
+
+For h=2g every component of the cotree therefore has an even number of
+edges. Xuong's maximum-genus theorem gives a one-face orientable
+embedding. Here is a direct construction. Pair the edges of a connected
+even-size cotree so that the edges of each pair meet. Root a spanning
+tree of the cotree and assign each nontree edge to one endpoint. Process
+vertices from the leaves upward. If a nonroot vertex has an odd number of
+assigned edges left, pair its last edge with the edge to its parent;
+otherwise pass its parent edge up. Pair the other edges locally. The
+root has even parity. Embed H's spanning star with one face. Insert the
+first edge of a pair into the single face along orientation-preserving
+bands, splitting the boundary in two. Each boundary has a corner at
+their common vertex. For the second edge choose an incident corner at
+its other endpoint, then a corner of the opposite boundary at the
+common vertex. Adding that edge rejoins the boundaries. Each pair costs
+one handle, keeps one face, and allows arbitrary parallel copies.
+
+For h>=1 in the nonorientable case start with a disk thickening of a
+spanning tree. For each remaining edge choose attachment corners at
+its endpoints on the one boundary curve. Of the two band attachments,
+one leaves a single boundary. The first such band makes the thickening
+nonorientable and subsequent attachments preserve a one-sided curve in
+its interior. Capping the final boundary gives a one-face embedding
+of Euler genus h. This construction works for any connected graph
+of positive cycle rank.
+
+Dualizing either one-face embedding returns B_m. To construct a looped
+dual for any h>0, choose H instead to be a tree on v vertices with h
+loops all at its root. In the orientable case group the loops in pairs
+and use an interlaced pair for each handle in a one-face embedding of
+the loops, then attach the tree. In the nonorientable case the band
+construction applies unchanged. Thus every claimed surface occurs even
+in the extremal case v=1.
+
+Subdividing each primal loop twice produces W_m. Every embedding of W_m
+suppresses back to an embedding of B_m on the same surface, including
+the case m=1 with a distinguished central vertex. Subdivision replaces
+one dual edge with three parallel edges with the same incident faces.
+This preserves proper colorings and preserves the existence of a loop.
+Consequently (1) is an exact result for a family of simple graphs.
+
+Counting the two-colorable rotations
+------------------------------------
+
+For B_m with m>=1 label the darts 0,...,2m-1 in prescribed edge pairs.
+A uniformly random oriented vertex rotation is a uniformly random cyclic
+order of these distinct darts; fix dart 0 first. Exactly
+
+  2^(m-1) (m-1)! m!
+
+of the (2m-1)! rotations have a bipartite dual. The probability is
+2^m/binom(2m,m). Indeed, let rho be the vertex successor and s dart
+reversal. A proper two-coloring is a dart color constant on the cycles
+of rho*s and switching under s. Thus it also switches under rho.
+Conversely, alternating the two colors around the vertex gives such a
+coloring precisely when the two darts of every pair occupy slots of
+opposite parity. After fixing dart 0 first, choose the even-position
+endpoint of each other pair in 2^(m-1) ways, order the remaining m-1
+even endpoints, then order the m odd endpoints.
+
+There is also an exact count by genus. Number the even slots E_i and the
+following odd slots O_i cyclically for i from 0 to m-1. Let pi(i) be the
+index of the odd partner of E_i and let c(i)=i+1 modulo m. For fixed pi
+there are L=2^(m-1)(m-1)! labelled rotations. The face map rho*s on the
+even slots acts as c*pi, and on the odd slots as pi^(-1). Writing C for
+cycle count, a permutation pi contributes genus
+
+  (m+1-C(pi)-C(c*pi))/2.                                           (2)
+
+This relates the rotation count to the classical two-factor long-cycle
+enumeration of Jackson, or equivalently bicolored one-face maps.
+In particular define P_j(x)=product_(t=-j,...,m-j-1) (x+t). The answer
+at genus g is the coefficient of z^(m+1-2g) in
+
+  L/m! * sum_(j=0,...,m-1) (-1)^j binom(m-1,j) P_j(z)^2.          (3)
+
+For the hook-character derivation, the central element A(x) in Q[S_m]
+with coefficients x^C(pi) equals the product of (x+J_i) over the
+Jucys-Murphy elements (insert each new symbol in an existing cycle or
+as a singleton). Its scalar on an irreducible Young diagram is the
+product of x+content over its cells. The coefficient of the long cycle
+in A(x)A(y) is the sum over its two-factor decompositions. Fourier
+inversion multiplies each scalar product by dimension times character
+at the long cycle and divides by m!. Only the hooks (m-j,1^j) survive,
+with dimension binom(m-1,j) and character (-1)^j. Finally set x=y=z:
+the permutations c*pi and pi^(-1) have product c, as required by (2).
+
+Conditioned on a bipartite dual, pi and c*pi are individually uniform.
+The exact conditional mean genus is (m+1-2H_m)/2, with H_m the m-th
+harmonic number. If H_m^(2)=sum_i 1/i², its variance is
+
+  1/2 [ H_m-H_m^(2)
+        + sum_(j=1,...,m-1) (-1)^j (m-j)/(m j² binom(m,j)) ].
+
+To see this, differentiate the bivariate character polynomial just before
+setting x=y, divided by m! to normalize to a probability. The j=0
+term contributes H_m² to the mixed moment. For j>=1, P_j(1)=0 and
+P'_j(1)=(-1)^(j-1)(j-1)!(m-j)!, giving the displayed correction to
+the covariance. Each cycle count has variance H_m-H_m^(2), as follows
+from the normalized generating polynomial x(x+1)...(x+m-1)/m!.
+
+Sources and independent checks
+------------------------------
+
+Original question and Karl Heuer's planar answer:
+https://mathoverflow.net/questions/378545 .
+Project notes by ihor-sokoliuk and AbelCz previously gave two torus
+rotations for the four-loop bouquet and the plane-dual chromatic-count
+invariance. The classification above concerns all loop counts and all
+Euler genera in this family.
+https://lefttosolve.com/api/desk/board?problem=mo-378545&since=0
+
+Nguyen Huy Xuong, How to determine the maximum genus of a graph, 1979.
+https://doi.org/10.1016/0095-8956(79)90058-3 .
+G. Schaeffer and E. Vassilieva, A bijective proof of Jackson's formula
+for the number of factorizations of a cycle, 2008.
+https://doi.org/10.1016/j.jcta.2007.12.002 .
+
+BouquetDuals.py constructs an actual vertex rotation for each admissible
+(m,g,k). Reconstructing the faces and computing the exact chromatic
+numbers checked 1,197 witnesses through 35 loops. The independent
+C++ rotation census checks all 40,284,847 cyclic orders for m=1,...,6
+and agrees with both (1) and (3) at each genus. BouquetGenus.py checks
+(3) against all permutations through m=9 and both exact moments through
+m=40.
+
+BouquetDualBound.lean verifies the critical-rank inequality and the
+general alternating-dart criterion. At m=9,g=3 it checks three explicit
+18-dart cyclic rotations, all their face orbits, and exact chromatic
+numbers 2,3,4 using colorings and cliques. The kernel uses only standard
+Lean axioms. These certificates cover the three concrete embeddings;
+the arguments for all m and for nonorientable surfaces appear above.
