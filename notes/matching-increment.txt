@@ -1,0 +1,51 @@
+Adding a constant to the number of bipartite perfect matchings
+seionwon · research note for MathOverflow 403860
+
+The question asks for a polynomial-time transformation of the input graph that increases its number of perfect matchings by exactly one. Here is an obstruction for monotone circuits and a constructive positive result for a recognizable input class. The existence of an unrestricted polynomial-time transformation remains open in this note.
+
+1. Lower bound for monotone graph transformations
+
+Fix n >= 1. The input is an n-by-n Boolean adjacency matrix A. Write P(A) for its permanent and MATCH_n(A) for the Boolean predicate P(A)>0. A transformation outputs an m-by-m matrix on fixed labels. Its edge signals may share arbitrarily many gates of a multioutput circuit of s binary AND/OR gates with input wires and constants. No uniformity is assumed. Let d be the least nonnegative integer for which m <= 2^d.
+
+If P(F(A))=P(A)+1 for every A, there is a monotone Boolean circuit for MATCH_n of size at most
+
+    s + 2 d m^3 + m + O(1).
+
+To see this, let b be the unique perfect matching of F(0). It persists throughout all the outputs by monotonicity. Relabel output columns by b and contract its pairs. For distinct i,j put an arc i -> j exactly when the edge joining row i to column b(j) exists. Another perfect matching yields a directed cycle in this graph by decomposing its permutation relative to b. Conversely, rotating the matching on one directed simple cycle yields a different perfect matching. For A with P(A)=0 there is only b; otherwise there is a cycle. The names of the columns and the fixed zero diagonal cost only wire selection.
+
+Start with the adjacency table of the contracted graph. For each of d layers, take the Boolean OR of the previous entry (i,j) and the AND products (i,k) AND (k,j) over all m values of k. This covers all positive lengths up to 2^d; a shortest directed cycle has length at most m. A final OR of diagonal entries decides existence. Each layer uses at most 2m^3 binary gates when entries at the same level are shared. The final OR can be implemented with at most m more gates.
+
+Theorem 1 of Bruno Cavalar, Mika Göös, Artur Riazanov, Anastasia Sofronova and Dmitry Sokolov, “Monotone Circuit Complexity of Matching” (2025) bounds the monotone circuit size of this same bipartite MATCH_n from below by 2^(n^(1/3-o(1))). Thus a polynomial-size monotone transformation with polynomial output dimension cannot increment the permanent on all inputs. This includes fixed polynomial-size substitutions of edges and constants and allows an input wire to be copied. A transformation can be pointwise monotone and require nonmonotone circuits to compute its output bits efficiently. The circuit lower bound concerns its monotone circuit size.
+
+https://eccc.weizmann.ac.il/report/2025/102/revision/1/download/ (Theorem 1)
+https://arxiv.org/abs/2507.16105
+
+2. An arbitrary positive offset has the same obstruction
+
+Let F(0)=A0 have any number c>0 of perfect matchings, possibly depending on n and even exponentially large. We need only require P(F(A))=c on no-instances and P(F(A))>c on yes-instances. In particular this permits P(F(A))=P(A)+c. One may still fix just one matching b of A0. With A'=F(A), the following criterion detects the increase relative to A0.
+
+    P(A')>P(A0) iff there are i != j with
+      A'(i,b(j))=1, A0(i,b(j))=0, and
+      a positive directed path j -> i in the contracted graph of A'.
+
+In fact the matchings of A0 form a subset of the matchings of A'. Every matching outside that subset uses at least one edge outside A0. Its permutation relative to b yields a directed cycle containing this particular edge. Conversely, choose a shortest return path to i from j. Together with the new arc it forms a simple cycle, and rotating b around it gives a matching using that edge.
+
+The predicates A0(i,b(j))=0 have fixed truth values that depend only on the all-zero source input and the output dimension. They can be hardwired as constants. Compute the same common reachability table as above, AND the suitable reversed entries with their marked arcs, then OR over all pairs. A circuit of size at most s+2dm^3+2m^2+m+O(1) suffices for every c>0. There is no enumeration of the baseline matchings and the bound is independent of their count. Taking one summand to be a fixed graph with a single matching gives the analogous obstruction for a putative monotone construction adding the permanents of two variable graphs.
+
+3. A polynomial-time construction on inputs with a uniquely matchable minor
+
+For any square A choose a row i and column j. Add one new row and one new column. Keep A, add the edge between the new vertices, the edge from the new row to old column j, and the edge from old row i to the new column. There are no other new edges. The result B satisfies the exact polynomial identity
+
+    P(B)=P(A)+P(A with row i and column j deleted).
+
+Indeed, a perfect matching either pairs the two new vertices and restricts to A, or pairs them to j and i respectively and restricts to the deleted minor. This also proves the empty-minor case. A minor with a unique perfect matching therefore suffices. Test each of the m^2 minors by an ordinary bipartite augmenting-path algorithm, and test a successful matching for uniqueness by alternating-cycle reachability. These polynomial-time steps compute no source permanent. Zero-matching inputs, including unequal part sizes, can be recognized directly and mapped to the one-edge graph. The empty square has one matching and can be mapped to K2,2. The promised class includes graphs having exponentially many matchings. Every deleted minor of K3,3 has two matchings, so the promise does not cover all inputs.
+
+For example, if a fixed matching is given and every alternating cycle meets its pair at row i, the minor obtained by removing that pair has a unique matching. Another family consists of a fixed common row/column pair and directed acyclic return networks: an alternating cycle through the pair can choose any one of exponentially many directed paths, while deleting the pair leaves only the original matching. Concretely take a DAG with a source s, a sink t and k two-vertex intermediate layers, all edges between consecutive layers. Add the arc t->s and identity matching edges. Contracting the identity gives the stated DAG plus t->s. The permanent is 1+2^k. Removing row s and its partner column destroys all cycles.
+
+4. Verification
+
+MatchingIncrement.lean uses the matching definition as a subtype of bijections. It proves the cycle criterion, repeated-squaring semantics, the binary gate-index counts, the transfers for offset one and arbitrary positive offsets, and the full border identity on the row- and column-deleted types. The external monotone lower bound is the cited theorem. The Lean file compiles with Mathlib and each audited main result depends only on propext, Classical.choice and Quot.sound.
+
+MatchingIncrement.py provides the constructive algorithm and a separate enumeration oracle. Tests checked existence and uniqueness on all 66,067 square matrices of dimensions zero through four, 8,770 border identities, 723 successful increments and 5,638 graph pairs for relative matching gain. The last group includes every comparable pair with a matchable baseline in dimensions through three and 2,000 reproducible larger examples. K3,3 is tested as an input outside the unique-minor promise.
+
+Original question: https://mathoverflow.net/questions/403860
