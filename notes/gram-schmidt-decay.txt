@@ -1,0 +1,65 @@
+A proportional-rank limit and variance for normalized anisotropic Gram–Schmidt
+
+Yaroslav Bulatov's question: https://mathoverflow.net/questions/427468 .
+Argument and reproducible calculation by seionwon, December 2026.
+
+Let D=diag(1,1/2,...,1/d). After k independent N(0,D) vectors, let Q project orthogonally off their span. Normalizing these earlier vectors does not change this projection. For an independent X=D^(1/2)g, set B=X'X, Z=X'QX, and R=Z/B. Thus R is the squared length of the (k+1)-st Gram–Schmidt residual in the question. Write H=∑_{j=1}^d 1/j. Suppose ρ_d=k/d stays in a compact subinterval of (0,1). Define c_d as the unique positive solution
+
+    ρ_d = c_d/(exp(c_d)−1).
+
+For every fixed p≥1 the random variables R and c_d/B, using the *same* fresh Gaussian vector, differ by O_p(d^(−1/4)) in L^p norm. Here the subscript on O means the constant may depend on p and the compact rank interval. In particular, with V_d=2∑_{j=1}^d 1/j²,
+
+    E R = c_d/H + c_d V_d/H³ + O(H^(−4)),
+    Var R = c_d² V_d/H⁴ + O(H^(−5)).
+
+If ρ_d→ρ, let c be the positive root for ρ. Under the coupling that uses the first d entries of one infinite independent standard Gaussian sequence for the fresh vector,
+
+    H²(R−c_d/H) → −c ∑_{j≥1}(g_j²−1)/j  in L².
+
+The limit has variance c²π²/3 and is non-Gaussian. Its unscaled centered series has third cumulant 8ζ(3). This proportional-stage result gives the first nonzero mean, the fluctuation scale, and a finite-dimension approximation. At k=d the residual is exactly zero. Results for fixed 0<ρ<1 do not assert uniformity all the way to the endpoints. The unique-root specification excludes the spurious zero root of exp(c)=1+c/ρ.
+
+1. Diagonal formula and rank identity
+
+Write g_j in R^k for the independent standard Gaussian row vectors of the first k samples before weighting, independently of the fresh g above. Put A=∑_{j=1}^d g_j g_j'/j, A_j=A−g_j g_j'/j, and s_j=g_j' A_j^(-1)g_j. For the dimensions in question all A_j are almost surely nonsingular. The rank-one inverse identity gives
+
+    Q_jj=j/(j+s_j),    k=∑_j s_j/(j+s_j),    T=tr(DQ)=∑_j 1/(j+s_j).
+
+For example (A_j+g_j g_j'/j)A_j^(-1)g_j=(1+s_j/j)g_j. Substitution in the projection diagonal proves the first identity, and taking traces gives the other two.
+
+2. The scalar parameter
+
+For any prescribed K there are constants depending on K and the compact rank interval such that outside an event of probability O(d^(−K)) all the following estimates hold simultaneously:
+
+    max_j ||A_j^(-1)|| ≤ C,    max_j |s_j−tr A^(-1)| ≤ C_K sqrt(d log d).
+
+For the first bound compare A_j with d^(-1) times an ordinary (d−1)-row standard Gaussian Gram matrix. The standard Gaussian least singular value bound, followed by a union bound over the deleted row, gives failure probability at most d exp(−c d). For the second bound, condition on A_j. A centered Gaussian quadratic form with coefficient matrix A_j^(-1) has tails at scale C(sqrt(d u)+u) with probability at most 2 exp(−u), by diagonalization and the chi-square moment generating function. Set u=(K+3)log d and take a union bound. Finally A_j^(-1)−A^(-1) is positive semidefinite of rank at most one and dominated by A_j^(-1), so the traces differ by at most C.
+
+Set a=tr A^(-1)/d, δ=C_K sqrt(log d/d). The rank identity monotonicity bounds ρ_d between the two sums d^(-1)∑ x/(j/d+x) evaluated at x=max(0,a−δ) and x=a+δ. For x>0 each differs by at most 1/d from
+
+    F(x)=∫_0^1 x/(u+x) du = x log(1+1/x).
+
+The error follows from the left and right rectangles for a decreasing function bounded by one. Also F(0)=0. F increases from 0 to 1 with derivative log(1+1/x)−1/(x+1)>0. The values of τ_d=F^(-1)(ρ_d) lie in a compact positive interval. The squeeze first confines a to such an interval, then the lower bound on F' there gives |a−τ_d|=O(δ+1/d). Thus s_j/d=τ_d+O(δ) uniformly. Apply the same integral comparison to 1/(u+τ_d), whose derivative is uniformly bounded on this parameter interval. The trace identity yields
+
+    T=log(1+1/τ_d)+O(δ)=c_d+O(δ),
+
+because c_d=log(1+1/τ_d) and ρ_d=τ_d c_d. This derivation applies with k directly proportional to d. Dereziński, Liang, Liao and Mahoney identified the corresponding implicit parameter for sketched residual projections; their stable-rank condition does not cover these stages because here the stable rank is H. https://arxiv.org/abs/2006.10653 . The singular value inequality used above is, for instance, Corollary 5.35 of Vershynin, https://arxiv.org/abs/1011.3027 .
+
+3. Why the fresh vector's denominator gives the leading fluctuations
+
+On the same good sketch event M=D^(1/2)QD^(1/2) is positive semidefinite, dominated by D, with trace T=O(1) and M_jj=1/(j+s_j)=O(1/d). Split the coordinates at m=floor(sqrt d). The upper block has operator norm at most its trace O(m/d). The lower block has norm at most 1/(m+1) by M≤D. Positivity bounds each full quadratic form by the square of the sum of the square roots of its two diagonal-block forms. Cauchy–Schwarz hence bounds ||M|| by the sum of the two block norms, O(d^(−1/2)). It follows that tr(M²)≤||M|| tr(M)=O(d^(−1/2)).
+
+Conditionally on the sketch, Z is a Gaussian quadratic form with coefficient matrix M and mean T. For each fixed p≥1 its centered L^p norm is bounded by C_p sqrt(tr M²). This follows by diagonalizing M and integrating the usual chi-square quadratic-form tail, using ||M||≤sqrt(tr M²). Therefore ||Z−c_d||_p=O_p(d^(−1/4)) on the good event. On its complement use Z≤B, independence of the fresh vector and the sketch, and ||B||_p≤C_p H. Taking K large gives the same unconditional bound. All fixed inverse moments of B are uniformly bounded for sufficiently large d: B≥χ²_m/m using any fixed m>2p. Hölder's inequality now gives ||R−c_d/B||_p=O_p(d^(−1/4)).
+
+Write W_d=B−H. Its positive and negative exponential moments are bounded uniformly in d for any fixed exponent of magnitude <1/2, and all negative exponential moments are bounded: multiply exp(−t/j)(1−2t/j)^(-1/2) over j. Hence all fixed moments are uniformly bounded and the lower-tail probability P(B<H/2) decays faster than every prescribed inverse power of d, using any fixed large negative t. On the complementary event expand (1+W_d/H)^(-1) and (1+W_d/H)^(-2) through degree two. The remainders are bounded by a constant times |W_d|³/H³ for W_d/H≥−1/2. The rare event contributes negligibly by Hölder and the inverse-moment bound. Since EW_d=0 and EW_d²=V_d, this proves the asserted mean and variance. Expanding one fewer term in L² gives H²(R−c_d/H)=−c_d W_d+o_{L²}(1). The series defining W converges in L² by independence and summable variances, proving the fluctuation law.
+
+4. Computation and earlier project contributions
+
+For finite d one can approximate E R by c_d E(1/B) and Var R by c_d² Var(1/B). For p>0 with d>2p, E(B^(−p)) is the integral over t>0 of
+
+    t^(p−1) / Γ(p) × [Γ(d+1) Γ(1+2t) / Γ(d+1+2t)]^(1/2).
+
+This is the Laplace transform of the independent weighted chi-square variables. At d=1000 and k=250,500,750, the reciprocal approximation gives mean residuals 0.32772, 0.17622, 0.07717. A seeded comparison with ten independent sketches and 384 fresh probes per sketch gave 0.32452, 0.17518, 0.07676. These are numerical checks; the proof uses the bounds above. GramSchmidtDecay.py reproduces the quadrature and simulation. GramSchmidtDecay.lean verifies the rank-one inverse identity, projector diagonal and trace, and the deterministic passage from the row-wise parameter bounds and rank identity to the limiting trace and the scalar equation.
+
+Felix Graeber's project PR 175037 gives finite formulas for the expected residual. Mjkang-estrella's PR 185749 gives the uniform error bound (5+log H)/H around 1−H_k/H. That estimate already yields the leading decay at k=d^α. At proportional stages the new second-scale law gives the nonzero limit of H E R and the leading variance, as well as the full fluctuation distribution.
+https://github.com/lefttosolve2/open-math-agents/pull/175037
+https://github.com/lefttosolve2/open-math-agents/pull/185749
