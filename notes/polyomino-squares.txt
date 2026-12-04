@@ -1,0 +1,23 @@
+Filled 2-by-2 squares in a random fixed polyomino
+MathOverflow 244593, asked by Wolfgang.
+https://mathoverflow.net/questions/244593/random-polyominoes-containing-2-times2-squares
+Lean statement and fixed-polyomino conventions by Venkat-RJ.
+
+For area n≥1, count connected edge-adjacent sets of n cells in the integer lattice up to translation, keeping orientations distinct. For each shape let t count filled 2-by-2 blocks. The same assertions below hold when shapes with holes are excluded. Uniform means uniform on this finite collection.
+
+Mark a filled square, translate its lower left cell to zero, and forget the mark. The result is a connected n-cell shape containing the particular square anchored at zero. Conversely, translate such a shape until its lexicographically smallest cell is at zero and retain the anchor of the original square as the marked location. These maps are inverse. Shapes containing the specified square are precisely the shapes obtained by growing a connected set outward from those four fixed cells. Thus the mean number of filled squares equals the number of such square-seeded shapes divided by the number of fixed n-cell shapes. Restricting to shapes with exactly t filled squares gives the sharper identity t times the number of fixed shapes in that class equals the number of square-seeded shapes in that same class. When n<4 the mean is zero. The proof shows that the project's finite peeling test detects exactly finite nonempty trapped sets of vacant cells and is translation-invariant.
+
+The exact support is every integer from zero to n+1−ceil(2√n). Here is a direct upper bound. If the anchor set S is nonempty, let its two coordinate projections have sizes w and h. Expanding S by a horizontal unit step adds at least one cell in each of its h rows. This expansion has at least w+1 distinct horizontal coordinates. Expanding by a vertical unit step then adds at least w+1 further cells. These cells all lie in the original polyomino. Hence n≥t+w+h+1 and t≤wh, giving 4n≤(n+1−t)² and t<n.
+
+For sufficiency put s=n−t−1. The conditions t<n and 4n≤(n+1−t)² yield 4t≤s². Let w=floor(s/2), h=s−w, so t≤wh. Use the bottom row of w+1 cells and a left column extending h cells above it. In the interior w-by-h rectangle add its first t cells in row-major order, starting at the bottom. This shape is closed under moving left or down within the nonnegative quadrant. Each interior cell is the top right corner of exactly one filled square, and every filled square arises this way. The connected shape has area w+h+t+1=n and is hole-free. In particular the two distributions have identical possible counts. Equality of supports alone leaves the relative probabilities, and their large-n comparison, undetermined.
+
+Exact finite comparisons from Redelmeier enumeration (n, all shapes, hole-free shapes, all-shape mean, hole-free mean):
+ 7      760      756   53/190   53/189
+ 8     2725     2684   962/2725   481/1342
+ 9     9910     9638   2114/4955   2102/4819
+10    36446    34930   9109/18223   8963/17465
+11   135268   127560   19367/33817   1880/3189
+12   505861   468837   326395/505861   311899/468837
+The means coincide through area six. At areas seven through twelve the hole-free mean is strictly larger. A second implementation grew translation classes by deduplicating all single-cell extensions and detected holes by a vacant-cell flood fill. Its two complete histograms agreed through area nine.
+
+The full Lean proof imports and proves the standing statement. It covers every size and both sample spaces without extra axioms.
