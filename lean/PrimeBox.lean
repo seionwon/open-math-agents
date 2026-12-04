@@ -715,3 +715,414 @@ theorem primeBox_iso_of_signature {m n : ℕ} (h : primeSignature m = primeSigna
     (boxEquivSigned _ (positive_prime_radii n)).symm⟩
 
 end BoxAxes
+
+namespace BoxAxes
+
+variable {I : Type*}
+
+def axisProjection (I : Type*) : Signed I →* Equiv.Perm I where
+  toFun := axisPerm
+  map_one' := rfl
+  map_mul' p q := Equiv.ext (axis_mul p q)
+
+def liftPerm (I : Type*) : Equiv.Perm I →* Signed I where
+  toFun σ := fromData σ (fun _ => false) (fun _ => rfl)
+  map_one' := by
+    apply Subtype.ext
+    apply Equiv.ext
+    rintro ⟨i,b⟩
+    rfl
+  map_mul' := by
+    intro p q
+    apply Subtype.ext
+    apply Equiv.ext
+    rintro ⟨i,b⟩
+    rfl
+
+lemma square_of_axis_trivial (p : Signed I) (h : axisProjection I p = 1) : p ^ 2 = 1 := by
+  have ha (i : I) : axisOf p i = i := DFunLike.congr_fun h i
+  rw [pow_two]
+  apply Subtype.ext
+  apply Equiv.ext
+  rintro ⟨i,b⟩
+  change p.val (p.val (i,b)) = (i,b)
+  rw [onDirection,ha,onDirection,ha]
+  cases b <;> cases reversed p i <;> rfl
+
+lemma injective_or_one {S T : Type*} [Group S] [IsSimpleGroup S] [Group T] (f : S →* T) :
+    Function.Injective f ∨ f = 1 := by
+  rcases (inferInstance : f.ker.Normal).eq_bot_or_eq_top with h | h
+  · exact Or.inl (f.ker_eq_bot_iff.mp h)
+  · exact Or.inr (MonoidHom.ker_eq_top_iff.mp h)
+
+abbrev Alt (k : ℕ) := alternatingGroup (Fin k)
+
+lemma alt_has_non_square_one {k : ℕ} (hk : 3 ≤ k) : ∃ g : Alt k, g ^ 2 ≠ 1 := by
+  let a : Fin k := ⟨0,by omega⟩
+  let b : Fin k := ⟨1,by omega⟩
+  let c : Fin k := ⟨2,by omega⟩
+  have h3 := Equiv.Perm.isThreeCycle_swap_mul_swap_same (a := a) (b := b) (c := c)
+    (by simp [a,b]) (by simp [a,c]) (by simp [b,c])
+  let g : Alt k := ⟨_,h3.mem_alternatingGroup⟩
+  refine ⟨g,fun h => ?_⟩
+  have e : (Equiv.swap a b * Equiv.swap a c) ^ 2 = (1 : Equiv.Perm (Fin k)) :=
+    congrArg Subtype.val h
+  have hd := orderOf_dvd_of_pow_eq_one e
+  rw [h3.orderOf] at hd
+  norm_num at hd
+
+theorem small_target_hom {k j : ℕ} (hk : 5 ≤ k) (hj : j < k) (f : Alt k →* Signed (Fin j)) :
+    f = 1 := by
+  let _ : IsSimpleGroup (Alt k) := alternatingGroup.isSimpleGroup (by simpa using hk)
+  have hp : (axisProjection (Fin j)).comp f = 1 := by
+    rcases injective_or_one ((axisProjection (Fin j)).comp f) with hinj | h
+    · have le := Nat.card_le_card_of_injective _ hinj
+      have : Nontrivial (Fin k) := Fin.nontrivial_iff_two_le.mpr (by omega)
+      have card := two_mul_nat_card_alternatingGroup (α := Fin k)
+      simp only [Nat.card_perm,Nat.card_fin] at le card
+      obtain ⟨l,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show k ≠ 0 by omega)
+      have lt : 2 * l.factorial < (l+1) * l.factorial :=
+        Nat.mul_lt_mul_of_pos_right (by omega) (Nat.factorial_pos l)
+      have bound := Nat.mul_le_mul_left 2 (le.trans (Nat.factorial_le (show j ≤ l by omega)))
+      exfalso
+      apply (not_le_of_gt lt)
+      simpa only [card,Nat.factorial_succ] using bound
+    · exact h
+  rcases injective_or_one f with hinj | hf
+  · obtain ⟨g,hg⟩ := alt_has_non_square_one (k := k) (by omega)
+    exfalso
+    apply hg
+    apply hinj
+    rw [map_pow,map_one]
+    exact square_of_axis_trivial _ (DFunLike.congr_fun hp g)
+  · exact hf
+
+def altLift (k : ℕ) : Alt k →* Signed (Fin k) :=
+  (liftPerm (Fin k)).comp (alternatingGroup (Fin k)).subtype
+
+lemma altLift_inj (k : ℕ) : Function.Injective (altLift k) := by
+  intro x y h
+  apply Subtype.ext
+  exact congrArg (axisProjection (Fin k)) h
+
+lemma hom_finite (S T : Type*) [Group S] [Group T] [Finite S] [Finite T] : Finite (S →* T) :=
+  Finite.of_injective (fun f : S →* T => (f : S → T)) DFunLike.coe_injective
+
+noncomputable def homCount (S : Type*) [Group S] (j : ℕ) := Nat.card (S →* Signed (Fin j))
+
+lemma homCount_pos (S : Type*) [Group S] [Finite S] (j : ℕ) : 0 < homCount S j := by
+  let _ := hom_finite S (Signed (Fin j))
+  exact Nat.card_pos
+
+theorem small_homCount {k j : ℕ} (hk : 5 ≤ k) (hj : j < k) : homCount (Alt k) j = 1 := by
+  let _ : Unique (Alt k →* Signed (Fin j)) :=
+    { default := 1, uniq := fun f => small_target_hom hk hj f }
+  exact Nat.card_unique
+
+theorem diagonal_homCount {k : ℕ} (hk : 5 ≤ k) : 1 < homCount (Alt k) k := by
+  let _ := hom_finite (Alt k) (Signed (Fin k))
+  apply Finite.one_lt_card_iff_nontrivial.mpr
+  refine ⟨1,altLift k,fun h => ?_⟩
+  obtain ⟨g,hg⟩ := alt_has_non_square_one (k := k) (by omega)
+  have hone : g = 1 := altLift_inj k (by rw [← h]; rfl)
+  simp [hone] at hg
+
+end BoxAxes
+
+namespace BoxAxes
+
+abbrev SquareRoots (G : Type*) [Group G] := {g : G // g*g = 1}
+
+def squareEquiv {G H : Type*} [Group G] [Group H] (e : G ≃* H) : SquareRoots G ≃ SquareRoots H :=
+  e.toEquiv.subtypeEquiv fun g => by
+    change g*g=1 ↔ e g * e g = 1
+    rw [← map_mul,← e.map_one]
+    exact e.injective.eq_iff.symm
+
+def squareProduct {I : Type*} (G : I → Type*) [∀ i, Group (G i)] :
+    SquareRoots (∀ i, G i) ≃ (∀ i, SquareRoots (G i)) where
+  toFun x i := ⟨x.val i,congrFun x.property i⟩
+  invFun f := ⟨fun i => (f i).val,funext fun i => (f i).property⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+lemma square_iff {I : Type*} (q : Signed I) : q*q=1 ↔
+    ∀ i, axisPerm q (axisPerm q i) = i ∧ reversed q (axisPerm q i) = reversed q i := by
+  constructor
+  · intro h i
+    constructor
+    · have ha := congrArg (fun p : Signed I => axisOf p i) h
+      rw [axis_mul] at ha
+      exact ha
+    · have hb := congrArg (fun p : Signed I => reversed p i) h
+      rw [reversed_mul] at hb
+      change (if reversed q i then !(reversed q (axisPerm q i)) else reversed q (axisPerm q i)) = false at hb
+      cases h1 : reversed q i <;> cases h2 : reversed q (axisPerm q i) <;> simp_all
+  · intro h
+    apply (fullParameters I).injective
+    apply Prod.ext
+    · apply Equiv.ext
+      intro i
+      exact (axis_mul q q i).trans (h i).1
+    · funext i
+      change reversed (q*q) i = false
+      rw [reversed_mul,(h i).2]
+      cases reversed q i <;> rfl
+
+abbrev SquareParameters (n : ℕ) := {a : (Fin n → Fin n) × (Fin n → Bool) //
+  ∀ i, a.1 (a.1 i) = i ∧ a.2 (a.1 i) = a.2 i}
+
+def squareFromParameters {n : ℕ} (a : SquareParameters n) : SquareRoots (Signed (Fin n)) := by
+  let σ : Equiv.Perm (Fin n) := ⟨a.val.1,a.val.1,fun i => (a.property i).1,fun i => (a.property i).1⟩
+  let p : Signed (Fin n) := fromData σ a.val.2 (fun _ => rfl)
+  refine ⟨p,(square_iff p).mpr fun i => ⟨(a.property i).1,?_⟩⟩
+  dsimp only [p]
+  rw [axis_fromData,reversed_fromData,reversed_fromData]
+  change a.val.2 (a.val.1 i) = a.val.2 i
+  exact (a.property i).2
+
+def squareParameters (n : ℕ) : SquareRoots (Signed (Fin n)) ≃ SquareParameters n where
+  toFun q := ⟨(axisPerm q.val,reversed q.val),(square_iff q.val).mp q.property⟩
+  invFun := squareFromParameters
+  left_inv q := by
+    apply Subtype.ext
+    apply (fullParameters (Fin n)).injective
+    apply Prod.ext
+    · apply Equiv.ext
+      intro i
+      rfl
+    · funext i
+      simp only [fullParameters,Equiv.coe_fn_mk,squareFromParameters,reversed_fromData]
+  right_inv a := by
+    apply Subtype.ext
+    apply Prod.ext
+    · rfl
+    · funext i
+      simp only [squareFromParameters,reversed_fromData]
+
+noncomputable def squareCount (j : ℕ) := Nat.card (SquareRoots (Signed (Fin j)))
+
+lemma squareCount_pos (j : ℕ) : 0 < squareCount j := by
+  have : Nonempty (SquareRoots (Signed (Fin j))) := ⟨1,one_mul 1⟩
+  exact Nat.card_pos
+
+lemma squareCount_parameters (j : ℕ) : squareCount j = Fintype.card (SquareParameters j) :=
+  (Nat.card_congr (squareParameters j)).trans Nat.card_eq_fintype_card
+
+set_option maxRecDepth 200000 in
+set_option maxHeartbeats 4000000 in
+theorem small_squareCounts : squareCount 0 = 1 ∧ squareCount 1 = 2 ∧
+    squareCount 2 = 6 ∧ squareCount 3 = 20 ∧ squareCount 4 = 76 := by
+  simp only [squareCount_parameters]
+  decide
+
+end BoxAxes
+
+namespace BoxAxes
+
+variable {I : Type*}
+
+/-- Evaluate a multiplicative invariant on the blocks of a signature. -/
+def signatureProduct (s : Multiset ℕ) (counts : ℕ → ℕ) := (s.map counts).prod
+
+def homProduct (S : Type*) [Group S] (D : I → Type*) [∀ i, Group (D i)] :
+    (S →* (∀ i, D i)) ≃ (∀ i, S →* D i) where
+  toFun h i := (Pi.evalMonoidHom D i).comp h
+  invFun h := MonoidHom.pi h
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+noncomputable def chooseFin (A : Type*) [Finite A] : A ≃ Fin (Nat.card A) := by
+  let _ := Fintype.ofFinite A
+  exact Fintype.equivFinOfCardEq Nat.card_eq_fintype_card.symm
+
+lemma product_fiberSizes [Finite I] (r : I → ℝ) (f : ℕ → ℕ) :
+    let _ := Fintype.ofFinite (Color r)
+    (∏ c : Color r, f (Nat.card (Fiber r c))) = signatureProduct (fiberSizes r) f := by
+  classical
+  let _ := Fintype.ofFinite (Color r)
+  change _ = (((Finset.univ : Finset (Color r)).val.map (fun c => Nat.card (Fiber r c))).map f).prod
+  rw [Multiset.map_map]
+  rfl
+
+theorem hom_product_formula (S : Type*) [Group S] [Finite I] (r : I → ℝ) :
+    Nat.card (S →* signedGroup r) = signatureProduct (fiberSizes r) (homCount S) := by
+  classical
+  let _ := Fintype.ofFinite (Color r)
+  rw [Nat.card_congr ((fiberProduct r).monoidHomCongrRightEquiv (M := S)),
+    Nat.card_congr (homProduct S (fun c : Color r => Signed (Fiber r c))),Nat.card_pi,
+    ← product_fiberSizes]
+  apply Finset.prod_congr rfl
+  intro c _
+  exact Nat.card_congr ((fullCongr (chooseFin (Fiber r c))).monoidHomCongrRightEquiv (M := S))
+
+theorem square_product_formula [Finite I] (r : I → ℝ) :
+    Nat.card (SquareRoots (signedGroup r)) = signatureProduct (fiberSizes r) squareCount := by
+  classical
+  let _ := Fintype.ofFinite (Color r)
+  rw [Nat.card_congr (squareEquiv (fiberProduct r)),Nat.card_congr (squareProduct _),Nat.card_pi,
+    ← product_fiberSizes]
+  apply Finset.prod_congr rfl
+  intro c _
+  exact Nat.card_congr (squareEquiv (fullCongr (chooseFin (Fiber r c))))
+
+end BoxAxes
+
+namespace BoxAxes
+
+lemma signatureProduct_expand (s : Multiset ℕ) (u : Finset ℕ) (hs : s.toFinset ⊆ u) (f : ℕ → ℕ) :
+    signatureProduct s f = ∏ j ∈ u, f j ^ s.count j := by
+  rw [signatureProduct,Finset.prod_multiset_map_count]
+  apply Finset.prod_subset hs
+  intro j _ hj
+  have h : j ∉ s := fun hx => hj (Multiset.mem_toFinset.mpr hx)
+  simp [Multiset.count_eq_zero_of_notMem h]
+
+/-- Triangular multiplicative invariants distinguish finite multisets. A test
+at the largest rank of disagreement eliminates every smaller rank. -/
+theorem recover_counts {s t : Multiset ℕ} (hz : s.count 0 = t.count 0) (w : ℕ → ℕ → ℕ)
+    (pos : ∀ k j, 0 < w k j) (low : ∀ k j, 0 < k → j < k → w k j = 1)
+    (diag : ∀ k, 0 < k → 1 < w k k)
+    (equal : ∀ k, 0 < k → signatureProduct s (w k) = signatureProduct t (w k)) : s = t := by
+  classical
+  by_contra hne
+  let u := s.toFinset ∪ t.toFinset
+  let bad := u.filter fun j => s.count j ≠ t.count j
+  have ha : s.toFinset ⊆ u := Finset.subset_union_left
+  have hb : t.toFinset ⊆ u := Finset.subset_union_right
+  have hn : bad.Nonempty := by
+    obtain ⟨j,hj⟩ : ∃ j, s.count j ≠ t.count j := by
+      by_contra! he
+      exact hne (Multiset.ext.mpr he)
+    refine ⟨j,Finset.mem_filter.mpr ⟨?_,hj⟩⟩
+    by_contra h
+    have ns : j ∉ s := fun hs => h (ha (Multiset.mem_toFinset.mpr hs))
+    have nt : j ∉ t := fun ht => h (hb (Multiset.mem_toFinset.mpr ht))
+    exact hj ((Multiset.count_eq_zero_of_notMem ns).trans (Multiset.count_eq_zero_of_notMem nt).symm)
+  let k := bad.max' hn
+  have hk : k ∈ bad := bad.max'_mem hn
+  obtain ⟨ku,diff⟩ := Finset.mem_filter.mp hk
+  have kp : 0 < k := by
+    by_contra! h
+    have kz : k = 0 := by omega
+    exact diff (kz ▸ hz)
+  have rest : (∏ j ∈ u.erase k, w k j ^ s.count j) = ∏ j ∈ u.erase k, w k j ^ t.count j := by
+    apply Finset.prod_congr rfl
+    intro j hj
+    rcases lt_or_gt_of_ne (Finset.ne_of_mem_erase hj) with lt | gt
+    · simp [low k j kp lt]
+    · have he : s.count j = t.count j := by
+        by_contra h
+        have hjb : j ∈ bad := Finset.mem_filter.mpr ⟨Finset.mem_of_mem_erase hj,h⟩
+        exact (not_le_of_gt gt) (bad.le_max' j hjb)
+      rw [he]
+  have eq := equal k kp
+  rw [signatureProduct_expand s u ha,signatureProduct_expand t u hb,
+    ← Finset.mul_prod_erase u (fun j => w k j ^ s.count j) ku,
+    ← Finset.mul_prod_erase u (fun j => w k j ^ t.count j) ku,rest] at eq
+  have nonzero : 0 < ∏ j ∈ u.erase k, w k j ^ t.count j :=
+    Finset.prod_pos fun j _ => pow_pos (pos k j) _
+  exact diff ((pow_right_strictMono₀ (diag k kp)).injective (Nat.eq_of_mul_eq_mul_right nonzero eq))
+
+def testPrime : ℕ → ℕ
+  | 1 => 2
+  | 2 => 3
+  | 3 => 5
+  | 4 => 19
+  | _ => 2
+
+noncomputable def probe (k j : ℕ) : ℕ :=
+  if 5 ≤ k then homCount (Alt k) j else 2 ^ (squareCount j).factorization (testPrime k)
+
+lemma probe_pos (k j : ℕ) : 0 < probe k j := by
+  unfold probe
+  split
+  · exact homCount_pos _ _
+  · positivity
+
+lemma probe_low {k j : ℕ} (hk : 0 < k) (hj : j < k) : probe k j = 1 := by
+  by_cases large : 5 ≤ k
+  · simpa only [probe,if_pos large] using small_homCount large hj
+  · rw [probe,if_neg large]
+    obtain ⟨h0,h1,h2,h3,h4⟩ := small_squareCounts
+    have bound : k ≤ 4 := by omega
+    interval_cases k <;> interval_cases j <;>
+      simp only [h0,h1,h2,h3,testPrime] <;>
+      rw [Nat.factorization_eq_zero_of_not_dvd (by decide)] <;> decide
+
+lemma probe_diag {k : ℕ} (hk : 0 < k) : 1 < probe k k := by
+  by_cases large : 5 ≤ k
+  · simpa only [probe,if_pos large] using diagonal_homCount large
+  · rw [probe,if_neg large]
+    obtain ⟨h0,h1,h2,h3,h4⟩ := small_squareCounts
+    have bound : k ≤ 4 := by omega
+    interval_cases k <;> simp only [h1,h2,h3,h4,testPrime] <;>
+      apply one_lt_pow₀ (by decide : 1 < (2:ℕ)) <;>
+      exact (Nat.Prime.factorization_pos_of_dvd (by decide) (by decide) (by decide)).ne'
+
+lemma signatureProduct_cons (j : ℕ) (s : Multiset ℕ) (f : ℕ → ℕ) :
+    signatureProduct (j ::ₘ s) f = f j * signatureProduct s f := by
+  simp [signatureProduct]
+
+lemma signatureProduct_pos (s : Multiset ℕ) (f : ℕ → ℕ) (hf : ∀ j, 0 < f j) :
+    0 < signatureProduct s f := by
+  induction s using Multiset.induction_on with
+  | empty => simp [signatureProduct]
+  | cons j s ih =>
+    rw [signatureProduct_cons]
+    exact Nat.mul_pos (hf j) ih
+
+lemma valuation_product (s : Multiset ℕ) (f : ℕ → ℕ) (hf : ∀ j, 0 < f j) (p : ℕ) :
+    signatureProduct s (fun j => 2 ^ (f j).factorization p) =
+      2 ^ (signatureProduct s f).factorization p := by
+  induction s using Multiset.induction_on with
+  | empty => simp [signatureProduct]
+  | cons j s ih =>
+    rw [signatureProduct_cons,signatureProduct_cons]
+    rw [ih,Nat.factorization_mul (hf j).ne' (signatureProduct_pos s f hf).ne',Finsupp.add_apply,pow_add]
+
+theorem zero_not_fiberSizes {I : Type*} [Finite I] (r : I → ℝ) : 0 ∉ fiberSizes r := by
+  classical
+  let _ := Fintype.ofFinite (Color r)
+  intro h
+  obtain ⟨c,_,zero⟩ := Multiset.mem_map.mp h
+  have witness : Nonempty (Fiber r c) := by
+    obtain ⟨i,hi⟩ := c.property
+    exact ⟨i,hi⟩
+  exact (Nat.card_pos (α := Fiber r c)).ne' zero
+
+/-- The abstract group of label-preserving signed permutations determines the
+entire multiset of label multiplicities. -/
+theorem fiberSizes_of_iso {I J : Type*} [Finite I] [Finite J] {r : I → ℝ} {s : J → ℝ}
+    (e : signedGroup r ≃* signedGroup s) : fiberSizes r = fiberSizes s := by
+  apply recover_counts _ probe probe_pos (fun _ _ => probe_low) (fun _ => probe_diag)
+  · intro k _
+    by_cases hk : 5 ≤ k
+    · have test : probe k = homCount (Alt k) := funext fun j => by simp only [probe,if_pos hk]
+      rw [test,← hom_product_formula,← hom_product_formula]
+      exact Nat.card_congr (e.monoidHomCongrRightEquiv (M := Alt k))
+    · have test : probe k = fun j => 2 ^ (squareCount j).factorization (testPrime k) :=
+        funext fun j => by simp only [probe,if_neg hk]
+      rw [test,valuation_product _ _ squareCount_pos,valuation_product _ _ squareCount_pos,
+        ← square_product_formula,← square_product_formula]
+      rw [Nat.card_congr (squareEquiv e)]
+  · rw [Multiset.count_eq_zero_of_notMem (zero_not_fiberSizes r),
+      Multiset.count_eq_zero_of_notMem (zero_not_fiberSizes s)]
+
+end BoxAxes
+
+namespace BoxAxes
+
+/-- A complete classification, up to abstract group isomorphism, of the
+ambient Euclidean symmetry groups of the boxes associated to positive integers. -/
+theorem primeBox_iso_iff_signature (m n : ℕ) :
+    Nonempty (symmetries (listRadii m.primeFactorsList) ≃* symmetries (listRadii n.primeFactorsList)) ↔
+      primeSignature m = primeSignature n := by
+  constructor
+  · rintro ⟨e⟩
+    let src := boxEquivSigned _ (positive_prime_radii m)
+    let dst := boxEquivSigned _ (positive_prime_radii n)
+    simpa only [prime_fiberSizes] using fiberSizes_of_iso ((src.symm.trans e).trans dst)
+  · exact primeBox_iso_of_signature
+
+end BoxAxes

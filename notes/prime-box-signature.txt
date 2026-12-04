@@ -3,7 +3,7 @@ MathOverflow 294407, asked by Sylvain JULIEN
 
 For each occurrence of a prime p in the factorization of n, take one axis of length p. Each ambient isometry preserving the resulting box fixes its center. It permutes axes of equal length and may reverse each axis independently. If a prime p has exponent j, its axes therefore contribute a signed permutation group B_j = (C2)^j ⋊ S_j. Write m_j for the number of primes of exponent j. The box group is the direct product of m_j copies of each B_j.
 
-The file PrimeBox.lean constructs the geometric group isomorphism, decomposes it over the fibers of the side-length map and proves |B_j| = 2^j j!. It proves that equal multisets of prime exponents give isomorphic box groups, even when no prime lengths are shared.
+The file PrimeBox.lean constructs the geometric group isomorphism, decomposes it over the fibers of the side-length map and proves |B_j| = 2^j j!. It proves both directions of the classification. The Lean theorem primeBox_iso_iff_signature shows that the multiset of prime exponents determines the group and can be recovered from it. The kernel checks the homomorphism-count argument below, including the four small-rank counts.
 
 Recovering the exponents from an abstract group
 
