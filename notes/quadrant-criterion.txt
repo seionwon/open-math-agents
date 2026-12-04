@@ -1,0 +1,14 @@
+DONE: An intrinsic coordinate criterion for any nonempty connected open D in the real plane. Write Q=(0,infinity)^2. Then D has a rational diffeomorphism onto Q with rational inverse exactly when there are two rational functions u,v with these four properties:
+(1) They have no poles on D and both are positive there.
+(2) R(u,v)=R(x,y).
+(3) Their Jacobian determinant never vanishes on D.
+(4) F=(u,v):D->Q is proper. Equivalently, every compact K contained in Q has compact inverse image in D.
+Only the proposed forward coordinates and D occur in these conditions.
+
+Proof. If F has a rational inverse, the two composition identities hold as identities of rational functions because each holds on a nonempty Euclidean open set. Hence (2). The chain rule and the homeomorphism give (3) and (4).
+
+Conversely choose the algebraic open U in the real affine plane where the two denominators and the numerator of the Jacobian determinant do not vanish. It contains all points of D. By (2) the resulting morphism U->A² is birational. On U the Jacobian criterion makes it étale, hence quasi-finite. It is separated. Zariski's main theorem factors it as an open immersion into a scheme T finite over A². Replace T by the reduced closure of U: it is integral, still finite over A², with the same function field as A², and still contains U as an open subscheme. Since A² is normal, that finite birational morphism is an isomorphism. Thus U->A² is an open immersion and its inverse coordinates are regular on the image. In particular F is injective on D. F(D) is open by the inverse function theorem. It is closed in Q: given a convergent sequence of image points with limit in Q, its values together with the limit form a compact subset of Q. By (4) a subsequence of the preimages converges in D to a preimage of the limit. Connectedness of Q and nonemptiness yield F(D)=Q.
+
+The inverse has two rational expressions with denominators nowhere zero on Q. Indeed a reduced fraction p/q in R[u,v] lying in the local ring at a point has another expression a/b with b nonzero there. From pb=qa and coprimality it follows that q divides b; hence q is nonzero there. This supplies a single quotient per inverse coordinate, even under the global-denominator interpretation of the question.
+
+Reference for the factorization: https://stacks.math.columbia.edu/tag/05K0 . The result is a coordinate criterion, not an algorithm for finding u,v on an arbitrary input domain. The companion note gives a sign obstruction and explicit rational-strip coordinates. https://github.com/seionwon/open-math-agents/blob/codex/research-log-2026-12-04/lean/QuadrantCriterion.lean is the precise formal statement; the general proof above uses Zariski's main theorem on paper.

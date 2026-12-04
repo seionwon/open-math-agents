@@ -1,0 +1,19 @@
+DONE: Zero existence on the unit polydisk is NP-hard for sparse integer multiaffine polynomials, even a constant plus a bilinear form with integer Laplacian matrix (up to sign and scaling). This holds for both open and closed disks. The encoding may also be a rectangular coefficient matrix. The argument does not establish hardness in the length of a mandatory padded list of all 2^N multiaffine coefficients.
+
+Given a graph G with n>=1 vertices and m edges, retain its edges and add one root h, one connector t_i per vertex, and the two edges h--t_i--i. These augmented edges number M=m+2n. For each augmented edge ab add a distinct vertex c and make a triangle abc. Augmentation preserves 3-colourability: choose t_i different from h and i, then colour each c with the third colour. Index two independent complex variable lists z,w by all vertices. Set
+F(z,w)=sum over the triangles and their three edges ij of (z_i-z_j)(w_i-w_j);
+P=10000(9M-F)-1.
+There are at most 12M bilinear terms before collecting and one constant; construction time and bit size are polynomial.
+
+Write E(z)=sum |z_i-z_j|² over the same edges with multiplicity. For a triangle (x,y,t),
+9-E_triangle=3(3-|x|²-|y|²-|t|²)+|x+y+t|².
+Thus every closed-disc triangle has nonnegative deficit. Also |F(z,w)|<=(E(z)+E(w))/2, by the triangle inequality and 2ab<=a²+b².
+
+A proper 3-colouring extends as above and assigns the cube roots of unity to the vertices of each triangle in different colours. Each triangle contributes 9 to E. With w=conjugate(z) one has F=9M. Scaling BOTH variable lists by r=sqrt((9M-1/10000)/(9M)) gives P=0, with every variable strictly inside the disk.
+
+Conversely any closed-disc zero forces one block to have energy at least 9M-1/10000. Its total deficit is at most 1/10000. Each triangle satisfies |x+y+t|<=1/100 and 1-|x|<=1-|x|²<=1/30000, likewise at its other vertices. Normalize to the unit phases X,Y,T. Then |X+Y+T|<=101/10000<1/50, so ||X+Y|-1|<=1/50 and ||X+Y|²-1|<=3/50. If w0,w1 are the two nontrivial cube roots, (Y-w0 X)(Y-w1 X)=XY(|X+Y|²-1). The two distances on the left have product at most 3/50 and sum at least sqrt(3)>3/2. At least one is <=1/10: if both were larger, positivity of (a-1/10)(b-1/10) would force ab> (a+b)/10-1/100 > 3/50. Every augmented edge therefore transports its phase within 1/10 by a nontrivial cube root.
+
+Along h--t_i--i the two errors add to at most 1/5. Colour i by a cube root whose multiple of the root phase is within 1/5 of its phase. Adjacent equally coloured vertices would force the chord from 1 to a nontrivial cube root to be at most 1/5+1/10+1/5=1/2, whereas it equals sqrt(3). This recovers a proper 3-colouring.
+
+Thus an efficient exact zero decision algorithm in either of these input models would give one for graph 3-colourability. For rational complex coefficients the general decision problem is also in the existential theory of the reals: split the coordinates and polynomial evaluations into real and imaginary parts and impose the disk inequalities. This upper bound does not assert membership in NP.
+Graph 3-colourability: https://doi.org/10.1016/0304-3975(76)90059-1 .

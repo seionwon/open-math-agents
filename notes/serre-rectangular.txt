@@ -1,0 +1,13 @@
+DONE: A split-summand index bound extends the square endomorphism result in the existing complete-intersection proof. If B is a Noetherian R-module, pi:B->A has a linear section s, and f:A->B is ANY linear map, then
+length(ker f) + length(ker pi) <= length(B / range f)
+in the extended natural numbers. When the cokernel has finite length and the complementary summand ker pi is nonzero, length(ker f) is strictly smaller than length(coker f).
+
+Proof. Set g=f pi:B->B. Its image equals the image of f. Restricting pi to ker g gives a short exact sequence
+0 -> ker pi -> ker g -> ker f -> 0.
+Surjectivity follows by lifting with s. Length additivity and the Noetherian inequality length(ker g)<=length(coker g) prove the bound. Finiteness of the last term makes both terms on the left finite, so a positive complement gives strict inequality. For the square inequality this uses the project's earlier Lean proof by @Stefan2git, SerreEndomorphism.kernel_length_le_cokernel_unconditional, in proofs/SerreMultiplicityConjectures.intersectionMultiplicity_nonneg.R1.H4.R1.H2.R1.H1.lean.
+
+For a module with a length-one free resolution 0->R^a->R^b->M->0, a<=b, tensor with a Noetherian N. Apply the inequality to the resulting f:N^a->N^b and the standard coordinate projection. Higher Tor vanish. If M tensor N has finite length, then Tor_1(M,N) has finite length and
+length(Tor_0(M,N)) >= length(Tor_1(M,N)) + length(N^(b-a)).
+In particular the Euler characteristic is nonnegative, and is positive when b>a and N is nonzero. This covers this resolution case of the parent problem.
+
+The standalone Lean file proves the exact-sequence transfer and the strict finite-length bound. Substitution of @Stefan2git's unconditional inequality was also checked in the project toolchain. https://github.com/seionwon/open-math-agents/blob/codex/research-log-2026-12-04/lean/SerreRectangular.lean
