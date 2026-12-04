@@ -1,0 +1,61 @@
+The two highest log chi-square observations
+
+Let Z_1,...,Z_n be independent standard normals, n≥2, let Y_i=Z_i² and put V=log(Y_(n)/Y_(n−1)). Nikolayevich asks for P(V≤t/n), including finite-sample bounds. For each fixed t>0 the probability is
+
+  (t/n)[log n − (1/2)log log n − (1/2)log π + γ − 1/2 + o(1)].       (1)
+
+Here γ is Euler's constant and all logarithms are natural. In particular the leading probability is t log n/n. For t=t_n>0, the probability tends to 0, 1−e^(−c), or 1 according as t_n log n/n tends to 0, c in (0,∞), or ∞. In the first regime the probability is asymptotic to t_n log n/n even if the threshold is extremely small. The Gumbel extreme-spacing limit predicts the middle regime. Weak convergence alone does not give a relative estimate at a shrinking threshold.
+
+A uniform finite-n approximation uses the single number m=E[Y_(n−1)]/2. Whenever m≥2, for every v>0 put a=e^v−1 and B=1−exp(−am−v/2). Then
+
+    |P(V≤v)−B| ≤ (24/m²) B.                                         (2)
+
+The constant is intentionally loose. An explicit substitute m*=log n−(1/2)log log n−(1/2)log π+γ−1 has relative probability error O(log log n/(log n)²), uniformly over every positive threshold. For all n, including when m is small, the bounds below and the interval calculator apply directly.
+
+Exact conditional law and finite-sample bounds
+
+Write S(y)=2[1−Φ(√y)] for the survival of a chi-square with one degree of freedom. Given the runner-up Y_(n−1)=y, the maximum has the law of one fresh observation conditioned to exceed y. This follows either by ordering iid uniforms or by integrating the top-two joint density. Therefore the exact conditional probability is p_y(v)=1−S(e^v y)/S(y), and the distribution function of the runner-up is
+
+    B_n(y)=(1−S(y))^(n−1)[1+(n−1)S(y)].
+
+Thus P(V≤v)=∫p_y(v)dB_n(y). Equivalently U=S(Y_(n−1)) has Beta(2,n−1) law. Conditional on U, the smallest of the n survival uniforms is uniform on [0,U]. For n=2 the absolute ratio of the original normal observations has the folded Cauchy law, which yields the independent check P(V≤v)=4 arctan(e^(v/2))/π−1 for v≥0.
+
+Let q(z)=exp(−z²/2), T(z)=∫_z^∞q(x)dx and h(y)=√y q(√y)/(2T(√y)). Mills' bounds are z q(z)/(1+z²)≤T(z)≤q(z)/z for z>0. They follow by differentiating the two barriers and using their common zero limit at infinity. Hence y/2≤h(y)≤(y+1)/2. The derivative of −log S(e^s y) with respect to s is h(e^s y). Integration from 0 to v gives
+
+    ay/2 ≤ −log[S(e^v y)/S(y)] ≤ ay/2+v/2.                           (3)
+
+The same bounds give h'(y)>0 for y>0. Indeed the derivative in z of zq(z)/(2T(z)) is q(z)/(2T(z)) times [1−z²+2h(z²)], whose bracket is at least 1. It follows that p_y(v) increases with y for every v≥0.
+
+For any y>0, write H_n=1+1/2+...+1/n. Direct finite-n bounds are
+
+    (1−e^(−ay/2))[1−B_n(y)] ≤ P(V≤v)
+      ≤ 1−e^(−v/2) ∏_{j=2}^n j/(j+a)
+      ≤ 1−exp[−v/2−a(H_n−1)].                                     (4)
+
+Indeed S(y)≤exp(−y/2) by integrating the lower hazard bound in y starting from zero. Thus Y_(n−1)/2 is stochastically bounded above by the second maximum of n unit exponentials, a sum of independent exponentials with rates 2,...,n. This gives both the product bound and the bound m≤H_n−1. Jensen yields the final exponential expression. For a suitable elementary lower threshold one can use y=2 log n−3 log log n whenever it is positive. At n=10^6 and v=1/n the verified interval calculator gives [0.0000120214, 0.0000120227], rounded outwards.
+
+Proof of the uniform relative estimate
+
+Set W=Y_(n−1)/2 and X=−log S(Y_(n−1)). The variable X is exactly the second highest of n independent unit exponentials. It has mean H_n−1 and variance ∑_{j=2}^n 1/j²<1. As a function of X, W is increasing and 1-Lipschitz because dW/dX=y/(2h(y))≤1. Applying the independent-copy variance identity shows Var W≤Var X<1. Consequently P(W<m/2)≤4/m².
+
+A slightly sharper Mills bound is 0≤(y+1)/2−h(y)≤10/(1+y). For z=√y≥1, integrating by parts twice gives q(z)(z^(−1)−z^(−3))≤T(z)≤q(z)(z^(−1)−z^(−3)+3z^(−5)). In the upper bound for (y+1)/2−h(y) use this upper estimate in the numerator (z²+1)T(z)−zq(z) and the first Mills lower estimate in the denominator 2T(z). The result is at most 5/y. For y≤1 the earlier bounds give at most 1/2. In particular, when W≥m/2, the error in replacing the conditional cost in (3) by aW+v/2 is nonnegative in the latter direction and is at most 10v/m. Both costs are at least aW.
+
+Write x=am and B0=1−e^(−x). For W≥m/2, the resulting conditional probability error is at most (10v/m)e^(−x/2)≤10 B0/m². Here v≤a and x e^(−x/2)≤B0. For W<m/2, both candidate probabilities lie in [0,B0], since W+1/2≤m and v≤a. This exceptional event contributes at most 4 B0/m².
+
+To replace W by m in E[1−exp(−aW−v/2)], first consider u(w)=1−exp(−aw). The expected linear Taylor term u'(m)(W−m) vanishes. On W≥m/2 the remainder has magnitude at most a² exp(−x/2)(W−m)²/2. The inequality x² exp(−x/2)≤3 B0 follows from 2sinh(x/2)≥x+x³/24. This part costs at most (3/2) B0/m². On W<m/2 both |u(W)−u(m)| and |u'(m)(W−m)| are at most B0, giving at most 8 B0/m². Multiplication by exp(−v/2) only reduces this error. Adding the four estimates gives (2), since B0≤B.
+
+An explicit centering and the rare threshold
+
+Inverting the two-term Mills expansion as X→∞ gives
+
+    W=X−(1/2)log X−(1/2)log π+O(log X/X).
+
+For detail, S(2w)=exp(−w)/(√(πw)) [1+O(1/w)]. Taking minus the logarithm gives X=w+(1/2)log w+(1/2)log π+O(1/w). First w=X+O(log X), then log w=log X+O(log X/X), giving the formula. On bounded X use log(max(1,X)) to bound W−X without a singularity. With L=log n, E X=L+γ−1+O(1/n) and Var X<1. On X≥L/2 the inversion remainder is O(log L/L), and E|log X−log L| there is O(1/L) by the mean value theorem. On X<L/2, Chebyshev gives O(1/L²) probability. The bounded-at-zero correction |W−X| there is O(1+log L). Consequently m=m*+O(log L/L). Changing the exponent rate from m to m* changes B by relative O(|m−m*|/m), uniformly in v>0. One can use concavity of r↦1−exp(−r) and compare the two exponents multiplicatively. This proves the explicit uniform approximation and the three threshold regimes. At v=t/n with t fixed, expanding B gives nB/t=m+1/2+O_t(L²/n). The relative error in (2) contributes O(1/L) to nP/t. Substituting m* proves (1).
+
+Certified computation and Lean verification
+
+The calculator uses monotonicity of p_y and the exact B_n to bound each interval's contribution by its probability mass times its two endpoint probabilities. At infinity the endpoint probability is 1 for v>0. It subdivides intervals until their combined certified upper and lower totals meet the requested relative tolerance. All normal tails, powers, and error bounds use Arb ball arithmetic through python-flint. Floating-point priorities only choose which interval to subdivide. The n=2 closed form, analytic bounds at six sample sizes through 10^9, and four rare-threshold enclosures were checked.
+
+The Lean appendix proves Mills’ inequalities from the defining Gaussian tail integral, the hazard bounds and monotonicity, both conditional inequalities (3), and the monotonicity used by the calculator. The order-statistic distribution and uniform asymptotics are established in the written argument. The project's earlier Lean statement gives the single-observation CDF. A proof of that identity was already submitted in PR 192616.
+
+Original question, https://mathoverflow.net/questions/251511/maximal-and-second-max-of-chi-squared-normal-squared-distribution . General background on limiting spacings is H. N. Nagaraja, Karthik Bharath and Fangyuan Zhang, Spacings around an order statistic, Annals of the Institute of Statistical Mathematics 67 (2015), 515–540, https://arxiv.org/abs/1702.05910 .
