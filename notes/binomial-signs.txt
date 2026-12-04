@@ -1,0 +1,16 @@
+Binomial finite differences with opposite signs
+Bobby Ocean, MathOverflow question 171394
+
+For every nonzero exponentially decaying real sequence a, the product in this question is strictly negative for infinitely many n. This includes every positive strictly unimodal log-concave sequence: its successive ratios decrease, so once a_(m+1)/a_m=q<1, one has |a_k|<=Cq^k. Here is a proof of the stronger assertion.
+
+Let b_n=Delta^n a_0 and h_n=Delta^n a_1=b_n+b_(n+1). The posted product is h_n^2-b_n^2. First suppose |b_n|<=|h_n| for all n. Write A(w)=sum a_n w^n, G(z)=sum b_n z^n, H(z)=sum h_n z^n. Near 0 the binomial transform gives
+G(z)=A(z/(1+z))/(1+z),   H(z)=m(z)G(z)-b_0/z,   m(z)=1+1/z.
+The first formula continues G to U={|1+z|>q|z|}. On the intersection with its convergence disk it agrees with the Taylor series: on each centered circle the arc in U connects to the positive real axis, where the entire radial segment lies in U. The Taylor radius R of G is positive and finite. If G were entire, the formula on U would give G=O(1/|z|) at infinity since A is analytic at 1. Liouville would force G=0 and binomial inversion a=0.
+
+Fix q<rho<1 and R/2<=r<R. Use the normalized L² norm on |z|=r. For every j, Parseval and coefficientwise domination give ||G^(j)||_2<=||H^(j)||_2. On the arc |m|>=rho the continued H is analytic on a fixed neighborhood of the compact set R/2<=|z|<=R, |m|>=rho. Cauchy's estimates give |H^(j)|/j!<=C B^j there, uniformly in r. On the remaining arc |m|<=rho. All derivatives of m and -b_0/z divided by j! are bounded by C B^j on the annulus. The product rule for H=mG-b_0/z and the triangle inequality in L² therefore give, writing U_j=||G^(j)||_2/j!,
+(1-rho) U_j <= C B^j + C sum_(i=1)^j B^i U_(j-i).
+The constants are independent of r,j. Increase them if needed, choose K>B with C*B/(K-B)<(1-rho)/2, and choose D>=2C/(1-rho). Induction gives U_j<=D K^j at every r.
+
+The n-th Taylor coefficient then satisfies choose(n,j)|b_n| r^(n-j)<=D K^j for j<=n (again by Parseval). Let r increase to R. For 0<t<1/K the binomial theorem gives |b_n|(R+t)^n<=D sum_(j=0)^n (Kt)^j<=D/(1-Kt). This extends the radius of convergence beyond R, a contradiction.
+
+Finally apply the argument to Delta^N a for every N. Each finite difference still decays exponentially and is nonzero: a zero first difference makes a sequence constant, and a decaying constant is zero, so iterating gives the claim. This yields a negative product beyond every order N. The analytic argument even gives |Delta^n a_1|<|Delta^n a_0| infinitely often for complex sequences with exponential decay.
