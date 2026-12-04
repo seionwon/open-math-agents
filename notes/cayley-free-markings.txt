@@ -194,3 +194,51 @@ integral and implicit root specify the constants independently of the
 displayed decimals. FreeMarkedResistance.py computes the integral and
 also iterates a network with a finite number of generations of line
 branches and free outer boundary.
+
+Arithmetic of the limiting error. Each individual marked network in
+(3) has algebraic edge resistances, but the limiting error at the
+fixed pair 1,b is transcendental.
+
+For n=1 the defining integral is rational in w. For n>=2 put
+S_n(z)=1+z+...+z^(n-1). On the unit circle the reciprocal integrand
+for A_n(w) has denominator 1+w z^(1-n) S_n(z)^2, so the contour
+integral equals the sum of the interior residues of
+
+            z^(n-2) / [z^(n-1)+w S_n(z)^2].
+
+There are no poles on the unit circle for real w>0. For generic w
+the poles are simple: an exceptional denominator root would give a
+critical point of the nonconstant rational function -z^(n-1)/S_n(z)^2,
+which has only finitely many critical values. Each pole, and hence
+each residue and their sum, is algebraic over Q(w). A polynomial
+relation from one real interval of generic w holds on all w>0 by
+analyticity of the original integral. Its irreducible relation over
+Q(w) cannot have y=w/(2-w) as a rational-function root: that would
+force A_n(w) to equal this function identically, contrary to their
+opposite monotonicity. Clearing denominators and substituting gives
+a nonzero polynomial over Q vanishing at w_n. Thus w_n, r_a(n), and
+r_b(n) are algebraic. For example w_1=sqrt(3)-1 and w_2 is the
+unique positive root of w^3+w-1=0.
+
+Set r=lim r_a(n). Eliminating w from the limiting arctangent equation
+gives the equivalent relation on 0<r<1
+
+                  cos(pi r) = (r-1)/(3r+1).                         (4)
+
+If r were algebraic, z=exp(i pi r) would be algebraic by the quadratic
+z²-2 cos(pi r) z+1=0. For algebraic irrational r, the Gelfond-Schneider
+theorem applied to the value exp(r log(-1)) with log(-1)=i pi rules
+that out. For rational r, z is a root of unity and 2 cos(pi r)=z+z^(-1)
+is both rational and an algebraic integer, hence an integer. The right
+side of (4) is strictly between -1 and 0, so cos(pi r) would have to
+be -1/2, forcing r=2/3. But the right side there is -1/9. Thus r is
+transcendental, as are 1-r/2 and the limiting error r/2.
+
+Using alternating rational series for the Machin formula for pi and
+for cosine at rational endpoints, FreeMarkedLimit.py certifies
+
+   0.276823808628955 < r/2 < 0.276823808628960.
+
+The cosine side of (4) is decreasing on (0,1) and its rational side
+is increasing, so the two endpoint signs suffice. For the transcendence
+theorem see https://encyclopediaofmath.org/wiki/Gel%27fond-Schneider_method .
