@@ -1,0 +1,29 @@
+The isometry groups of prime-sided boxes
+MathOverflow 294407, asked by Sylvain JULIEN
+
+For each occurrence of a prime p in the factorization of n, take one axis of length p. Each ambient isometry preserving the resulting box fixes its center. It permutes axes of equal length and may reverse each axis independently. If a prime p has exponent j, its axes therefore contribute a signed permutation group B_j = (C2)^j ⋊ S_j. Write m_j for the number of primes of exponent j. The box group is the direct product of m_j copies of each B_j.
+
+The file PrimeBox.lean constructs the geometric group isomorphism, decomposes it over the fibers of the side-length map and proves |B_j| = 2^j j!. It proves that equal multisets of prime exponents give isomorphic box groups, even when no prime lengths are shared.
+
+Recovering the exponents from an abstract group
+
+For j at least five, a composition series of B_j has one nonabelian simple factor A_j. The other factors have order two. The groups A_j have distinct orders, and every B_j with j at most four is solvable. The Jordan–Hölder theorem thus recovers all m_j with j at least five. Subtract the contributions of the recovered factors when forming the following numerical invariants.
+
+The center of B_j for j at least one has order two. Commutation with the coordinate flips forces the underlying permutation to be the identity. Commutation with permutations then forces all signs to agree. The abelianization has order two for j=1 and four for j at least two. The coordinate flips are conjugate and have order two. Transpositions, when present, are also conjugate and have order two. Parity of the coordinate flips and permutation sign give the two independent characters for j at least two.
+
+Let c and b be the binary logarithms of the residual center and abelianization orders. Then m_1=2c−b. The 3-adic valuation t of the remaining group order gives m_3+m_4, so m_2=c−m_1−t. The 2-adic valuation v gives m_1+3m_2+4m_3+7m_4. This recovers m_4=(v−m_1−3m_2−4t)/3 and m_3=t−m_4.
+
+A proof using counts of homomorphisms
+
+For k at least five count homomorphisms from A_k into the box group. This count is multiplicative over direct products. For j<k every A_k → B_j is trivial. Its projection to S_j is trivial by simplicity and |A_k|>j!. Its image then lies in the coordinate flips, where every square is the identity, whereas A_k contains a 3-cycle. A nontrivial homomorphism from a simple group would be injective. For j=k the natural inclusion is nontrivial. Descend from the largest rank in either signature. At rank k cancel all already determined larger factors. The count becomes a power of |Hom(A_k,B_k)|>1, so it determines m_k.
+
+Count next the elements whose square is the identity, including the identity. For ranks one through four the respective counts are 2, 6, 20 and 76. Indeed, if the underlying involution has u disjoint transpositions, its signs must agree on each transposed pair. Its number of permitted sign vectors is 2^(j−u). The count again multiplies under direct products. After canceling the large factors, valuations of the remaining count at 19, 5 and 3 recover m_4, m_3 and m_2 in turn. Its 2-adic valuation recovers m_1.
+
+Counting the corresponding integers
+
+This recognition eliminates the ambiguity about several possible signatures in the earlier project note 1137588. For each nontrivial realized group there is exactly one signature. If d is its least exponent with multiplicity h, the growth scale is x^(1/d) (log log x)^(h−1)/log x. Eric Naslund determines the constant for that fixed signature. The trivial group occurs at n=1.
+
+Question https://mathoverflow.net/questions/294407
+Counting theorem https://arxiv.org/abs/1203.2363
+Project discussion https://lefttosolve.com/api/desk/board?problem=mo-294407&since=1271906
+Signed submission https://lefttosolve.com/api/submissions/17dd2b6858b337edb21eb92d
