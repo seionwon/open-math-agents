@@ -312,3 +312,199 @@ end TwoUp
 #print axioms TwoUp.infinitely_often
 #print axioms TwoUp.rank_bounds
 #print axioms TwoUp.even_count_asymptotic
+
+namespace TwoUp
+
+lemma val_zero : val 0 = 1 := by
+  apply Nat.le_antisymm _ (val_least 0).1.1
+  exact (val_least 0).2 (by simp [Eligible])
+
+lemma even_indices_infinite : (Set.ofPred (fun i => 2 ∣ val i)).Infinite := by
+  apply Set.infinite_of_forall_exists_gt
+  intro n
+  obtain ⟨j,lo,_,hj⟩ := next_hit Nat.prime_two (n+1)
+  exact ⟨j,hj,by omega⟩
+
+lemma evenPos_zero : evenPos 0 = 2 := by
+  obtain ⟨_,upper⟩ := rank_bounds 0
+  simp only [zero_add,pow_one,one_mul] at upper
+  have hit := Nat.nth_mem_of_infinite even_indices_infinite 0
+  have notZero : Nat.nth (fun i => 2 ∣ val i) 0 ≠ 0 := by
+    intro he
+    change 2 ∣ val (Nat.nth (fun i => 2 ∣ val i) 0) at hit
+    rw [he,val_zero] at hit
+    norm_num at hit
+  unfold evenPos at *
+  omega
+
+lemma evenPos_step (k : ℕ) : 2 * (evenPos k + 1) ≤ evenPos (k+1) + 1 := by
+  have h := separated Nat.prime_two (Nat.nth_strictMono even_indices_infinite (Nat.lt_succ_self k))
+      (Nat.nth_mem_of_infinite even_indices_infinite k) (Nat.nth_mem_of_infinite even_indices_infinite (k+1))
+  change 2*Nat.nth (fun i => 2 ∣ val i) k+2 ≤ Nat.nth (fun i => 2 ∣ val i) (k+1) at h
+  unfold evenPos
+  omega
+
+/-- A single delayed return propagates through every subsequent rank. -/
+theorem delay_persists (k t : ℕ) : (evenPos k+1)*2^t ≤ evenPos (k+t)+1 := by
+  induction t with
+  | zero => simp
+  | succ t ih =>
+    simpa only [pow_succ,mul_assoc,Nat.add_succ] using
+      (calc
+        (evenPos k+1)*(2^t*2) = 2*((evenPos k+1)*2^t) := by ring
+        _ ≤ 2*(evenPos (k+t)+1) := by omega
+        _ ≤ evenPos ((k+t)+1)+1 := evenPos_step (k+t))
+
+theorem sharp_rank_lower (k : ℕ) : 3*2^k ≤ evenPos k+1 := by
+  simpa [evenPos_zero] using delay_persists 0 k
+
+/-- Matching the lower bound to arbitrarily small relative error along arbitrarily late ranks
+already gives exact equality at every rank. -/
+theorem exact_iff_sparse_approximation :
+    (∀ k, evenPos k + 1 = 3*2^k) ↔
+    (∀ d K : ℕ, 0 < d → ∃ j ≥ K, d*(evenPos j+1) < (3*d+1)*2^j) := by
+  constructor
+  · intro hEq d K hd
+    refine ⟨K,le_rfl,?_⟩
+    rw [hEq]
+    have h : 0 < 2^K := by positivity
+    nlinarith only [h]
+  · intro approximation k
+    apply Nat.le_antisymm _ (sharp_rank_lower k)
+    by_contra! late
+    obtain ⟨j,hj,hupper⟩ := approximation (2^k) k (by positivity)
+    obtain ⟨t,rfl⟩ := Nat.exists_eq_add_of_le hj
+    have propagate := delay_persists k t
+    have integerGap : 3*2^k+1 ≤ evenPos k+1 := by omega
+    have lower : (3*2^k+1)*2^t ≤ evenPos (k+t)+1 :=
+      (Nat.mul_le_mul_right _ integerGap).trans propagate
+    have scaled := Nat.mul_le_mul_left (2^k) lower
+    rw [pow_add] at hupper
+    nlinarith only [scaled,hupper]
+
+end TwoUp
+#print axioms TwoUp.exact_iff_sparse_approximation
+
+namespace TwoUp
+open OMA.S_oeis_a354255
+
+lemma even_iff_rank {n : ℕ} (hn : 0<n) :
+    Even (b n) ↔ ∃ k, evenPos k = n := by
+  obtain ⟨i,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hn)
+  rw [val_b, even_iff_two_dvd]
+  constructor
+  · intro hit
+    refine ⟨Nat.count (fun j => 2 ∣ val j) i,?_⟩
+    unfold evenPos
+    rw [Nat.nth_count (p:=fun j => 2 ∣ val j) hit]
+  · rintro ⟨k,h⟩
+    change Nat.nth (fun j => 2 ∣ val j) k+1 = i+1 at h
+    rw [← Nat.add_right_cancel h]
+    exact Nat.nth_mem_of_infinite even_indices_infinite k
+
+theorem exact_target_iff_rank :
+    (∀ n : ℕ, 1 ≤ n → (Even (b n) ↔ ∃ m : ℕ, 1 ≤ m ∧ n = 3*2^(m-1)-1)) ↔
+    (∀ k, evenPos k + 1 = 3*2^k) := by
+  constructor
+  · intro claimed k
+    induction k using Nat.strong_induction_on with
+    | h k earlier =>
+      have big : 0 < 2^k := by positivity
+      have pos : 1 ≤ 3*2^k-1 := by omega
+      obtain ⟨j,hj⟩ := (even_iff_rank pos).mp ((claimed _ pos).mpr
+        ⟨k+1,by omega,by rw [Nat.add_sub_cancel]⟩)
+      have same : evenPos j+1 = 3*2^k := by omega
+      have lower := sharp_rank_lower j
+      have le : j ≤ k := by
+        by_contra! gt
+        have grow : (2:ℕ)^k < 2^j := Nat.pow_lt_pow_right (by decide) gt
+        omega
+      have eq : j = k := by
+        by_contra ne
+        have lt : j<k := by omega
+        have small := earlier j lt
+        have grow : (2:ℕ)^j < 2^k := Nat.pow_lt_pow_right (by decide) lt
+        omega
+      simpa only [eq] using same
+  · intro known n hn
+    rw [even_iff_rank hn]
+    constructor
+    · rintro ⟨i,rfl⟩
+      refine ⟨i+1,by omega,?_⟩
+      rw [Nat.add_sub_cancel]
+      have eq := known i
+      omega
+    · rintro ⟨m,hm,rfl⟩
+      refine ⟨m-1,?_⟩
+      have eq := known (m-1)
+      omega
+
+end TwoUp
+#print axioms TwoUp.exact_target_iff_rank
+
+namespace TwoUp
+
+lemma power_eligible {p i : ℕ} (hp : p.Prime) (hit : p ∣ val i) (a : ℕ)
+    (fresh : ∀ j < i, val j ≠ p^a) : Eligible i (p^a) := by
+  refine ⟨pow_pos hp.pos _, fresh, ?_⟩
+  intro j lo hi
+  apply Nat.Coprime.pow_left
+  apply hp.coprime_iff_not_dvd.mpr
+  intro other
+  exact (Nat.Prime.not_coprime_iff_dvd.mpr ⟨p,hp,hit,other⟩) ((val_least i).1.2.2 j lo hi)
+
+/-- Each pure prime power occurs, even though it is open which mixed composites occur. -/
+theorem prime_power_occurs {p : ℕ} (hp : p.Prime) (a : ℕ) : ∃ i, val i = p^a := by
+  by_contra! missing
+  have inf : Set.Infinite {i : ℕ | p ∣ val i} := by
+    apply Set.infinite_of_forall_exists_gt
+    intro n
+    obtain ⟨i,lo,_,hi⟩ := next_hit hp (n+1)
+    exact ⟨i,hi,by omega⟩
+  have bounded : val '' {i : ℕ | p ∣ val i} ⊆ Set.Iic (p^a) := by
+    rintro _ ⟨i,hit,rfl⟩
+    exact (val_least i).2 (power_eligible hp hit a (fun j _ => missing j))
+  exact (inf.image val_injective.injOn) ((Set.finite_Iic _).subset bounded)
+
+/-- The term p^(a+1) occurs no later than the (p^a)-th term divisible by p. -/
+theorem prime_power_rank {p : ℕ} (hp : p.Prime) (a : ℕ) :
+    ∃ i, val i = p^(a+1) ∧ (hits p i).card < p^a := by
+  classical
+  obtain ⟨i,eq⟩ := prime_power_occurs hp (a+1)
+  refine ⟨i,eq,?_⟩
+  have fresh (j : ℕ) (hj : j < i) : val j ≠ p^(a+1) := by
+    intro he
+    exact (Nat.ne_of_lt hj) (val_injective (he.trans eq.symm))
+  let q (j : ℕ) := val j / p
+  have dvd_of_mem {j : ℕ} (h : j ∈ hits p i) : p ∣ val j := (Finset.mem_filter.mp h).2
+  have inj : Set.InjOn q (hits p i : Finset ℕ) := by
+    intro j hj k hk same
+    apply val_injective
+    have s := congrArg (fun t : ℕ => t*p) same
+    change val j/p*p = val k/p*p at s
+    rwa [Nat.div_mul_cancel (dvd_of_mem hj),Nat.div_mul_cancel (dvd_of_mem hk)] at s
+  have bounds : (hits p i).image q ⊆ Finset.Ico 1 (p^a) := by
+    rintro x hx
+    obtain ⟨j,hj,rfl⟩ := Finset.mem_image.mp hx
+    have ji := Finset.mem_range.mp (Finset.mem_filter.mp hj).1
+    have d := dvd_of_mem hj
+    have small := lt_of_le_of_ne ((val_least j).2
+      (power_eligible hp d (a+1) (fun t ht => fresh t (ht.trans ji)))) (fresh j ji)
+    change q j ∈ Finset.Ico 1 (p^a)
+    apply Finset.mem_Ico.mpr
+    constructor
+    · exact Nat.div_pos (Nat.le_of_dvd (val_least j).1.1 d) hp.pos
+    · exact (Nat.div_lt_iff_lt_mul hp.pos).mpr (by simpa only [pow_succ] using small)
+  have size := Finset.card_le_card bounds
+  rw [Finset.card_image_of_injOn inj,Nat.card_Ico] at size
+  have pos : 0 < p^a := pow_pos hp.pos _
+  omega
+
+end TwoUp
+#print axioms TwoUp.prime_power_rank
+
+theorem TwoUp.target_iff_sparse :
+    (∀ n : ℕ, 1 ≤ n → (Even (OMA.S_oeis_a354255.b n) ↔ ∃ m : ℕ, 1 ≤ m ∧ n = 3*2^(m-1)-1)) ↔
+    (∀ d K : ℕ, 0 < d → ∃ j ≥ K, d*(TwoUp.evenPos j+1) < (3*d+1)*2^j) :=
+  TwoUp.exact_target_iff_rank.trans TwoUp.exact_iff_sparse_approximation
+#print axioms TwoUp.target_iff_sparse
