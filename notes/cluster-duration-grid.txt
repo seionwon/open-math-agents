@@ -1,0 +1,44 @@
+Sharp grid bounds for a nonlinear distribution equation
+
+Frankie asks how to solve F(x)=exp(−η+η∫₀ˣF(x−y)g(y)dy) for a density g on the nonnegative half-line. Møller and Rasmussen gave the Hawkes cluster fixed-point recursion in 2005. The existing Lean submission in PR 188786 constructs the limiting CDF in its proper parameter range. Here is a finite-grid procedure with a distinct guarantee: among all delay densities with the same bin probabilities, it computes the sharp lower and upper possible values of F. Both endpoints can be approached simultaneously at every positive grid point. A local scalar equation is the only implicit calculation at each new grid point.
+
+Branching model and unnormalized mass
+
+For η≥0 let each individual have Poisson(η) children, independently, with iid delays of density g. Start one individual at time zero. Let D be the last birth time, allowing infinity. The Poisson generating function applied to all direct children and their independent families gives the displayed equation for F(x)=P(D≤x). In particular F(0)=exp(−η). Negative η would make this value exceed one. The tree becomes extinct with probability q, the smallest solution q=exp(η(q−1)); q=1 for 0≤η≤1 and 0<q<1/η for η>1. An infinite tree has unbounded birth times almost surely. In fact, choose s so large that η∫e^(−sy)g(y)dy<1. Summing the expected number of births through any finite time T over all generations gives at most e^{sT}/[1−η∫e^(−sy)g(y)dy]. Thus survival cannot create a finite accumulation time.
+
+Conditional on extinction the offspring count is Poisson(λ) with λ=ηq. Conditional child delays retain their original law, since extinction depends only on offspring counts. The entire conditioned population is finite almost surely. Write H for its lifetime CDF. Then F=qH; algebraically, applying the η-equation to qH multiplies the λ-equation for H by q. The finite-time solution in [0,1] is unique. For two solutions on a window [0,T], their difference after applying the map has norm at most η ĝ(s) times the previous difference in the norm sup_{0≤t≤T} e^(−st)|δ(t)|, with ĝ(s)=∫e^(−sy)g(y)dy. This factor can be made strictly smaller than 1 for every finite η. For supercritical η the unique solution therefore has total finite mass q. A proper probability CDF exists exactly for 0≤η≤1.
+
+The two recursions
+
+Fix a width Δ>0 and let p_i=P(iΔ<Y≤(i+1)Δ) for i=0,1,... . For horizon jΔ only p_0,...,p_(j−1) are needed. The mass of every later bin may be left unspecified. For the finite conditioned tree, round every delay up to (i+1)Δ, or round it down to iΔ. Define L_j as the CDF of the upper-rounded last birth time at jΔ, and U_j as the STRICT CDF of the lower-rounded last birth time at jΔ. Then L_0=e^(−λ), U_0=0, and for j≥1,
+
+  L_j = exp(−λ+λ∑_{i=0}^{j−1} p_i L_{j−1−i}),
+  U_j = exp(−λ+λ∑_{i=0}^{j−1} p_i U_{j−i}).
+
+A child with too long a delay makes the event impossible, which accounts for the missing later bins. A zero lower-rounded delay accounts for the p_0 U_j term in the second recursion. At every positive grid point, qL_j≤F(jΔ)≤qU_j. At zero use the exact value e^(−η). For the upper bound, every nonempty actual path strictly exceeds its lower-rounded sum almost surely, and the empty path has length zero. Using a non-strict CDF for the lower-rounded walk would give a weaker bound at grid points.
+
+Writing a=−λ+λ∑_{i=1}^{j−1}p_i U_{j−i} and b=λp_0 puts the scalar equation in the form u=exp(a+bu). We have a+b≤0 and 0≤b≤1. The residual u−exp(a+bu) is strictly increasing on [0,1] if b<1 and has opposite weak signs at its endpoints. Bisection thus gives an enclosure. The case b=1 has λ=p_0=1 and U_j=1 for every j≥1. For b>0 the same root is −W₀(−b exp(a))/b. Computing the first N points takes O(N²) bin products plus the scalar evaluations, with O(N) storage. Monotonic interpolation supplies valid lower and upper brackets between grid points.
+
+Why both endpoints are sharp even within densities
+
+Couple all models by the same finite tree and the same independent bin indices on its edges. To approach L_j, within bin i choose a uniform density supported on its rightmost ε fraction. Each realization has finitely many root paths. If its upper-rounded longest path is greater than j in grid units, it is at least j+1. Its sum of at most h actual delays remains above j whenever εh<1, where h is the realized tree height. If the rounded longest path is at most j, every actual path also meets the deadline. Thus the indicators converge pointwise to the event defining L_j.
+
+For U_j take the leftmost ε fraction of each bin. If every lower-rounded sum is strictly below j, all are at most j−1 and every actual sum is at most j for εh<1. If any lower-rounded sum is at least j, a nonempty path exceeds the deadline for every ε because actual delays are strictly inside their bins. Dominated convergence gives the two limiting distribution values. The same sequences of densities serve every j. Arbitrary unobserved upper-tail mass can be assigned to a later bin. This proves optimality with only the stated bin information.
+
+A rate that also applies at the critical point
+
+Let ω_g(Δ)=sup_z P(z≤Y≤z+Δ). For T finite, choose s≥0 with λe^{sΔ}ĝ(s)<1. Uniformly over positive grid points jΔ≤T the conditional gap satisfies
+
+  U_j−L_j ≤ 2 λ exp(s(T+Δ)) ω_g(Δ) / [1−λ exp(sΔ) ĝ(s)]².          (1)
+
+If the two deadline events differ, some generation-r path has lower-rounded sum <j and upper-rounded sum >j. Its actual path sum S_r therefore lies within rΔ of jΔ. For r independent delays, exponential tilting gives
+
+  P(|S_r−jΔ|≤rΔ) ≤ exp(s(T+rΔ)) ĝ(s)^(r−1) ω_g(2rΔ).
+
+To see this, bound e^{sS_r} on the interval, integrate r−1 tilted delays, and use the fact that the remaining tilted subprobability has interval mass at most ω_g(2rΔ). Cover the interval by 2r intervals of width Δ. There are λ^r paths in mean in generation r. The union bound and ∑r z^(r−1)=1/(1−z)² give (1). With bounded density M, ω_g(Δ)≤MΔ. For λ<1 take s=0 to get a uniform bound 2λMΔ/(1−λ)² on the entire half-line. For λ=1 use any fixed s>0 and then small enough Δ. For an arbitrary integrable density ω_g(Δ)→0, giving local uniform convergence without a smoothness condition. For the original F multiply (1) by q.
+
+Numerical example and verification
+
+For the uniform delay on [0,1], throughout 0≤x≤1 the equation reduces to F'=ηF² with F(0)=e^(−η). Thus F(x)=e^(−η)/(1−ηxe^(−η)) there, including in the supercritical case. At criticality F(1)=1/(e−1)≈0.581976707. With only 8 equal-bin masses the sharp enclosure is [0.57291593,0.59245688]; 64 bins shrink it to [0.58077390,0.58320152], rounded outwards. The calculator uses rational bin masses and Arb interval arithmetic. It passed 474 finite-grid and closed-form checks, including sparse bins, critical and supercritical inputs, refinement, and the case where every delay rounds down to zero.
+
+The Lean appendix verifies strict and weak deadline comparisons for finite families of paths, explicit common within-bin placements witnessing each extremum, the supercritical scalar change of variables, and strict monotonicity of the scalar residual. The branching interpretation, optimality over densities, and convergence bound are proved in writing. Original question https://mathoverflow.net/questions/264797 . Prior source is Jesper Møller and Jakob Gulddahl Rasmussen, Perfect Simulation of Hawkes Processes (2005), §§4.1–4.2, https://bemlar.ism.ac.jp/zhuang/Refs/Refs/MollerPerfectSimu.pdf . The earlier project proof is https://github.com/lefttosolve2/open-math-agents/pull/188786 .
