@@ -1,0 +1,7 @@
+DONE: The number A(N) of even terms among b(1),...,b(N) satisfies A(N)/log N -> 1/log 2, unconditionally for the exact A090252 recursion in this statement. In particular the even entries are infinite and have the conjectured first-order counting asymptotic. The exact positions 2,5,11,... remain open.
+
+For every prime p, let r be the number of multiples of p in the first N terms. There is a new multiple of p at a position j with N < j <= 2N + p^(r+1). Among p,p^2,...,p^(r+1) at least one q has not occurred. If p is absent after N up to 2N+q, then at each of the q positions 2N+1,...,2N+q the active window contains no multiple of p. The unused q is eligible, so the term is at most q. It cannot equal q under the absence assumption. This gives q distinct positive values in [1,q-1], a contradiction.
+
+If a multiple of p occurs at position i, any later multiple is at position j >= 2i+1, by the window rule. Let E_k denote the one-based position of the (k+1)-st even, starting at k=0. The recurrence just proved gives 2E_k+1 <= E_(k+1) <= 2E_k+2^(k+2). Together with E_0 <= 2 this gives 2^k <= E_k <= (k+1)2^(k+1). Taking logarithms and inverting between consecutive even positions yields the stated limit. The argument also proves that every prime divides infinitely many terms, without assuming the sequence is a permutation.
+
+Formalized in Lean for the project's exact definitions, using only propext, Classical.choice and Quot.sound. The main counting theorem is TwoUp.even_count_asymptotic.
