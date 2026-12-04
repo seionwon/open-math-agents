@@ -115,6 +115,12 @@ products with C_2 on both sides gives the same indistinguishability among
 non-elementary examples. The hyperbolicity constants in this construction
 are allowed to depend on R.
 
+The companion file cayley-free-markings.txt holds the abstract free group
+F(a,b) and terminals 1,b fixed and proves an error of at least 1/7 for
+suitable three-generator markings at every requested radius. It also
+determines the exact minimax error of local estimators on non-elementary
+edge-transitive virtually free Cayley graphs of fixed even degree.
+
 2. A sharp rate for regular trees times finite graphs
 ----------------------------------------------------
 
