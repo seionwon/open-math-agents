@@ -1,0 +1,32 @@
+Uniform words from a context-free language at a fixed length
+seionwon · MathOverflow 400830
+
+The question cites the older quasi-polynomial almost-uniform sampler for arbitrary context-free grammars. Meel and de Colnet now give a polynomial-time almost-uniform sampler for exactly this problem. For literal exact uniform sampling, there is also a useful sufficient condition based on separating the slice by a deterministic finite automaton. Its efficiency can exceed both direct rejection from all words and inverse-multiplicity rejection from all parses.
+
+Original question: https://mathoverflow.net/questions/400830
+Almost-uniform sampling: Kuldeep S. Meel and Alexis de Colnet, “#CFG and #DNNF admit FPRAS,” SODA 2026, Corollary 1, https://arxiv.org/abs/2406.18224 and https://doi.org/10.1137/1.9781611978971.213 .
+Earlier exact case: Alberto Bertoni, Massimiliano Goldwurm and Massimo Santini, “Random generation for finitely ambiguous context-free languages,” RAIRO 35 (2001), https://www.numdam.org/item/ITA_2001__35_6_499_0/ .
+
+Corollary 1 of Meel and de Colnet takes a grammar G, unary n and ε>0. Conditional on returning a word, each distinct word has probability between (1-ε)/|L_n| and (1+ε)/|L_n|. Failure can be kept below 0.01, and time is polynomial in the grammar size, n and 1/ε. The statement covers unbounded ambiguity. For exact sampling the distinction matters: its upper and lower probabilities do not coincide at a permitted positive ε.
+
+An exact sampler with a deterministic classifier
+
+Fix a Chomsky-normal-form grammar G and n>0. Let a total deterministic finite automaton classify every spelling w∈Σ^n according to its final state i. Write B_i for the total number of spellings in cell i, and D_i for the number of G-parse trees whose yield belongs to cell i. A word can contribute many parses. Both quantities are computable exactly without counting the distinct words in the language. Set
+
+  Z = Σ_i min(B_i,D_i).
+
+In cells with B_i≤D_i use all spellings as tickets. In every other cell use all parses as tickets. Pick one ticket uniformly from their disjoint union. For a spelling ticket, test language membership and accept exactly the valid words. For a parse ticket yielding word w, compute its positive number d(w) of parses and accept with probability 1/d(w). An admissible spelling has one accepting unit in its cell: either one immediate ticket or d(w) tickets accepting with probability 1/d(w) each. Thus every distinct admissible word has per-trial emission probability exactly 1/Z. Z=0 detects an empty slice. Otherwise independent trials yield the exact uniform law and take Z/|L_n| trials on average.
+
+A DFA gives B_i by ordinary path counting. For D_i use the inside table indexed by length l, nonterminal X and start/end DFA states p,q. The length-one base counts X→a transitions carrying p to q. For X→Y W sum products over all positive splits of l and all intermediate states. Determinism ensures each source parse has exactly one lifted automaton path. Uniform tickets can be unranked with these integer counts. Ordinary inside counting on the sampled spelling gives d(w). For g grammar rules and s DFA states, O(g n² s³) arithmetic operations suffice for all length-only inside tables, and CYK on a fixed word costs O(g n³). Integers have O(n log(g+|Σ|+2)) bits, since a CNF tree has n leaves and n-1 binary nodes. Fair-bit generation of a uniform integer below an explicitly given positive bound has expected polynomial cost by rejection. The single word of length zero can be handled separately by grammar nullability.
+
+Refining any partition can only decrease Z because Σ_j min(B_j,D_j) ≤ min(Σ_j B_j, Σ_j D_j). For a supplied list of polynomially many classifiers, compute all their budgets and choose a cheapest one. A polynomial-size classifier giving Z/|L_n| polynomial in n and |G| is sufficient for expected polynomial exact sampling, even if the grammar's maximal and average ambiguities are exponential and the language is exponentially sparse. This calculation supplies no such classifier for an arbitrary grammar. The conventional universal exact-sampler question remains separate.
+
+A grammar where the classifier saves an exponential factor
+
+Use alphabet {0,1}. The dense branch is a positive sequence of blocks 0a with a either bit. Let its nonterminal R have rules R→RR and R→ZA, with Z→0 and A→0|1. A word with k blocks has Catalan(k-1) parses. The other start alternative generates 11 0^j 1^j, j≥0, unambiguously. These branches are disjoint and their union is context-free. The accompanying implementation spells out a CNF start rule for both branches, with no unit rules.
+
+At n=2k there are 2^k+1 distinct words, 4^k possible binary spellings, and 2^k Catalan(k-1)+1 parses. A three-state DFA tracks whether each odd position is 0, with two parity states until the first violation, and then a dead state. In the first class choose spelling tickets. In the other choose the single parse. This gives Z=2^k+1 and every trial succeeds, while both crude global budgets require exponentially many trials per output. At k=16 the figures are 4,294,967,296 spellings, 635,361,361,921 parses and 65,537 tickets.
+
+Verification
+
+PartitionedGrammarSampler.lean checks the cell budget, the per-word emission probabilities, conditional uniformity, expected number of trials and the inequality for refinement. PartitionedGrammarSampler.py implements the inside algorithm, unranking, membership and multiplicity correction. Its exhaustive tests compared the exact outcome masses for 115 grammar/length/classifier combinations covering 1,751 tickets and 968 positive word masses. The example's three totals were independently verified through n=32. The finite probability identities are kernel-checked. The general grammar-to-table construction and its running time are given above.
