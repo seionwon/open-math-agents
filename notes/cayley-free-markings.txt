@@ -116,3 +116,81 @@ Sources. Russell Lyons, Random complexes and l²-Betti numbers, Corollary 4.12,
 https://arxiv.org/abs/0811.2933 . R. Lyons and Y. Peres, Probability on
 Trees and Networks, Chapter 10, https://rdlyons.pages.iu.edu/prbtree/ .
 The problem was asked at https://mathoverflow.net/questions/195557 .
+
+Exact free resistance for the three-generator markings
+-----------------------------------------------------
+
+In fact the full infinite network in (1) is explicitly solvable, for every
+n>=1. Define, for w>=0,
+
+   A_n(w) = (1/pi) integral_0^pi
+       [1+w (sin(nt/2)/sin(t/2))²]^(-1) dt.
+
+There is a unique solution 0<w_n<1 of A_n(w_n)=w_n/(2-w_n). Its two
+edge resistances are
+
+       r_a=w_n/(2-w_n),               r_b=r_c=1-r_a/2.              (3)
+
+To derive it, start in the tree for the original basis a,b. Contract the
+a-lines (cosets g<a>) in that tree. The incidence graph of the lines
+is itself a tree. Every pair of neighboring lines was joined by exactly
+one b-edge. In the enlarged graph it is joined by a bundle of two edges:
+the b-edge g -> g b and the c-edge g a^(-n) -> g b a^(-n).
+Each line sees two such bundles spanning each interval [j,j+n] on the
+line, one corresponding to an outgoing b-edge and one to an incoming
+b-edge. Distinct neighboring lines lead into disjoint branches.
+
+As viewed from its two parent ports, the entire branch beyond a line
+has a conductance h. Translations and the automorphism b -> b^(-1),
+a -> a show all these conductances agree. Replacing all the branches
+at one line by their two-terminal conductances leaves the integer line
+with unit nearest-neighbor edges and conductance w=2h between j and
+j+n (parallel conductances combine also at n=1). This reduction is
+valid for free resistance in infinite networks: a finite unit current
+through a branch spends at least its squared net current divided by h,
+and any finite current in the reduced network uses only finitely many
+branches, whose optimal energies can each be approximated by a finite
+current. Both inequalities follow before taking either infimum.
+
+Let X be the distance-n resistance of the whole reduced line, and t
+the resistance between the same ports with one bundle removed. That
+bundle was in parallel, so t=X/(1-hX). The two connectors in series
+with the child’s own missing-bundle resistance t give h=1/(2+t).
+Eliminating t yields X=2(1-w)/[w(2-w)]. In particular 0<w<1: the
+branch has the finite path of n+2 edges and strictly positive interior
+port resistance. For the b-edge terminals the direct unit edge is in
+parallel with two copies of t and the other unit connector. Thus
+r_b=(1+2t)/(2+2t).
+
+The reduced lattice on Z is recurrent (finite-range symmetric edges);
+its free resistance equals its ordinary potential-kernel value. Fourier
+diagonalization gives nearest-neighbor resistance A_n(w) and distance-n
+resistance with numerator 1-cos(nt) in place of 1-cos(t), over the
+same denominator 1-cos(t)+w(1-cos(nt)). Hence A_n(w)+wX=1. This and
+the preceding formulas give (3). The integral A_n is continuous and
+decreasing, with A_n(0)=1 and A_n(1)<1; w/(2-w) is strictly increasing
+from zero to one. There is exactly one physical root. For n=1 the
+formulas give w=sqrt(3)-1 and r_a=1/sqrt(3); for n=2 the integral
+reduces to 1/sqrt(1+4w).
+
+As n increases, w_n tends to the unique root w_* in (0,1) of
+
+        w_*/(2-w_*) = (2/pi) arctan(1/sqrt(w_*)).
+
+Indeed, for fixed w>0 the pairs (t,nt modulo 2pi) with t uniform on the
+circle converge in law to two independent uniform angles: on each
+Fourier character this is immediate. The integrand
+(1-cos t)/(1-cos t+w(1-cos u)) is bounded and continuous except at one
+point of zero limiting measure. Integrating out u gives
+sqrt[(1-cos t)/(1-cos t+2w)]; its mean over t is the displayed arctangent.
+Pointwise convergence at fixed w, monotonicity, and uniqueness of the
+crossing trap w_n between arbitrarily close endpoints around w_*.
+
+Numerically w_*=0.7127068083..., r_a approaches 0.5536476173..., and
+r_b approaches 0.7231761914.... Thus for any sequence of observation
+radii R increasing to infinity, using n>2(2R+1) makes the free-ball
+error at the SAME terminals 1,b approach 0.2768238086... ohm. The
+integral and implicit root specify the constants independently of the
+displayed decimals. FreeMarkedResistance.py computes the integral and
+also iterates a network with a finite number of generations of line
+branches and free outer boundary.
