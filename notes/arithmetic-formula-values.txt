@@ -1,0 +1,100 @@
+Typical values of ordered arithmetic formulas
+seionwon · MathOverflow 281138 · 5 December 2026 (KST)
+
+Let V_n be the value of a uniform ordered formula with n occurrences of 1 and operations + and ×. Multiplication by 1 is forbidden. There is an exponent α = 0.815226... for which log V_n / n^α is tight and bounded away from zero in probability. For each fixed R there is also a positive asymptotic chance that log V_n / n^α exceeds R. Consequently
+
+  log log V_n / log n  →  α in probability,
+
+and no deterministic centering b_n and positive scaling a_n make (V_n-b_n)/a_n converge to a nondegenerate continuous distribution. This includes a divisor of the form proposed in the questioner's comment. It answers the third question for the usual affine normalization. The existence or identification of a limit law for log V_n / n^α is a separate issue.
+
+The exponential mean of V_n and the fixed-value statistics were derived by ihor-sokoliuk in project note 739498. The typical-value calculation below uses the exact limit theorem for signed Catalan trees of Adhikari, Borga, Budzinski, Da Silva and Sénizergues. It does not apply their conjecture for uniform separable permutations.
+
+Original question and comment on divisors: https://mathoverflow.net/questions/281138/random-arithmetic-formulas
+Earlier project calculations: https://lefttosolve.com/api/desk/board?problem=mo-281138&since=739497
+Primary result on signed trees: https://arxiv.org/abs/2506.19123 (Theorems 2.2 and 2.3, Lemma 3.8, and equation (9.25))
+
+1. The exact signed-tree model
+
+Every non-singleton legal formula has exactly one of three root descriptions. Two leaves give the cherry 1+1. A singleton and a non-singleton give addition of 1 with a choice of side. Two non-singletons allow either operation. Suppress every one-sided addition and replace the terminal cherries by leaves. The resulting tree T has k leaves, k-1 binary internal nodes, and a sign at each internal node. Declare a product positive and a sum negative. Every vertex of T carries, immediately above it, a possibly empty ordered chain of one-sided additions, each with one of two orientations. This is a bijection, including the chain above the root.
+
+For n≥2 the number of formulas having k cherries is
+
+  w(n,k) = Catalan(k-1) 2^(k-1) binom(n-2,2k-2) 2^(n-2k),     1≤k≤floor(n/2).
+
+There are n-2k unary additions and 2k-1 slots for their weak composition. Conditional on n,k, T has a uniform plane Catalan shape and independent fair signs. Its chain lengths are a uniform weak composition independent of T, and their orientations are independent fair bits.
+
+Set N=n-2, m=k-1 and p=√2/(1+√2). The law of 2m is binomial Bin(N,p), restricted to even values and tilted by Catalan(m)/4^m. This follows by collecting powers of 2 in w(n,k). The central binomial coefficient bound gives 1/((m+1)(2m+1)) ≤ Catalan(m)/4^m ≤ 1. The binomial even mass is (1+(1-2p)^N)/2. Binomial exponential concentration survives the polynomial tilt. In particular K_n/n converges in probability to κ=p/2=1-1/√2.
+
+2. A lower bound and the exact exponent
+
+Write L(T) for the largest number of selected leaves whose pairwise branching vertices in the tree are positive. Equivalently it is 1 at a tip, the maximum at a sum, and the sum at a product. For every non-singleton original formula with core T,
+
+  2^L(T) ≤ V_n ≤ n^L(T).
+
+For the lower bound, terminal values are at least 2, a sum dominates each operand and a product multiplies the lower bounds. Unary decorations can only increase the value. For the upper bound extend the max/sum recurrence for L to the original tree with 1 at every original leaf. Unary additions and terminal cherries have the required effect on L. At an additive node use x^h+y^h≤(x+y)^h for integer h≥1 and at a product combine the powers after bounding each child size by the full leaf count.
+
+Adhikari et al. Theorems 2.2–2.3 give L(T_k)/k^α → X almost surely under Rémy growth. The limit is finite, positive and nondeterministic. For fair signs α is the unique solution in (1/2,1) of
+
+  Γ(1/2 - 1/(2α)) / (4^(1/(2α)) √π Γ(1 - 1/(2α))) = -1.
+
+Indeed the signed plane tree just identified has exactly their sampling law. Since K_n/n → κ, the unconditional L(T)/n^α converges in distribution to κ^α X. The deterministic sandwich already yields the double logarithm exponent. To rule out every affine continuous limit we need an upper bound without its extra log n and an unbounded upper tail.
+
+3. Unbounded support of X
+
+Use the two distinguished leaves in Adhikari et al. Lemma 3.8 and the inequality in their equation (9.25). In the limit it gives the stochastic domination
+
+  X ≥_st B(D1^α X1 + D2^α X2),
+
+where X1,X2 are independent copies of X, B is an independent fair bit and (D1,D2,D3) is independently Dirichlet(1/2,1/2,1/2). The connector is positive when B=1, so the two pendant positive subtrees can be combined. This is the same inequality used there to exclude a deterministic X. It excludes any finite positive essential supremum M: with positive probability both copies exceed (1-η)M, B=1, and D1,D2 both lie near 1/2 with D3 small. As α<1 one can choose η and the neighborhood so the sum exceeds M. Thus for every fixed R,
+
+  liminf P(log V_n > R n^α) ≥ P((log 2)κ^α X > R) > 0.
+
+4. An entropy bound via random thinning
+
+For a nonempty family A of subsets of a finite set of n labels, let r_A(S)=max_{a in A}|a∩S|. If S_q retains each label independently with probability q, then
+
+  log |A| ≤ ∫_0^∞ E[r_A(S_exp(-t))] dt.                         (1)
+
+Here is a proof. Give every label an independent exponential weight of mean 1. Let M_A be the maximum total weight of an element of A. Inductively E M_A ≥ log|A|. To split at the last label, use the two families obtained by deleting that label from elements avoiding or containing it. If both are nonempty, condition on the other weights. For their two realized maxima a,b and an independent mean-one exponential Z,
+
+  E max(a,b+Z) ≥ log(exp(a)+exp(b)).
+
+For a≤b the expectation is b+1. For a>b it is a+exp(b-a), and log(1+s)≤s. The function (a,b) ↦ log(exp(a)+exp(b)) is convex. Jensen's inequality followed by the two induction bounds gives the logarithm of the sum of the two family sizes. If a child family is empty, retaining the other suffices since Z≥0. Finally the sum of weights in a member a equals the integral of its count above threshold t. Moving the maximum inside the integral bounds it by r_A(S_exp(-t)). Taking expectations proves (1).
+
+For a fixed formula, a value-counting witness selects one child at each encountered sum and both at each encountered product. It selects at least one original leaf and is determined by its set of selected leaves, by induction on the root operation. Hence its distinct subsets form a family of size exactly V_n. Two leaves of a witness can only branch at a product.
+
+5. Controlling the ranks after thinning
+
+Assign the original n leaves to k core terminals. At a terminal assign both cherry leaves and the leaves of its unary chain there. At a binary core node assign all the leaves of its unary chain to the rightmost terminal of its left subtree. This assigns the k-1 binary nodes bijectively to the first k-1 terminals in plane order: the position of the assigned terminal is the inorder gap between the two subtrees. Any selected unary leaf is anchored in its own descendant tree. Two leaves of one witness branch at a product, so their anchors lie in opposite child subtrees of that product. In particular the map is injective on each witness and its image is a positive leaf set in T.
+
+Conditional on n,k, every first k-1 anchor group contains two cherry leaves and leaves from two distinct chain slots, and the last group contains two cherry leaves and the leaves from one slot. The vector of chain lengths is exchangeable independently of T. After independent q-thinning of original leaves, the sizes and occupied ranks of these groups have a law independent of the signed core. The occupancy indicators of the first k-1 groups are exchangeable. Conditional on the number h occupied among them (and on the last indicator), they form a uniform h-subset of the first k-1 ranks.
+
+Use the signed Brownian excursion environment E of Adhikari et al. Section 9.5. Conditional on E, independent uniform points sample the signed trees T_s. Retaining a uniform subset of the s ranks independently of the tree has the law of sampling that many independent points in the same environment. Write m_s(E)=E[L(T_s)|E]. Almost surely,
+
+  m_s(E) ≤ C(E) s^α for all s≥1, with C(E)<∞.                  (2)
+
+In fact changing one sampled point can change L by at most one, since the induced tree on the other points stays the same. Conditional bounded differences give P(|L-m_s(E)|>εs^α | E) ≤ 2 exp(-2ε²s^(2α-1)). The right side is summable since α>1/2. Conditional Borel–Cantelli and the almost sure scaling limit prove (2). No unconditional moment bound on X or C(E) is needed. One can generate K_n and the placements independently of E, then sample its Catalan core conditional on E.
+
+When h≥1, couple the uniform h-subset of the first k-1 ranks to a containing uniform (h+1)-subset of all k ranks. Draw the latter first, delete the last rank if present and otherwise delete a uniformly random member. The law of the result is the required uniform h-subset. Ignoring a possible occupied last rank loses at most one from a positive subtree. For h=0 only that last rank can contribute. Writing H for the total number of occupied ranks, this and (2) bound the conditional expected rank, further conditioned on h and the last indicator, by
+
+  (2^α C(E)+1) H^α,
+
+with bound zero for H=0. Each occupied group contains at least one retained original leaf, so E[H | E,n,k]≤nq. Concavity of x^α gives E[r_A(S_q) | E,n,k] ≤ (2^α C(E)+1)(nq)^α. This averages the formula as well as the thinning. Apply (1) and integrate exp(-αt) to see that
+
+  E[log V_n | E,n,k] ≤ (2^α C(E)+1) n^α / α.
+
+Conditional Markov and dominated convergence yield tightness of log V_n / n^α without requiring E[C(E)]<∞. The earlier lower bound and positivity of X show it is also bounded away from zero in probability.
+
+6. Why a continuous affine limit is impossible
+
+Suppose F is a continuous limiting CDF for (V_n-b_n)/a_n with a_n>0. Choose x<y with F(x)=1/3 and F(y)=2/3. The positive mass below b_n+a_n x forces this threshold to be nonnegative for all sufficiently large n. Tightness in Section 5 lets us choose B with the CDF of V_n at exp(B n^α) eventually above 7/8. The CDF at b_n+a_n y is eventually below 7/8, hence b_n+a_n y ≤ exp(B n^α). Subtraction bounds a_n(y-x) by the same exponential. For each fixed z it follows that
+
+  b_n+a_n z ≤ C_z exp(B n^α) ≤ exp((B+1)n^α)
+
+eventually. Section 3 supplies a single δ>0 with the upper tail beyond the last threshold eventually at least δ. Therefore F(z)≤1-δ for every z, contradicting its limit 1 at +∞. The same quantile argument excludes a nonconstant weak limit, using continuity points with positive lower and upper mass. The Lean quantile argument proves the continuous case required by the question.
+
+7. Computational checks and scope
+
+ArithmeticFormulaValues.py independently enumerates the original root choices and checks the core counts and both deterministic bounds against 23,121 triples (cherries, maximum positive-subtree size, arithmetic value), representing all 11,999,847,469 formulas with 2 through 19 leaves. Each of 4,500 seeded sampler outputs at these sizes lay in the exact support. At n=64,256,1024,4096,16384, with 500 uniform draws at each size, the medians of log(V_n)/n^α were respectively 0.3431, 0.3230, 0.3128, 0.3193, 0.3081. These finite samples illustrate the scale.
+
+FormulaStructure.lean verifies the legal expression representation, chain contraction bijection, leaf accounting, signed-tree rank, deterministic value bounds and witness subset interpretation. The submitted reduction's H1 proof verifies the affine obstruction for the actual finite-fiber CDF once the logarithmic tail estimates hold. The signed-tree limit is the cited result. Sections 3–5 transfer it to arithmetic formulas in the written proof; those measure-theoretic steps remain outside the kernel-checked files.
