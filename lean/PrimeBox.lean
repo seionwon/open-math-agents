@@ -1126,3 +1126,169 @@ theorem primeBox_iso_iff_signature (m n : ℕ) :
   · exact primeBox_iso_of_signature
 
 end BoxAxes
+
+namespace BoxAxes
+
+abbrev Members (s : Multiset ℕ) := {v : ℕ // 0 < v ∧ primeSignature v = s}
+
+/-- Removing the entire power of one prime erases its exponent from the
+signature, even when a different prime has the same exponent. -/
+lemma signature_ordCompl {v p : ℕ} (hp : p ∈ v.primeFactors) :
+    primeSignature v = v.factorization p ::ₘ primeSignature (ordCompl[p] v) := by
+  classical
+  have rest : (ordCompl[p] v).primeFactors = v.primeFactors.erase p := by
+    rw [← Nat.support_factorization,Nat.factorization_ordCompl,Finsupp.support_erase,Nat.support_factorization]
+  have whole : v.primeFactors.val = p ::ₘ (v.primeFactors.erase p).val := by
+    rw [Finset.erase_val,Multiset.cons_erase hp]
+  unfold primeSignature
+  rw [whole,Multiset.map_cons,rest,Nat.factorization_ordCompl]
+  apply congrArg (Multiset.cons _)
+  apply Multiset.map_congr rfl
+  intro q hq
+  change q ∈ v.primeFactors.erase p at hq
+  exact (Finsupp.erase_ne (Finset.ne_of_mem_erase hq)).symm
+
+lemma splitMember {s : Multiset ℕ} {e : ℕ} (v : Members (e ::ₘ s)) :
+    ∃ a : ℕ × Members s, a.1.Prime ∧ v.val = a.1^e * a.2.val := by
+  have he : e ∈ primeSignature v.val := by
+    rw [v.property.2]
+    exact Multiset.mem_cons_self _ _
+  obtain ⟨p,hp,eq⟩ := Multiset.mem_map.mp he
+  have rest : primeSignature (ordCompl[p] v.val) = s := by
+    have h := (signature_ordCompl hp).symm.trans v.property.2
+    simpa only [eq,Multiset.cons_inj_right] using h
+  refine ⟨(p,⟨ordCompl[p] v.val,Nat.ordCompl_pos p v.property.1.ne',rest⟩),Nat.prime_of_mem_primeFactors hp,?_⟩
+  change v.val = p^e * ordCompl[p] v.val
+  exact (Nat.ordProj_mul_ordCompl_eq_self v.val p).symm.trans
+    (congrArg (fun j : ℕ => p^j * ordCompl[p] v.val) eq)
+
+noncomputable def dirichletWeight (σ : ℝ) (n : ℕ) : ℝ := (n : ℝ)^(-σ)
+
+lemma weight_of_split {n p e w : ℕ} (h : n = p^e*w) (σ : ℝ) :
+    dirichletWeight σ n = (p:ℝ)^(-((e:ℝ)*σ)) * dirichletWeight σ w := by
+  rw [h]
+  unfold dirichletWeight
+  rw [Nat.cast_mul,Nat.cast_pow,Real.mul_rpow (by positivity) (by positivity),
+    ← Real.rpow_natCast_mul (by positivity)]
+  ring_nf
+
+/-- The Dirichlet series of a fixed exponent signature converges absolutely
+whenever each of its exponents times the real argument exceeds one. -/
+theorem summable_signature (s : Multiset ℕ) (σ : ℝ) (hσ : ∀ e ∈ s, 1 < (e:ℝ)*σ) :
+    Summable (fun v : Members s => dirichletWeight σ v.val) := by
+  classical
+  induction s using Multiset.induction_on with
+  | empty =>
+    have one (v : Members 0) : v.val = 1 := by
+      have h := v.property.2
+      simpa [primeSignature,v.property.1.ne'] using h
+    have : Subsingleton (Members 0) := ⟨fun x y => Subtype.ext ((one x).trans (one y).symm)⟩
+    exact Summable.of_finite
+  | cons e s ih =>
+    have low : 1 < (e:ℝ)*σ := hσ e (Multiset.mem_cons_self _ _)
+    have ps : Summable (fun p : ℕ => (p:ℝ)^(-((e:ℝ)*σ))) := Real.summable_nat_rpow.mpr (by linarith)
+    have tail := ih (fun j hj => hσ j (Multiset.mem_cons_of_mem hj))
+    let pick (v : Members (e ::ₘ s)) := Classical.choose (splitMember v)
+    have fact (v : Members (e ::ₘ s)) : v.val = (pick v).1^e * (pick v).2.val :=
+      (Classical.choose_spec (splitMember v)).2
+    have inj : Function.Injective pick := by
+      intro v w h
+      apply Subtype.ext
+      rw [fact v,fact w,h]
+    have both := ps.mul_of_nonneg tail (fun _ => by positivity)
+      (fun _ => Real.rpow_nonneg (Nat.cast_nonneg _) _)
+    apply (both.comp_injective inj).congr
+    intro v
+    exact (weight_of_split (fact v) σ).symm
+
+lemma signature_fresh_prime {p v e : ℕ} (hp : p.Prime) (hv : 0 < v) (he : 0 < e) (fresh : ¬ p ∣ v) :
+    primeSignature (p^e*v) = e ::ₘ primeSignature v := by
+  have hn : p^e*v ≠ 0 := Nat.mul_ne_zero (pow_ne_zero _ hp.ne_zero) hv.ne'
+  have pe : (p^e*v).factorization p = e := by
+    rw [Nat.factorization_mul (pow_ne_zero _ hp.ne_zero) hv.ne',Finsupp.add_apply,
+      hp.factorization_pow,Finsupp.single_eq_same,Nat.factorization_eq_zero_of_not_dvd fresh,add_zero]
+  have mem : p ∈ (p^e*v).primeFactors := Nat.mem_primeFactors.mpr ⟨hp,dvd_mul_of_dvd_left (dvd_pow_self _ he.ne') _,hn⟩
+  have cancel : ordCompl[p] (p^e*v) = v := by
+    rw [pe,Nat.mul_div_cancel_left _ (pow_pos hp.pos _)]
+  rw [signature_ordCompl mem,cancel,pe]
+
+theorem signature_realized (s : Multiset ℕ) (hs : ∀ e ∈ s, 0 < e) : Nonempty (Members s) := by
+  induction s using Multiset.induction_on with
+  | empty => exact ⟨1,by decide,by simp [primeSignature]⟩
+  | cons e s ih =>
+    obtain ⟨v⟩ := ih fun j hj => hs j (Multiset.mem_cons_of_mem hj)
+    obtain ⟨p,hp,hprime⟩ := Nat.exists_infinite_primes (v.val+1)
+    have fresh : ¬ p ∣ v.val := fun h => (not_le_of_gt hp) (Nat.le_of_dvd v.property.1 h)
+    exact ⟨p^e*v.val,Nat.mul_pos (pow_pos hprime.pos _) v.property.1,
+      (signature_fresh_prime hprime v.property.1 (hs e (Multiset.mem_cons_self _ _)) fresh).trans
+        (congrArg (Multiset.cons e) v.property.2)⟩
+
+noncomputable def weightFor (s : Multiset ℕ) (σ : ℝ) (v : ℕ) : ℝ :=
+  if 0 < v ∧ primeSignature v = s then dirichletWeight σ v else 0
+
+theorem summable_weightFor (s : Multiset ℕ) (σ : ℝ) (hσ : ∀ e ∈ s, 1 < (e:ℝ)*σ) :
+    Summable (weightFor s σ) := by
+  classical
+  let A : Set ℕ := {n | 0 < n ∧ primeSignature n = s}
+  have sub : Summable (fun v : A => dirichletWeight σ v.val) := summable_signature s σ hσ
+  have whole : Summable (A.indicator (dirichletWeight σ)) := summable_subtype_iff_indicator.mp sub
+  apply whole.congr
+  intro n
+  by_cases hn : 0 < n ∧ primeSignature n = s <;> simp [A,hn,weightFor]
+
+theorem positive_signature_mass (s : Multiset ℕ) (σ : ℝ) (hs : ∀ e ∈ s, 0 < e)
+    (hσ : ∀ e ∈ s, 1 < (e:ℝ)*σ) : 0 < ∑' v : ℕ, weightFor s σ v := by
+  obtain ⟨v⟩ := signature_realized s hs
+  apply (summable_weightFor s σ hσ).tsum_pos (fun n => ?_) v.val
+  · rw [weightFor,if_pos v.property]
+    exact Real.rpow_pos_of_pos (by exact_mod_cast v.property.1) _
+  · unfold weightFor dirichletWeight
+    split <;> positivity
+
+/-- The larger exponents leave a positive convergence margin below 1/d.
+This controls integers with large heavy part when counting a full signature. -/
+theorem heavy_margin (s : Multiset ℕ) {d : ℕ} (hd : 0 < d) (hs : ∀ e ∈ s, d < e) :
+    0 < ∑' v : ℕ, weightFor s (d:ℝ)⁻¹ v ∧
+    ∃ σ : ℝ, 0 < σ ∧ σ < (d:ℝ)⁻¹ ∧ Summable (weightFor s σ) := by
+  have hd' : (0:ℝ) < d := by exact_mod_cast hd
+  have bound (e : ℕ) (he : e ∈ s) : 1 < (e:ℝ)*(d:ℝ)⁻¹ := by
+    rw [← div_eq_mul_inv,lt_div_iff₀ hd',one_mul]
+    exact_mod_cast hs e he
+  refine ⟨positive_signature_mass s _ (fun e he => hd.trans (hs e he)) bound,
+    2/(2*(d:ℝ)+1),by positivity,?_,summable_weightFor s _ ?_⟩
+  · rw [← one_div,div_lt_div_iff₀ (by positivity) hd']
+    linarith
+  · intro e he
+    have step : (d:ℝ)+1 ≤ e := by exact_mod_cast Nat.succ_le_of_lt (hs e he)
+    rw [← mul_div_assoc,lt_div_iff₀ (by positivity)]
+    linarith
+
+lemma weightFor_nonnegative (s : Multiset ℕ) (σ : ℝ) (v : ℕ) : 0 ≤ weightFor s σ v := by
+  unfold weightFor dirichletWeight
+  split <;> positivity
+
+theorem dirichlet_tail_bound (s : Multiset ℕ) {α σ : ℝ} (hσ : ∀ e ∈ s, 1 < (e:ℝ)*σ)
+    (hα : σ ≤ α) {B : ℕ} (hB : 0 < B) :
+    (∑' v : ℕ, if B ≤ v then weightFor s α v else 0) ≤
+      (B : ℝ)^(σ-α) * ∑' v : ℕ, weightFor s σ v := by
+  have bd (v : ℕ) : (if B ≤ v then weightFor s α v else 0) ≤ (B : ℝ)^(σ-α) * weightFor s σ v := by
+    by_cases h : B ≤ v
+    · rw [if_pos h]
+      by_cases hv : 0 < v ∧ primeSignature v = s
+      · simp only [weightFor,if_pos hv,dirichletWeight]
+        have pos : (0:ℝ) < v := by exact_mod_cast hv.1
+        have dpos : (0:ℝ) < B := by exact_mod_cast hB
+        calc
+          (v:ℝ)^(-α) = (v:ℝ)^(σ-α) * (v:ℝ)^(-σ) := by
+            rw [← Real.rpow_add pos]; congr 1; ring
+          _ ≤ _ := mul_le_mul_of_nonneg_right
+            (Real.rpow_le_rpow_of_nonpos dpos (by exact_mod_cast h) (sub_nonpos.mpr hα))
+            (Real.rpow_nonneg pos.le _)
+      · simp [weightFor,hv]
+    · simp only [if_neg h]
+      exact mul_nonneg (Real.rpow_nonneg (Nat.cast_nonneg _) _) (weightFor_nonnegative _ _ _)
+  have maj := (summable_weightFor s σ hσ).mul_left ((B:ℝ)^(σ-α))
+  have small := Summable.of_nonneg_of_le (fun v : ℕ => ite_nonneg (weightFor_nonnegative s α v) le_rfl) bd maj
+  simpa only [tsum_mul_left] using small.tsum_le_tsum bd maj
+
+end BoxAxes

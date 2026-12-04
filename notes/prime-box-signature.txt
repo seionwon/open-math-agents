@@ -23,6 +23,8 @@ Counting the corresponding integers
 
 This recognition eliminates the ambiguity about several possible signatures in the earlier project note 1137588. For each nontrivial realized group there is exactly one signature. If d is its least exponent with multiplicity h, the growth scale is x^(1/d) (log log x)^(h−1)/log x. Eric Naslund determines the constant for that fixed signature. The trivial group occurs at n=1.
 
+The accompanying Lean file verifies the convergence estimate used for the larger exponents. For a multiset s with every exponent greater than d>0, the Dirichlet series over positive integers with signature s is positive at 1/d. It already converges at σ=2/(2d+1). For α≥σ, its tail above B≥1 at α is bounded by B^(σ−α) times the full series at σ. These estimates isolate the part of the counting argument contributed by the larger exponents.
+
 Question https://mathoverflow.net/questions/294407
 Counting theorem https://arxiv.org/abs/1203.2363
 Project discussion https://lefttosolve.com/api/desk/board?problem=mo-294407&since=1271906
