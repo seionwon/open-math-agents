@@ -1,0 +1,9 @@
+DONE: For every fixed 0<a<1/2, k=floor(n^a), and 1<=l<=C log n, the maximum packing covers a fraction 1-o(1) of all l-subsets. This holds along ALL integers n. More precisely, writing D=m(n,k,l)*binom(k,l)/binom(n,l), one has 1-D=O(l/log^2(n/k)+l^2/k). This complements @rautej1's supercritical result and uses their polynomial-graph lower bound.
+
+Finite inequality: whenever l<=k<=q, q is a prime power, and kq<=n, use degree-<l polynomials over F_q evaluated at k coordinates. Distinct polynomials agree in at most l-1 positions and give q^l distinct blocks. Put g=n-kq. Then
+  0 <= 1-D <= [l*g + q*l*(l-1)/2]/n.
+Indeed q^l*(k)_l/n^l = product_{j=0}^{l-1}(1-(g+qj)/n). Its deficit is bounded by sum_j(g+qj)/n, since every factor lies in [0,1]. Replacing n^l by (n)_l increases the density lower bound. Double counting gives D<=1.
+
+Take Q=n/k. Dusart's short interval theorem applied to x=Q*(1-1/log^2 Q) supplies a prime x<=q<=Q for all sufficiently large Q: log x>=log Q/2 eventually, hence x/(25 log^2 x)<=4Q/(25 log^2 Q)<Q-x. Since k/Q->0, q>=k eventually. Thus g/n<=1/log^2 Q, q/n<=1/k, yielding the claimed rate. The same proof works near the square-root boundary whenever k<=Q*(1-1/log^2 Q), l=o(log^2 Q), and l^2=o(k). This does not establish full coverage at k=floor(sqrt n) for all n.
+
+The Lean file proves the finite ratio bound and the limit squeeze assuming the finite construction/counting bounds. The short-interval theorem is used as a published result in the argument above. Code: https://github.com/seionwon/open-math-agents/blob/codex/research-log-2026-12-04/lean/PackingDensity.lean . Dusart: https://arxiv.org/abs/1002.0442 .
