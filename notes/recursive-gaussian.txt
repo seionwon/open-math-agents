@@ -1,0 +1,143 @@
+Squared Wasserstein error after repeated Gaussian fitting
+Andrei Mihalcea's MathOverflow question 472380
+
+For any finite list of sample sizes M_i ≥ 2, put h_i = 1/M_i, S = Σ h_i and
+D = Σ h_i². Let R be the squared Wasserstein-2 distance from the original
+one-dimensional Gaussian after repeatedly fitting an unbiased sample variance
+and a sample mean to fresh draws from the last fitted Gaussian. With initial
+standard deviation σ, uniformly over the list length and the sample sizes,
+
+  E R = σ² [3S/2 + D/2 − S²/16 + O(S³)],
+  Var R = σ⁴ [5S²/2 + O(S³)]                         as S → 0.
+
+The variance coefficient includes every cross term from an unequal schedule.
+For any sequence of lists with 0 < S → 0 there is also a distributional limit
+
+  R/(σ² S) ⇒ Z² + Y²/2,
+
+where Z and Y are independent standard normals and σ > 0. For a different
+limit in which S → s is finite and the largest h_i tends to zero, the mean
+and variance have the following closed forms. Set
+  μ(s) = s + 2(1 − exp(−s/4)),
+  m₂(s) = (7 exp(2s) + 9)/2 − s − 8 exp(3s/4).
+Then E R → σ² μ(s) and Var R → σ⁴ [m₂(s) − μ(s)²].
+
+Sampling facts and exact moments
+
+Take the original standard deviation as the unit and subtract the original
+location. For generation i put ν_i=M_i−1, u_i=1/ν_i. Write Q_i for the
+independent square root of a chi-square with ν_i degrees of freedom divided
+by ν_i inside the root. Write Z_i for independent standard normals, also
+independent of all Q_i. These are the usual independent sample mean and
+sample variance innovations of a Gaussian sample. The scale is T_i=∏_{j≤i} Q_j,
+starting from T_0=1. The location error is Σ_i √h_i T_{i−1} Z_i. Given all
+the scales it is centered normal with variance A=Σ_i h_i T_{i−1}². Therefore
+
+  R/σ² has the law of A Z² + (T_n−1)²
+
+for a standard normal Z independent of the full scale path. Also E T_i²=1.
+
+Track the seven moments in this order:
+  v = (E T, E T³, E T⁴, E A, E A², E[A T], E[A T²]).
+The initial vector is (1,1,1,0,0,0,0). In one new round write h=1/M,
+u=1/(M−1), a=E Q, b=E Q³=(1+u)a, c=E Q⁴=1+2u. With zero-based indices
+the updated coordinates are
+  (a v₀, b v₁, c v₂, v₃+h, v₄+2h v₆+h²v₂, a(v₅+h v₁), v₆+h v₂).
+This follows directly from A_new=A+hT², T_new=TQ and independence of Q.
+In particular the normalized mean is v₃+2(1−v₀). The normalized second
+raw moment is 3v₄+2(v₆−2v₅+v₃)+v₂−4v₁−4v₀+7. Subtract the squared mean for
+the variance. These equalities are exact for any finite schedule, including
+M_i=2.
+
+Uniform small-noise expansion
+
+The gamma ratio a = Γ((ν+1)/2)/(√(ν/2) Γ(ν/2)) gives
+  a = 1−h/4−7h²/32+O(h³),
+  b = 1+3h/4+17h²/32+O(h³),      c = 1+2h+2h²+O(h³).
+The imported square-root remainder in PR 183326 is uniform for ν≥1. In
+terms of u it bounds |a−(1−u/4+u²/32)| by 1600u³. Substituting u=h/(1−h)
+yields the three displayed bounds on 0<h≤1/2.
+
+Use the following quadratic approximation for the seven coordinates:
+  (1−S/4+S²/32−D/4,  1+3S/4+9S²/32+D/4,  1+2S+2S²,
+   S,  S²,  S+S²/4−D/2,  S+S²−D).
+Substituting in the exact update agrees in all terms of weighted degree at
+most two under S→S+h, D→D+h². Each residual term has a factor h because at
+h=0 the transition is the identity. On 0≤D≤S² and S+h≤1 its absolute value
+is at most C h(S+h)². In particular this bound still works when only one
+sample size dominates. A direct certificate is obtained by setting
+r=S+h, x=S/r, t=h/r, z=D/r² and dividing each residual by r³t. All seven
+quotients are polynomials in bounded arguments, including the bounded
+remainders of a,b,c. The maximum row sum of the linear part of the moment
+update is at most 1+4h. Thus along any schedule the final error in each
+coordinate is bounded by C exp(4S) Σ_i h_i S_i² ≤ C exp(4S) S³, with S_i
+the cumulative reciprocal sample size through i. Substitution gives the
+mean in the first display and the second raw moment 19S²/4+O(S³).
+Subtracting the squared mean gives 5S²/2+O(S³).
+
+Distribution under small total noise
+
+Here σ>0 and S>0. Put G_i=Q_i², ζ_i=G_i−1 and J=Σ_i u_i. Since
+0<h_i≤S, J/S→1. Uniformly over prefixes, E(T_i²−1)²=∏_{j≤i}(1+2u_j)−1
+≤ exp(2J)−1=O(S). The convex combination A/S of the corresponding T²
+therefore converges to 1 in L². Also E(T_i−1)²=2(1−∏_{j≤i} E Q_j)=O(S)
+uniformly, from the bounds on a.
+
+The identity Q_i−1−ζ_i/2=−(Q_i−1)²/2 and |Q_i−1|≤|ζ_i| imply that the
+L² norm of the single-factor remainder is O(u_i), using
+E ζ_i⁴=12u_i²+48u_i³. Now telescope the scale product. In
+  T_n−1−(1/2)Σ_i ζ_i
+the terms (T_{i−1}−1)ζ_i/2 form martingale differences. Orthogonality
+bounds the sum of their variances by O(S)Σ_i u_i=O(S²). The remaining
+terms T_{i−1}(Q_i−1−ζ_i/2) have L² norms bounded by C u_i by independence
+and E T_{i−1}²=1. The L² norm of the entire error is therefore O(S).
+
+Represent each ζ_i as ν_i⁻¹ times a sum of ν_i independent copies of
+χ₁²−1. The sum of the ζ_i/2 has variance J/2. Its largest coefficient
+divided by √(J/2) is at most √(J/2)→0. The sum of the normalized cubed
+absolute coefficients is at most the largest times the sum of their
+squares, so Lyapunov's condition follows from the finite third absolute
+moment of χ₁²−1. Thus (T_n−1)/√S ⇒ N(0,1/2). The external Z is independent
+for each list. Joint convergence with this Z and A/S→1 gives the stated
+weighted chi-square law.
+
+Finite cumulative noise with shrinking mesh
+
+The seven first-order equations in cumulative time, writing U,V,W,B,C,F,G
+for the moment coordinates, are
+  U' = −U/4,   V' = 3V/4,   W' = 2W,   B' = 1,
+  C' = 2G,     F' = V−F/4,  G' = W.
+With the initial vector above their solution at time t is
+  (exp(−t/4), exp(3t/4), exp(2t), t, (exp(2t)−1−2t)/2,
+   exp(3t/4)−exp(−t/4), (exp(2t)−1)/2).
+Substitution into one exact step leaves O_T(h²) error on each bounded
+interval 0≤t≤T. This follows from the three exact one-step expansions and
+the uniform exponential Taylor remainder for |k h|≤1, k=−1/4,3/4,2.
+Iteration of the row bound gives O_T(Σ h_i²) in the seven coordinates.
+Since Σ h_i²≤S max_i h_i, this proves convergence to the displayed vector
+at cumulative time s. The two risk formulas follow by the exact readouts.
+
+Verification and provenance
+
+The Lean file proves the uniform mean and variance inequalities for the
+actual Gaussian/gamma chain, its seven mixed-moment transitions and the
+finite-time limits, building on the Gaussian/gamma integrals in jh005479-sudo's
+PR 183326. The argument for convergence in distribution is given above.
+To rebuild the Lean file against its original dependency, use Lean 4.33.1
+and the project's matching Mathlib. At commit 3957b603f34849e2c56b5f206ba1cdc8ff9a00da
+in the PR head, compile statements/mo-472380.lean as OMAStatements.S_mo_472380,
+then proofs/mo-472380.lean as RecursiveGaussianPrior, then the companion
+RecursiveGaussianLimits.lean. The two principal theorems report the standard
+axioms propext, Classical.choice and Quot.sound.
+
+The calculator agrees with an independent fourth-degree mixed-moment expansion
+on all 341 schedules up to length four drawn from {2,3,7,25}. On (M,2M,3M),
+Var(R)/(σ⁴ S²) is 2.5342314 at M=100 and 2.5000338 at M=100000. For a
+million independently simulated paths with sample sizes (20,50,80,40) and
+σ=1, the empirical mean and variance were 0.162267 and 0.031866, compared
+with exact values 0.162388 and 0.031932. Their Monte Carlo standard errors
+were 0.000179 and 0.000125.
+
+Original question https://mathoverflow.net/questions/472380
+Sampling model and equations (4) and (5) https://arxiv.org/html/2305.17493v3#S4.SS2
+Earlier exact finite moment table and one-round correction https://github.com/lefttosolve2/open-math-agents/pull/183326
