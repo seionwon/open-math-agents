@@ -1,0 +1,73 @@
+Noise in the proposer-optimal stable matching
+
+Vilhelm Agdur asks how stable matchings change under uniformly random transpositions of preference lists. A comment confirms that one side proposes in Gale–Shapley. There are n proposers and n recipients, with all 2n strict rankings independent and uniform initially. At each integer time a uniform person swaps two uniformly chosen distinct positions. Let M_t be the proposer-optimal matching and let D_t be the number of proposers with their original partner divided by n. Write A_n(t)=E D_t, L=log n and τ=n(n−1). All ranks in the argument start at one.
+
+At t=floor(cτ), for every fixed c>0,
+
+    (3/16) exp(−2c) ≤ liminf A_n(t) ≤ limsup A_n(t) ≤ exp(−c).        (1)
+
+At least a fraction 1−exp(−c)−o(1) change partners with probability tending to one, in the sense that any fixed positive slack is allowed. A positive expected fraction still have the original partner. Two independent uniform matchings have expected overlap 1/n. In fact the mutual information between the two matchings, divided by n log n, has liminf at least (3/16)exp(−2c). Thus neither proposed extreme describes the outputs at a positive multiple of the relaxation time.
+
+If t/τ tends to infinity, D_t tends to zero in probability. With the stronger hypothesis t ≥ (3/2+ε)τ log n for fixed ε>0, the joint law of the two matchings approaches the product law in total variation. At the other end, if t=o(n/log n), even the entire matching stays identical with probability tending to one. These results do not identify an exact limiting overlap curve or the earliest time of joint total-variation independence.
+
+1. Two scales on the same matched edge
+
+Pittel proved that in the optimal matching the average rank given to a partner by a proposer, divided by L, converges to one in probability. The average rank given by a recipient, multiplied by L/n, also converges to one in probability. For a single uniformly tagged potential couple, let F be the indicator that they match. Each realized matching has exactly n edges, so E F=1/n. The two preference ranks R,S of the tagged couple are independent uniforms on {1,...,n}. Conditional on a realized profile and on the tagged couple being matched, it is uniform among the n matched edges. Conditioning on F leaves the marginal distribution of the whole profile unchanged.
+
+Put h(r,s)=(1−(r/L+sL/n)/4)_+, where a positive part includes zero. Let g be h with both one-coordinate means removed,
+
+    g(r,s) = h(r,s) − E_U h(r,U) − E_U h(U,s) + E_{U,V} h(U,V).
+
+Here U,V are independent uniform ranks. Both conditional row and column means of g vanish. The two single-coordinate means subtracted are at most 4/L and 4L/n respectively, uniformly. Among matched edges the mean of h is at least one minus one fourth of the sum of the two scaled average ranks. On events where Pittel's estimates hold this is at least 1/2−o(1), and h is always nonnegative. Hence liminf μ_n ≥ 1/2 for μ_n=n E[Fg].
+
+Let V_n=n E[g²]. Double centering is orthogonal projection under the product uniform measure, giving E[g²]≤E[h²]. The value of h² at the corner with both coordinates largest is at most the average on its rectangle, using the positive-quadrant grid with steps 1/L and L/n. Each rectangle has area 1/n. Consequently, already at finite n,
+
+    V_n ≤ ∫∫ (1−(x+y)/4)_+² dx dy = ∫_0^4 u(1−u/4)² du = 4/3.      (2)
+
+The positivity of μ_n eventually makes V_n positive. No independence between the two ranks of an actual matched edge has been assumed.
+
+2. Two tagged ranks give an eigenfunction of the exact walk
+
+For any centered function of the rank of one fixed label in one fixed list, a transposition in that list multiplies its conditional mean by 1−2/(n−1). This follows by summing over the two ordered positions when one of them is the position of the label. All other choices keep its rank. As the list is picked with probability 1/(2n), the full chain has eigenvalue λ=1−1/τ on such a function. A table of two ranks in distinct lists with zero row and column means has eigenvalue β=1−2/τ. Exactly one list can be updated per step. The same calculation applies when the tagged pair was sampled independently and is now fixed throughout the walk. The ordinary (nonabsolute) one-list spectral gap is 2/(n−1). Tensoring the uniform-scan chain gives relaxation time τ. The full chain has period two.
+
+Let P be its transition operator with the pair tag held fixed. Its inner product is uniform averaging. Each transposition is an involution so P is self-adjoint. At even time 2s,
+
+    A_n(2s) = n <F,P^{2s}F> = n ||P^s F||²,
+    <P^s F,g> = β^s <F,g>,
+    A_n(2s) V_n ≥ β^{2s} μ_n².
+
+The first identity uses the same tag at both times. The lower bound in (1) now follows at even times from (2) and β^{floor(cτ)}→exp(−2c).
+
+For odd times, consider a fixed deterministic order for proposing when there is more than one free proposer. If Q proposals occurred on a profile, the proposer prefixes used have total length Q. The sets of candidates who proposed to each recipient also have total size Q. A swap involving neither of the relevant entries of the chosen list leaves the entire proposal transcript identical by induction through the algorithm. The probability of hitting a used entry is at most 2Q/n². Knuth and Wilson's coupon-collector domination gives E Q≤n H_n, where H_n is the harmonic sum. One way to see it is to generate each proposer's order by independent uniform draws with replacement, skipping their personal repetitions. As long as any recipient remains unvisited a proposer is free. All raw draws form an iid uniform sequence, and every previously unvisited recipient receiving a raw draw receives a real proposal. Consequently all lists can be stopped by the time all coupons appear. By stationarity, |A_n(t+1)−A_n(t)|≤2H_n/n and P(M_t≠M_0)≤2t H_n/n. This transfers the even-time result to every time and proves the early claim.
+
+3. Following the old partner yields the upper bound
+
+Fix the original profile. For each proposer its original partner is now a specified label. At time t the probability that this label is in the top K of its list is exactly K/n+λ^t(1_{old rank≤K}−K/n). For the partners of the new matching the expected fraction ranked below top K is at most H_n/K, since proposer ranks sum to the number of proposals and the walk is stationary. Thus at every time,
+
+    A_n(t) ≤ λ^t + K/n + H_n/K.                                   (3)
+
+Take K near sqrt(n H_n). This proves the upper side of (1) and loss of a macroscopic overlap whenever t/τ→∞. The latter convergence in probability also follows from Markov's inequality.
+
+For the high-probability upper bound, continue conditional on the initial profile. Write a_i=1_{old rank≤K}−K/n. The covariance of the two new top-K indicators at distinct proposer lists i,j is (β^t−λ^{2t})a_i a_j. Their centered product is a two-list eigenfunction. Since 0≤β≤λ²<1 for n≥2, |β^t−λ^{2t}|≤(λ²−β)/(1−λ²)=1/(2τ−1), including at t=0. The conditional variance of the average of these indicators is at most 1/(4n)+1/(2τ−1). Chebyshev and the expected fraction H_n/K for the new partners imply that for each η>0 the probability D_t>λ^t+η tends to zero, uniformly in the time sequence.
+
+For mutual information each marginal matching is uniform under recipient relabeling. Given M_t, predict each original partner using the current partner. Fano's inequality for each coordinate, followed by the chain rule and conditioning, gives H(M_0|M_t)≤n log 2 + n(1−A_n(t))log(n−1). Subtract this from log(n!) and apply (1).
+
+4. Product-law convergence at a longer time
+
+The profile never forgets its global sign parity in discrete time. We first show that it mixes within the correct parity class. For one transpositions-only walk on S_n the eigenvalues in the regular representation are r_λ with multiplicity d_λ², indexed by partitions λ of n. Here d_λ is the number of standard tableaux of shape λ, and r_λ is the sum of the contents of the diagram divided by binom(n,2). This is the standard random-transposition character formula. The eigenvalues of the global scan are the arithmetic means of 2n local eigenvalues with product multiplicities. Global sign pairs each eigenvalue with its negative.
+
+Write j=n−λ_1. For j≤n/2, the sum of contents is at most binom(n−j,2)+binom(j,2)−j. The rows below the first contribute at most binom(j,2) horizontally and lose at least j vertically. Thus 1−r_λ≥2j(n−j+1)/(n(n−1)). For all j, each row has size at most n−j and the vertical losses are nonnegative, so 1−r_λ≥j/(n−1). Also sum_{λ: n−λ_1=j} d_λ² ≤ binom(n,j)² j! ≤ n^{2j}/j!. Choose the j entries below the first row and their standard filling. The remaining first row is forced, and the sum of squared dimensions of partitions of j equals j!.
+
+Let Z(s)=sum_λ d_λ² exp(−s(1−r_λ)), and take s=t/n with t≥(3/2+ε)τ log n. Choose a fixed small δ>0 so that 2(3/2+ε)(1−δ)>3. For 1≤j≤δn the contribution is bounded by n^{−(1+η)j}/j! for some η>0. For j>δn use the all-j gap estimate and j!≥(j/e)^j to bound it by [(e/δ)n^{−1/2−ε}]^j. These bounds give Z(s)=1+o(1/n).
+
+For nontrivial global eigenvalues v≥0, v^{2t}≤exp(−2t(1−v)). Summing the right side with multiplicities and excluding 1 gives Z(t/n)^{2n}−1. Use sign symmetry for negative eigenvalues, excluding −1. The sum of squares of all remaining time-t eigenvalues is therefore o(1). On a Cayley graph the squared L² distance, with respect to the full uniform measure, from the uniform distribution on the prescribed parity class is this sum (the constant and sign modes cancel). Cauchy–Schwarz yields total-variation convergence, uniformly in the starting profile.
+
+The matching itself asymptotically discards sign. On the event that some proposer used at most n−2 ranks, choose the first such proposer in a fixed label order and swap their last two entries. This is a measure-preserving involution that keeps the transcript, the event, and the matching fixed, and flips the global sign. The exceptional event requires Q≥n(n−1), hence has probability at most H_n/(n−1). In particular, if b(m) is the conditional mean sign given matching m under the stationary uniform profile, E|b(M)|≤H_n/(n−1). If two otherwise uniform profiles have their signs coupled according to t's parity, their joint matching density relative to independent uniform matchings is 1+(−1)^t b(m)b(m'). Its total-variation distance from independence is at most (E|b(M)|)^2/2. Combining the two estimates proves the asserted convergence. The stated time is a sufficient bound for the outputs.
+
+References and verification
+
+Vilhelm Agdur, original question and proposer-side clarification, https://mathoverflow.net/questions/373240/are-stable-matchings-noise-stable .
+Boris Pittel, The Average Number of Stable Matchings, SIAM Journal on Discrete Mathematics 2 (1989), 530–549, especially the two extremal rank totals and the coupon-collector bound. https://doi.org/10.1137/0402048 .
+Laurent Saloff-Coste, Random Walks on Finite Groups, especially §9.4 on the random transposition representation. https://pi.math.cornell.edu/~lsc/papers/chap5.pdf . Removing the probability 1/n of an identity move converts the with-replacement one-list convention to the one used here.
+
+The project statement gives (1) and the super-relaxation expected-overlap criterion. The first two project subproofs verify the finite reversible inner-product bound, the transition operator for an actual uniform distinct transposition, and the centered-rank eigenvalue. Pittel's probabilistic rank estimates, the link from a proposal transcript to the two rank totals, and the later asymptotic total-variation argument are supplied in writing. The standalone test enumerates all 46,672 profiles and 839,872 possible single steps at n=2,3, checking every computed matching against every stable alternative. It tests the eigenvalues on a basis of centered rank tables and computes even-time correlations over the finite chain. The seeded simulation is separate from these mathematical checks. For n=256 at c=1 the observed overlap was 0.06852 over 48 independent markets (standard error 0.00243).
