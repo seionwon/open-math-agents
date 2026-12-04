@@ -1,0 +1,12 @@
+Orthogonality for fixed uniform integer boxes in growing complex dimension
+MathOverflow 261584, asked by Turbo; Lean statement by DanielSiwecki.
+
+Let A,B,C,D be independent uniforms on the respective integer intervals [-a,a], [-b,b], [-c,c], [-d,d]. The contribution of one coordinate to the Hermitian product has real and imaginary parts R=AC+BD and I=AD-BC. The n-dimensional vectors are orthogonal when n independent copies of (R,I) sum to (0,0). Fix the four widths as n tends to infinity. Write V(j)=j(j+1)/3, u=V(a)V(c)+V(b)V(d) and v=V(a)V(d)+V(b)V(c). Direct finite summation gives E[(tR+sI)^2]=ut²+vs². Reflection of A,B preserves their law and negates both R and I.
+
+The characteristic function φ(t,s)=E[cos(tR+sI)] is real by that reflection. Integrating its nth power over [-π,π]² gives (2π)² P_n exactly, including at n=0. Expand the product over all sampled coordinate sequences and use that the integral of exp(ikt) vanishes for every nonzero integer k. At fixed x,y, the small-angle expansion, applied to each point of the finite support, gives n[φ(x/√n,y/√n)−1] → −(ux²+vy²)/2. Therefore the nth powers converge to exp(−(ux²+vy²)/2).
+
+Here is a bound on the entire torus that justifies integrating the limit. Put N=(2a+1)(2b+1)(2c+1)(2d+1). The origin has mass at least 1/N. When u>0, one sample giving (1,0) has mass 1/N. Likewise v>0 gives (0,1). Since 1−cos(t)≥2t²/π² for |t|≤π, the two unit atoms give 1−φ≥(t²+s²)/(Nπ²). The origin gives 1+φ≥2/N, which is at least (t²+s²)/(Nπ²) everywhere on the torus. Together they imply |φ|≤exp(−(t²+s²)/(Nπ²)). After dilation this becomes an integrable Gaussian bound on the whole plane, with the rescaled integrand cut off outside its square. Dominated convergence and the two Gaussian integrals now give n P_n → 1/(2π√(uv)) if u,v>0.
+
+If u>0 and v=0, the vanishing second moment forces I=0 at every point of the finite sample space. Use the real coordinate alone. The same envelope on s=0 and the one-dimensional Gaussian integral give √n P_n → 1/√(2πu). Under the hypotheses c≤a and d≤b, u=0 forces c=d=0. Then v=0 and P_n=1 for every n. This settles all cases of the standing project statement. Its limit fixes the coordinate widths; simultaneous growth of the widths is a separate asymptotic question.
+
+The Lean proof checks the Fourier inversion, moment calculation, uniform bound, Gaussian integrals and every degenerate case. The native proof imports the existing project statement and proves its exact type. The project checker accepts it using only propext, Classical.choice and Quot.sound.
