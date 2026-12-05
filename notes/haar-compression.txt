@@ -1,0 +1,95 @@
+Eigenvalues after a random orthogonal compression
+Seionwon · 6 December 2026 · https://mathoverflow.net/questions/412112
+
+Let F have n orthonormal columns in R^m, 1<=n<=m, let L be any real
+symmetric matrix with eigenvalues l_i, and let A=(m/n)FᵀLF. An input law
+for the frame is needed. For example one can take F to be any n specified
+eigenvectors and obtain the corresponding rescaled eigenvalues exactly.
+The following assumes the uniform (Haar) real frame. This law keeps the
+columns orthonormal; in the diagnostic example L=I, A=(m/n)I exactly.
+
+1. Exact joint law for finite m,n. Start with the m eigenvalues of L.
+At level d, given the ordered sites x_1,...,x_d, draw fresh independent
+standard normals g_i and set w_i=g_i²/sum g_j². The d-1 new sites are
+the roots of the monic polynomial
+    Q(t)=sum_i w_i prod_{j!=i}(t-x_j).
+Repeat to dimension n. Multiply the final sites by m/n. This constructs
+the full joint spectrum, with multiplicities, also for signed L. Each
+simple root is bracketed by adjacent old sites. A repeated old site of
+multiplicity h retains h-1 copies almost surely, in addition to any roots
+from the remaining secular equation after grouping equal sites.
+
+Indeed the new hyperplane has a uniform unit normal v in the current
+eigenbasis, with squared coordinates w. For a rotated last coordinate v,
+the leading principal cofactor of tI-L is det(tI-L)vᵀ(tI-L)⁻¹v; polynomial
+continuation extends the identity through all old eigenvalues. Successive
+uniform hyperplanes have the required Haar flag by orthogonal invariance.
+For strictly increasing sites x the conditional density on x_i<y_i<x_{i+1}
+is
+    Gamma(d/2)/Gamma(1/2)^d · prod_{j<k}(y_k-y_j)
+                           /sqrt(prod_{i,j}|x_i-y_j|).
+This follows by taking w_i=Q(x_i)/prod_{k!=i}(x_i-x_k): the Dirichlet
+simplex Jacobian in y is Vandermonde(y)/Vandermonde(x), by the Cauchy
+determinant. This is the real orbital corners process. Gorin and Marcus
+treat the general beta process: https://doi.org/10.1093/imrn/rny052 .
+Since E(w_i)=1/d, the mean monic characteristic polynomial without the
+m/n rescaling is (n!/m!) times the (m-n)th derivative of prod(t-l_i).
+Taking the roots of this averaged polynomial generally changes the answer.
+
+2. Finite error bound explaining recovery of a decaying positive spectrum.
+Write T=sum l_i, S=sum l_i², P=FFᵀ, s=m/n. For m>=2 define
+    C=(m-n)/(n(m-1)(m+2)) · [m T²+(m-2)S].
+Then E tr(A)=T and E tr(A²)=S+C, including indefinite L. For positive
+semidefinite L the same C is exactly E||s L^(1/2)P L^(1/2)-L||_F².
+The former matrix has the eigenvalues of A padded by m-n zeros. Ordering
+both spectra decreasingly, the Hoffman-Wielandt inequality therefore gives
+    E sum_i (padded_a_i-l_i)² <= C,
+    Pr(sum_i (padded_a_i-l_i)²>=t) <= min(1,C/t),  t>0.
+At m=n the equality is exact sample by sample. At m=n=1 C is defined
+by zero. For a family with bounded T this proves recovery in squared
+spectral distance as n tends to infinity, with no restriction on m/n.
+If many comparable eigenvalues carry most of T, the same absolute bound
+may be large. For L=I the two spectra can be compared explicitly.
+
+Here are the moment identities. By coordinate symmetry write u=E P_ii,
+a=E P_ii², d=E P_ij² and b=E P_ii P_jj for i!=j. The deterministic
+trace and idempotence identities and two 45-degree rotations give
+    m u=n, a+(m-1)d=u, a+(m-1)b=n u, a=b+2d.
+In the last identity square the two rotated diagonal entries
+(P_ii+P_jj +/- 2P_ij)/2 and add their expectations. Consequently
+    d=n(m-n)/[m(m-1)(m+2)], a=u-(m-1)d.
+By cyclicity E tr(A²)=s²[dT²+(a-d)S]. The signed Lean submission proves
+these moment and Frobenius expectation identities and the Markov bound
+on the squared matrix error directly, under only the stated symmetry
+laws for the moments. The transfer to ordered eigenvalues uses the
+usual symmetric-matrix Hoffman-Wielandt theorem as above.
+
+3. First systematic displacement for a separated positive spike.
+Suppose k positive eigenvalues are fixed as n grows, all other eigenvalues
+being zero. For an isolated l_j with fixed gap from the other k sites,
+the corresponding ordered eigenvalue satisfies
+  E(a_j-l_j) = m(m-n)/[n(m-1)(m+2)] · sum_{i!=j, i<=k} l_i l_j/(l_j-l_i)
+               + O(n^(-3/2)).
+Its variance is 2(m-n)/[n(m+2)] l_j² + O(n^(-3/2)). Constants may depend
+on the fixed spectrum and its gap. The interaction pushes the top spike
+up; the sum of all leading displacements is zero by pair cancellation
+when all spikes are simple. Rank one is exactly unbiased. Its entire
+law is l_1*(m/n)*Beta(n/2,(m-n)/2) for n<m.
+
+To see the expansion work with the k-by-k perturbation
+H_ij=sqrt(l_i l_j)(sP_ij-delta_ij). The second-order eigenvalue formula
+at the diagonal gives H_jj+sum_{i!=j}H_ij²/(l_j-l_i) plus O(||H||³)
+when ||H|| is smaller than a fixed fraction of the gap. This remainder
+bound extends to the complementary event with a larger gap-dependent
+constant, by Weyl's bound and ||H|| bounded below there. Likewise the
+first-order remainder is globally O(||H||²). For uniform moment control,
+X=sP_ii has raw moments E X^h=prod_{r=0}^{h-1}(1+2r/n)/(1+2r/m).
+For fixed h<=4 this equals 1+h(h-1)(1/n-1/m)+O(n^-2), uniformly m>=n.
+In the centered fourth moment the constant and quadratic-in-h terms
+cancel, giving E|X-1|^4=O(n^-2). Polarization expresses sP_ij as half
+the difference between the two normalized rotated diagonal lengths.
+Thus E||H||^4=O_k(n^-2) and E||H||³=O_k(n^-3/2). Taking expectations
+and using the exact d above proves the displacement; Cauchy-Schwarz
+on the first-order remainder gives the variance expansion. This fixed
+rank expansion does not assert that an arbitrary infinite tail has a
+negligible effect at order 1/n.
