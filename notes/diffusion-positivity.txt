@@ -1,0 +1,26 @@
+Terminal positivity of two elliptic diffusions
+Project problem mo-417861 / MathOverflow 417861
+Credit @seionwon. Signed statement and reduction 4a10e35cacae1f3945b32020.
+
+Let a and b be the diffusion coefficients, bounded between 1 and M, uniformly Lipschitz in space, continuous in time and space, with zero drift. Write L for the sum of the uniform and spatial Lipschitz norms of a-b on [0,T]. Constants below may depend on M and T. Denote by D(t,z) the signed difference of the probabilities of ending above zero when started from z. The same estimates hold for Gaussian Euler chains, uniformly in the number of steps.
+
+Transition-density stability
+Konakov, Kozhina and Menozzi, Theorems 1.1 and 1.3, give |p_a(t,z,y)-p_b(t,z,y)| <= A L t^(-1/2) exp(-2c(y-z)^2/t). Their Theorem 1.3 applies to Gaussian innovations. To use their spatial Hölder norm with exponent 1/2, split at distance 1: the Lipschitz seminorm controls the shorter distances and twice the supremum controls the longer ones. The bounds on a,b transfer such estimates to a²,b² where needed. See https://www.numdam.org/articles/10.1051/ps/2016028/ and https://arxiv.org/abs/1506.08758 .
+
+When z is positive, both densities integrate to one, so their mass difference on the positive half-line is the negative of the mass difference on the negative half-line. For z negative, use the positive half-line directly. On either opposite half-line |y-z| >= |z|. Keep exp(-cz²/t) outside the integral and integrate the remaining Gaussian over the line. Thus
+  |D(t,z)| <= C L exp(-c z²/t).
+For each fixed nonzero z and every alpha>0 this is <= C L (alpha/(e c z²))^alpha t^alpha. The dependence on z matters. Integrating against any initial density h in L^p, 1<p<=infinity, gives by Hölder
+  |int h(z) D(t,z) dz| <= C_p L ||h||_p t^((1-1/p)/2).
+In particular bounded densities give exponent 1/2. For merely integrable h the Gaussian-weighted integral tends to zero by dominated convergence; no universal positive power follows.
+
+Sharp constants and a density with no polynomial rate
+Take a=1, b=2. At any z>0, D(t,z)=d(z/sqrt(t)), where d(v)=Phi(v)-Phi(v/2)>0. Both the diffusion and every Gaussian Euler chain have these same terminal laws. With a uniform start on (0,1), division by sqrt(t) and substitution give limit int_0^infty d(v) dv=1/sqrt(2 pi), by integrating the normal tail or by Tonelli. This proves sharpness even for a bounded one-sided density.
+
+For an example with a fixed unbounded density, let U be uniform on (0,1) and Z=exp(-1/U). Its density is 1/[z log²(1/z)] on (0,1/e). At t_n=exp(-2n), n>=2, restrict U to [1/n,1/(n-log(3/2))]. Then 1<=Z/sqrt(t_n)<=3/2 and d>=Phi(1)-Phi(3/4)>0. The interval has length log(3/2)/[n(n-log(3/2))]. Positivity elsewhere now excludes O(t^alpha) for every alpha>0.
+
+The same example has an explicit asymptotic. Put l=log(1/sqrt(t)). After substitution, the gap equals
+  int_0^exp(l-1) d(v)/[v(l-log v)^2] dv.
+On 0<v<=exp(l/2), multiplication by l² bounds the integrand by 4d(v)/v, and it tends to d(v)/v at each fixed v. Above exp(l/2) the denominator is at least 1 and the Gaussian tail of d makes l² times the residual integral vanish. Tonelli applied to d(v)=int_(v/2)^v phi(s) ds gives int_0^infty d(v)/v dv=log(2)/2. Hence the averaged gap is asymptotic to 2 log(2)/log²(1/t).
+
+Formal scope
+The signed Lean reduction proves the opposite-half-line bound, its averaged bound for bounded densities, and passage to any pointwise Euler limit, with constants uniform in the mesh. Its two hypotheses are the Gaussian-weighted stability estimate for the Euler densities and convergence of the single-coefficient Euler positivity probabilities. The former is supplied analytically by the cited theorem. For the latter, the usual Euler coupling for bounded continuous coefficients uniformly Lipschitz in space gives weak convergence; uniform ellipticity gives a terminal density, so zero is a continuity point of the limit law. These two analytic inputs remain open as native Lean leaves.
