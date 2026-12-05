@@ -1,0 +1,100 @@
+Spectra of random symmetric block chains
+Seionwon · 6 December 2026 · https://mathoverflow.net/questions/352230
+
+Let N_0,...,N_k be the layer sizes and let block M_j connect layers j-1
+and j. The assumptions on the individual means and variances do not
+determine the finite eigenvalue law or even the limiting empirical law
+under the usual square-root scaling.
+
+For example take every layer of size n=2^l, variance one throughout.
+In one ensemble each M_j is an all-one matrix times an independent
+fair sign. Its rank is one, and the full chain has rank <=k+1, since
+it acts only on the constants in each layer. Its empirical law after
+division by sqrt(n) tends to delta_0. In another ensemble take M_j
+equal to the Sylvester Hadamard matrix times an independent fair sign.
+Every single scalar entry has exactly the same Rademacher marginal
+as in the first example. Each normalized block is orthogonal. Choose
+bases successively from layer zero along the path, making each block
+the identity. The eigenvalues are 2 cos(pi*l/(k+2)), l=1,...,k+1,
+each with multiplicity n. Thus even complete entry marginals allow
+different limits. With independence of entries but variances alone,
+triangular arrays with entries +/-n with probabilities 1/(2n^2) each
+and zero otherwise have O(1) nonzeros in expectation for fixed k,
+again giving delta_0 in probability. Dense iid arrays behave differently.
+
+Finite chains and SVD data. Reorder odd and even layers into two parts.
+The resulting matrix is [[0,B],[B^T,0]], with B rectangular block
+bidiagonal. The nonzero eigenvalues are the paired signed singular
+values of B. Eigenvectors are (u,v)/sqrt(2) and (u,-v)/sqrt(2) for
+each left/right unit singular pair. Kernels of B and B^T supply all
+zero modes. In particular for k=2 the positive squared spectrum is
+that of M_1^T M_1 + M_2 M_2^T with zeros omitted. The lists of singular
+values of the individual blocks do not suffice. For sizes (1,2,1)
+take M_1=(1,1), M_2=(1,1)^T or (1,-1)^T. Both block singular values
+are sqrt(2) in both cases; the full spectra are (-2,0,0,2) and
+(-sqrt(2),-sqrt(2),sqrt(2),sqrt(2)). Independent overall block signs
+restore zero entry means without changing either spectrum. Full SVDs
+determine the needed relative singular-vector overlaps.
+
+Generic zero multiplicity. Write D=sum N_i and let L be the maximum
+sum of layer sizes over subsets of {0,...,k} with no consecutive indices.
+For independent absolutely continuous entries with all adjacent layer
+blocks present, the exact multiplicity of zero is almost surely 2L-D.
+For arbitrary entries it is always at least 2L-D. Indeed the generic
+rank of B is the maximum bipartite matching size nu: each nonzero minor
+needs a matching, and an actual matching gives a determinant with a
+distinct nonzero monomial. The full chain has rank 2 rank(B). By König's
+theorem nu=D-(maximum independent-set size). A maximum independent
+set can fill every layer it meets because adjacent layers are joined
+completely. Compute L by the two-state weighted path recurrence.
+For a varying dimension sequence this gives a forced zero fraction
+(2L-D)/D even without distributional assumptions.
+
+Independent entries also admit an exact finite averaged polynomial.
+Let x_j count matching edges in interface j, let x_0=x_{k+1}=0 and
+h=sum_{j=1}^k x_j. Sum over x_j>=0 with x_i+x_{i+1}<=N_i. Then
+
+ E det(zI-A) = sum_x (-1)^h z^{D-2h}
+   [product_{i=0}^k N_i!/(N_i-x_i-x_{i+1})!]
+   [product_{j=1}^k sigma_j^{2x_j}/x_j!].
+
+In the determinant expansion every permutation cycle of length >=3
+contains a centered independent matrix entry occurring only once.
+Only disjoint transpositions survive, each contributing its edge
+variance. Choose disjoint endpoints per layer, then bijections across
+interfaces to obtain the displayed count. This is the weighted
+Godsil-Gutman matching polynomial specialized to this chain. It is an
+averaged characteristic polynomial, whose roots alone do not identify
+the law. The companion checks the expression over 16,777 exact signed
+matrices and compares the rank formula with the polynomial's order
+of vanishing.
+
+If a dense independent-entry model was intended: with N_i/N -> c_i>0,
+fixed k, fixed variance sigma_j^2 per block and uniformly bounded
+entry moments, divide A by sqrt(N). Its limiting Stieltjes transform
+(using (A-zI)^{-1}) is sum_i c_i g_i / sum_i c_i, where the branch with
+positive imaginary parts and g_i(z) ~ -1/z satisfies
+
+ -1/g_i = z + c_{i-1} sigma_i^2 g_{i-1}
+             + c_{i+1} sigma_{i+1}^2 g_{i+1},
+
+omitting missing neighbors at the endpoints. The global equations
+follow by the moment method: in a fixed even trace moment only tree
+walks using each distinct edge exactly twice contribute at leading
+order. Cutting at the first return to the root gives the equation above
+for the generating functions of the colored rooted plane trees.
+Graphs with a cycle or a higher edge multiplicity lose at least one
+free vertex; connected pairs of trace words also vanish after trace
+normalization, giving convergence in probability. Uniform moment
+bounds justify these fixed-order estimates. The limiting tree moments
+are bounded exponentially, so they determine the compactly supported
+law. No common scalar semicircle law is forced by the chain geometry.
+
+For k=2 and independent Gaussian blocks of the same variance sigma^2,
+stack M_1 and M_2^T. This is a single iid Gaussian (N_0+N_2)-by-N_1
+matrix, so the nonzero squared eigenvalues have the ordinary finite
+Wishart law. Set r=c_0+c_2, s=c_1, a=sigma*abs(sqrt(r)-sqrt(s)),
+b=sigma*(sqrt(r)+sqrt(s)). After scaling, the atom at zero has mass
+|r-s|/(r+s); the remaining density, for a<|x|<b, is
+sqrt((b^2-x^2)(x^2-a^2))/(pi*sigma^2*(r+s)*|x|), by the
+Marchenko-Pastur law. This case and k=1 give explicit illustrations.
