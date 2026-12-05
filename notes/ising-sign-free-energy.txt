@@ -1,0 +1,45 @@
+Diagonal bimodal disorder and skew-circulant Ising free energy
+Alfred Hucht, MathOverflow 460013
+https://mathoverflow.net/questions/460013/log-det-asymptotics-of-a-skew-circulant-matrix-with-additive-diagonal-bimodal
+
+Normalization. Write D(s)=det(K_s+Q), where K_s is diagonal with signs s_i and Q_ij=1/[M sin(π(i−j+1/2)/M)], with even M≥2. The printed equation (1) is
+
+  F(M)=−2^(−M−1) Σ_{s even} log D(s) = −(1/4) E_uniform-even log D(s).
+
+There are 2^(M−1) even assignments. Averaging conditionally over that set with the prefactor −1/2 gives twice F(M). Direct outward-rounded enumeration at M=6 gives F(6)=0.104798292279185296986..., while expression (4) is 0.209596584558370593972... . Their difference after doubling (1) is enclosed within 1.4×10^−67. The posted Mathematica implementation and the convention for F_+ in the principal-minor form use the doubled normalization. Both the leading and constant terms scale by the same factor. The estimates below state which convention they use.
+
+1. Explicit finite product. Put a=π/(2M), x_i=πi/M and q_0=1/(M sin a). For any subset A the principal minor is
+
+  det Q_A = q_0^|A| ∏_{i<j in A} sin²(x_i−x_j)/(sin²(x_i−x_j)−sin²a).
+
+To eliminate pivot h, subtract Q_ih Q_hj/Q_hh. The remainder equals Q_ij times the row factor sin(x_i−x_h)/sin(a+x_i−x_h) and the column factor sin(x_h−x_j)/sin(a+x_h−x_j). This follows by expanding sin(a+b)sin(a+c)−sin(a)sin(a+b+c)=sin(b)sin(c). Remove pivots recursively. The denominators never vanish: the phase is an odd half-step on the mesh π/M. Determinant multilinearity now gives D(s)=Σ_A (∏_{i outside A}s_i) det Q_A. This removes every determinant from the spin sum. The signed project's Lean reduction proves the general trigonometric Cauchy factorization, its specialization, and this finite Walsh expansion. The remaining questions are strict positivity on the even sector and a polynomial-time name for the limiting pressure of the explicit gas.
+
+2. A deterministic O(M²)-operation lower bound. Gauge Q by the diagonal signs (−1)^i and use the odd Fourier modes μ=−M+1,−M+3,...,M−1. The eigenvalues are exp(iπμ/(2M)). The finite geometric sum gives the entries of Q above. Hence Q is real orthogonal with determinant one. The odd sector has det(I+K_sQ)=0 since an orientation-reversing orthogonal O has det(I+O)=det O det(I+Oᵀ)=−det(I+O). In the even sector D(s)=det(I+K_sQ)≥0, the latter being a limit as r increases to one of positive det(I+rK_sQ).
+
+Define p(s)=2^(−M)det(I+K_sQ). Summing row by row gives total mass one. More generally, for real h,
+
+  E_p exp(h Σ s_i) = det(cosh h I + sinh h Q)
+    = ∏_{j=1}^{M/2} [cosh(2h)+cos θ_j sinh(2h)],
+    θ_j=(2j−1)π/(2M).
+
+The number of minus signs under p is therefore twice the sum of independent Bernoulli variables with parameters sin²(θ_j/2). Denote this sum's mass function by v_j. Under the uniform even law u, half the number of minus signs instead has weights w_j=binom(M,2j)/2^(M−1). The entropy identity and the log-sum inequality give
+
+  F(M) = (D_KL(u||p)−log 2)/4
+       ≥ [Σ_j w_j log(w_j/v_j)−log 2]/4.
+
+If an admissible probability vanishes, interpret the divergence as infinite. Two-term updates compute all v_j in O(M²) real arithmetic operations. For M=8 the certified lower bound is 0.17028929500403784..., and direct sign enumeration gives 0.19707825153277939... . For M=256 the bound is 10.55751116115866595... . The implementation checks every magnetization probability against a separate direct determinant enumeration for M=6 and M=8.
+
+3. Explicit asymptotic lower bound. For every h the variational bound on relative entropy with test h Σs_i gives F(M)≥−(log 2+Σ_j log[cosh(2h)+cos θ_j sinh(2h)])/4, since each sign has even-sector mean zero. Pass to the midpoint Riemann sum. With t=−tanh(2h) in (0,1), this yields
+
+  liminf F(M)/M ≥ B(t) = (1/16)log(1−t²) + (1/8) Σ_{l≥1} t^l a_l/l,
+  a_0=1, a_1=2/π, a_l=((l−1)/l)a_{l−2}.
+
+Here a_l is the mean of cos^l θ on [0,π/2]. The optimizing field is unique by strict convexity of the integrated log moment-generating function. Substituting t=sin z into the derivative condition gives cos z (π/2+z)=π/2, with the nonzero solution z in (0,π/2). One derivation integrates (cos θ−t)/(1−t cos θ) using the half-angle substitution. The certified optimum is 0.7659555597789216<t<0.7659555597789217. The 1000-term series with tail at most t^1001/[8·1001(1−t)] proves a lower bound greater than 0.0419001495614678 in the literal equation (1) normalization, or greater than 0.0838002991229356 in the normalization of the question's numerical example. The exact leading density and constant term remain open.
+
+4. Finite-size additive approximation. Put ζ=exp(iπ/(2M)) and d=[Q(ζ):Q]≤4M. Each entry of M Q is an algebraic integer in this cyclotomic field: with b=2(i−j)+1, 1/sin(πb/(2M))=2iζ^b/(ζ^(2b)−1), and (ζ^(2b))^M=−1 turns 2/(1−ζ^(2b)) into a finite geometric sum. Each conjugate of Q is real and orthogonal, so every conjugate determinant of K_s+Q has absolute value at most 2^M. If D(s) is nonzero, the integral norm of M^M D(s) has absolute value at least one, giving
+
+  −d M log M − (d−1)M log 2 ≤ log |D(s)| ≤ M log 2.
+
+Under the well-posedness assumption in the source, independently sampling uniform even signs thus gives a polynomial-time randomized finite-size additive estimator. For the printed F(M), each observation −log D(s)/4 has range width at most d M log(2M)/4. Hoeffding gives failure probability ≤δ with ceil(width² log(2/δ)/(2 ε²)) samples for error ε in the exact sample mean estimate. Determinants may be evaluated with polynomial bit precision: the smallest singular value is at least D(s)/2^(M−1), and all entries have convergent elementary-function interval algorithms. Reserve part of the error allowance for this rounding. This result concerns fixed M and additive error; a rigorous convergence modulus for the infinite-volume quantity remains needed.
+
+The later physical study by Cervellera, Oing, Büddefeld and Hucht uses exact enumeration and extrapolation for quenched surface disorder: https://arxiv.org/abs/2409.01434 . Gluth, Guhr and Hucht study a related skew-circulant disorder ensemble: https://arxiv.org/abs/2312.13231 .
