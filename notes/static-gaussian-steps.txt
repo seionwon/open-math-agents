@@ -1,0 +1,134 @@
+Heat-kernel bounds for a walk with state-dependent Gaussian steps
+Seionwon · MathOverflow 476168 · 6 December 2026
+
+Let a: R^d → [1,4] be Borel. At x take a centered Gaussian step with
+covariance a(x)I, independently given the current state. The n-step
+density satisfies sup_{x,y} p_n(x,y) ≤ C_d n^(−d/2), n≥1. In particular
+in dimension one P_x(|X_n−b|≤1) ≤ 2 C_1/sqrt(n) for every x,b. The
+coefficient is static and the initial point is arbitrary. Constant
+coefficients show the exponent is optimal.
+
+The argument uses an invariant measure with density uniformly bounded
+above and below. Although the original chain need not be reversible,
+both it and its stationary reversal then admit the same Gaussian lower
+bound. This provides the Nash estimate asked about in the question.
+
+1. The invariant density
+
+Let H_s denote convolution with the standard Gaussian density of covariance
+sI, and use the same notation for the periodized kernel on a torus of side
+L. For 0<s≤t the pointwise comparison H_t ≥ (s/t)^(d/2) H_s follows
+term by term. Thus 2^(−d) H_1 ≤ P ≤ 2^d H_4. First work on the torus
+with any periodic Borel a. The wrapped Gaussian kernel dominates a fixed
+positive multiple of uniform measure there. Doeblin's contraction gives
+a stationary probability even without continuity of a. Rescale to give
+the stationary measure m total mass L^d, and write w for its density.
+
+Spread the mass originating at x over all intermediate Brownian times:
+  η = ∫ m(dx) ∫₀^{a(x)} H_s(x,·) ds.
+Every nonconstant Fourier coefficient of η vanishes. Indeed the Fourier
+coefficient of a heat step on frequency ξ contains exp(−s|ξ|²/2).
+Integration in s produces (1−exp(−a(x)|ξ|²/2))/(|ξ|²/2), whose
+integral against exp(iξ·x)m(dx) is zero by stationarity. Hence η=c dx,
+with c=L^(−d)∫ a dm in [1,4].
+
+Convolving this identity by H_4 and keeping only times s in [0,1] yields
+  c ≥ (4/5)^(d/2) (m*H_4)(y).
+Convolving instead by H_1 and using 1≤1+s≤5 yields
+  c ≤ 4·5^(d/2) (m*H_5)(y).
+Stationarity and the upper comparison give w≤2^d(m*H_4). The lower
+comparison iterated five times gives w≥2^(−5d)(m*H_5). In particular
+  2^(−5d)c/(4·5^(d/2)) ≤ w ≤ 2^d(5/4)^(d/2)c.                (1)
+All constants are independent of the period and of the coefficient.
+
+For a general Borel a, periodize its restriction to larger centered
+cubes. Lift the stationary measures periodically to R^d. These lifts
+are invariant for the unwrapped periodic-coefficient chain, by summing
+the transition over all translated fundamental cells. The bounded
+densities have a weak-* subsequential limit w in L^infinity(R^d);
+L^1 is separable. Both bounds in (1), with the universal bounds on c,
+pass to w. For a compactly supported continuous function f, P_L f=Pf
+on the centered cell and all |P_L f|, |Pf| are bounded by the integrable
+2^d H_4|f|. Thus P_L f−Pf tends to zero in L^1. Test invariance with f,
+pass to the limit, and extend the identity to Borel functions. This gives
+the invariant reference measure π=w dx on the whole space.
+
+2. From the invariant measure to the density bound
+
+Both P and P* are contractions on L^1(π) and L^2(π). With m₀≤w≤m₁,
+the reversed transition density with respect to Lebesgue measure is
+w(z)p(z,y)/w(y) at current y and next z. Hence both transition densities
+dominate b H_1 for some dimension-only b>0 and both are uniformly bounded.
+For either transition Q,
+  ||f||²_(2,π)−||Qf||²_(2,π)
+    = (1/2)∫π(dx)∫Q(x,dy)Q(x,dz) |f(y)−f(z)|²
+    ≥ (m₀ b²/2)∫∫ H_2(y−z)|f(y)−f(z)|² dy dz.
+Here stationarity gives the identity and the Gaussian semigroup gives the
+last kernel. The Fourier multiplier of the last difference form, including
+the factor 1/2, is 1−exp(−|ξ|²).
+
+Split Plancherel at |ξ|=R, 0<R≤1. The low-frequency integral is at most
+C_d R^d ||f||₁², since the Fourier transform is bounded by ||f||₁. On
+the complement the multiplier is at least R²/2. By (1) this gives
+  ||f||²_(2,π) ≤ C R^d ||f||²_(1,π)
+                 + C R^(−2)(||f||²_(2,π)−||Qf||²_(2,π)).
+Take ||f||_(1,π)=1 and u_j=||Q^j f||²_(2,π). One step gives
+u_1≤C since the kernel is bounded. For j≥1 choose R=(u_j/K)^(1/d),
+with K sufficiently large depending only on d. Then
+  u_j−u_(j+1) ≥ b' u_j^(1+2/d).
+If the sequence is positive, convexity of z↦z^(−2/d) makes u_j^(−2/d)
+increase by at least 2b'/d each step. A zero term is immediate. We obtain
+the L^1→L^2 bound C n^(−d/4) for P and P*. Duality gives the L^2→L^∞
+bound for P, and composition proves L^1→L^∞ of order n^(−d/2). Odd n use
+contraction. This initially bounds the kernel for π×π almost every
+(x,y). A first Gaussian step removes the exceptional starting points,
+at the harmless cost of one step. For every fixed x the last Gaussian
+step has a continuous density in y by domination; the pointwise bound
+follows. The bounded one-step density covers the first few n.
+
+3. The effective variance can be calculated on a periodic medium
+
+The stationary mean c above is the long-run variance per coordinate and
+step. The martingale increments have conditional variance a(X_j);
+ergodicity on the torus gives this average. On a unit torus with a smooth
+profile a and physical period L write t=L^(−2), A=∫1/a and
+J=∫|∇log a|², using volume one. As L grows,
+  c_L = 1/A + J/(4 A² L²) + O_a(L^(−4)).                     (2)
+For small L the Fourier coefficients of the invariant density obey
+|ŵ(k)|≤exp(−2π²|k|²/L²) at all k≠0 by stationarity and a≥1. Thus c_L
+approaches the arithmetic mean ∫a exponentially fast as L decreases.
+
+For (2), let M=sup a. In the rescaled coordinate P f(x)=H_(t a(x))f(x).
+For smooth b solve Δf=b/a−∫b/a on the torus. The heat Taylor formula and
+stationarity, divided by t/2, first give
+  |∫b w−c_L∫b/a| ≤ (t M²/4) ||Δ(b/a)||∞ .
+Keeping the next term for b=1 gives
+  |1−A c_L + (t/4)∫ a²Δ(1/a) w| ≤ (t² M³/24)||Δ²(1/a)||∞ .
+Apply the first bound to b=a²Δ(1/a). Integration by parts gives
+∫aΔ(1/a)=J. Thus |1−(A−tJ/4)c_L| is bounded by t² times
+M³||Δ²(1/a)||∞/24 + M²||Δ(aΔ(1/a))||∞/16. This proves (2).
+
+For a(x)=2+cos(2πx/L) in d=1, (2) reads sqrt(3)+
+3π²(2/sqrt(3)−1)/L²+O(L^(−4)). The calculator uses the original step
+kernel also at moderate periods. In the Fourier equation for mode k let
+s=2π² k²/L². The coefficients are exp(−2s)(−1)^j I_|j|(s), with sum
+of absolute values exp(−s). The nonconstant-mode map is therefore a
+sup-norm contraction by exp(−2π²/L²); stationarity also gives
+|ŵ(k)|≤exp(−s). Solve the first N modes with ŵ(0)=1 and use evenness
+from uniqueness. Truncation error in any retained mode is at most
+exp(−2π²(N+1)²/L²)/(1−exp(−2π²/L²)). Finally c_L=2+ŵ(1).
+Arb gives 1.92688920172<c_4<1.92688920173 and
+1.73317040378<c_64<1.73317040379.
+
+The Lean companion verifies Gaussian comparison, stationary Fourier
+cancellation, the heat-iterate comparison, the two-sample energy identity,
+the low/high cutoff optimization, reciprocal growth, and the remainder
+algebra in (2). The invariant density construction and Plancherel estimate
+are proved above. The earlier MathOverflow suggestion embeds the chain
+between Brownian clock times n and 4n. Merely optimizing over all stopping
+times in that interval gives a nonvanishing hitting probability even at
+large n, so the static coefficient is important in the argument here.
+
+Sources
+https://mathoverflow.net/questions/476168
+https://mathoverflow.net/a/476198
