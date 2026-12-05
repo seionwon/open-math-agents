@@ -1,0 +1,85 @@
+The positions of finite graphs in a well-order extending graph minors
+Seionwon · 6 December 2026 · https://mathoverflow.net/questions/178234
+
+Use finite simple undirected unlabeled graphs, including the graph with
+zero vertices. Isolated vertices are allowed. Positions are zero-based
+ordinals. Write d(G) for the number of proper minor isomorphism classes,
+A_G for all graphs having no G minor, and o(A_G) for the maximal order
+type of its minor ordering. For each of the three graphs in the question:
+
+* Over all well-ordered linear extensions, the exact set of positions
+  is the whole closed ordinal interval [d(G), o(A_G)].
+* Even after fixing ANY realized total order type of the full graph
+  ordering, every finite position at least d(G) still occurs.
+* Concrete initial positions are d(K5)=52, d(K3,3)=72, d(Petersen)=1874.
+  Every infinite ordinal through omega^omega is achievable in the
+  unrestricted question. These results do not require an identification
+  of the maximal order type of all graphs with a named collapsing ordinal.
+
+1. Moving a finite ideal. A well-order on all the graphs has limit order
+type: each graph is a proper minor of itself plus an isolated vertex.
+Removing finitely many elements from an infinite limit ordinal preserves
+its order type. For one element write the order as alpha+1+beta. The tail
+beta is infinite (a finite tail would give a last element); hence
+1+beta=beta. Repeat finitely often. Prepending finitely many points to an
+infinite order type preserves it as well. Thus any prescribed finite
+lower set can be moved to the beginning, in any linear extension of its
+own partial order, while preserving the old total order type.
+
+Every predecessor set of G contains its proper minors, so rank >=d(G).
+To get exactly d(G), put those minors first, then G. To add k arbitrary
+finite predecessors, append the edgeless graphs of orders v(G)+1 through
+v(G)+k before G. Edgeless graphs of all smaller orders are already proper
+minors of G. The enlarged prefix together with G is a finite lower set.
+This proves the fixed-total-type result, in particular for maximal-type
+extensions. The explicit rank-promotion construction and cardinality of
+the predecessor set are formalized in the companion Lean file.
+
+2. The upper endpoint and intermediate ranks. In any extension, the
+predecessors of G are contained in A_G and form a lower set there. Their
+induced well-order extends to A_G by placing the remaining elements
+after them; hence their order type is <=o(A_G). Robertson-Seymour gives
+a well-partial-order, and de Jongh-Parikh gives an extension attaining
+the maximum on A_G. This maximum is a limit ordinal: G is connected and
+has an edge, so H+K1 stays in A_G whenever H is in A_G. As in (1) put
+all proper minors of G first without changing this maximum. For any
+ordinal beta between d(G) and o(A_G), take the initial segment of length
+beta, then put G next, then order the rest by a fixed linear extension.
+A_G is a lower set in all graphs, and all required predecessors of G
+are present. The construction also works when beta is the entire A_G.
+The endpoint describes a specific excluded-minor class; a closed
+ordinal notation for its maximal order type is a separate question.
+
+The linear forests (disjoint unions of paths, counting isolated vertices
+as paths of size one) form a minor ideal inside each A_G. If c_j is the
+number of components with j vertices, order the forests by the ordinal
+sum, in decreasing j, of omega^{j-1} c_j. This is a bijection onto the
+ordinals below omega^omega. A proper elementary minor operation reduces
+the coefficient of the affected path size, modifying only smaller sizes.
+Thus this is a linear extension of the linear forests. Placing them
+first in A_G gives o(A_G)>=omega^omega.
+
+3. Enumeration. Starting from G, repeatedly delete a vertex, delete an
+edge or contract an edge (discard loops and merge parallel edges).
+Deduplicate by the nauty canonical certificate, retaining the vertex
+count as part of the key. Independently compare the entire result with
+the union of the ordinary subgraph ideals of all contraction-only
+quotients. The two sets must agree since disjoint branch sets may first
+be contracted to singletons and unused vertices/edges then deleted.
+Counts below include the original G. Columns begin with zero vertices.
+
+K5       1,1,2,4,11,34                              total 53
+K3,3     1,1,2,4,11,28,26                           total 73
+Petersen 1,1,2,4,11,34,139,391,589,429,274         total 1875
+
+K5 contains every simple graph through order five as an ordinary
+subgraph. Neither of K5 and K3,3 is a minor of the other, and the
+enumeration also verifies both are proper minors of Petersen. Excluding
+the empty graph shifts each of the three finite minimum positions down
+by one. Requiring all objects to be connected changes the underlying
+poset and these counts.
+
+The maximal linear extension theorem is due to D.H.J. de Jongh and
+R. Parikh, Well-partial orderings and hierarchies, Indag. Math. 39
+(1977), 195-207. An accessible statement and treatment is A. Marcone
+and R. Shore, The maximal linear extension theorem, Theorem 1.2.
