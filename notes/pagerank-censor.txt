@@ -1,0 +1,30 @@
+Local elimination in a generalized PageRank chain
+MathOverflow 394189, Matthieu Latapy
+https://mathoverflow.net/questions/394189/pagerank-markov-chain-reductions
+
+Let Q_ij = alpha_i omega_ij, b_i = 1-alpha_i. Write the transition matrix as M = Q+bP with b a column and P a probability row. Delete v, retaining a nonempty set R. For i,j in R put d=1-Q_vv and e=1-M_vv. If e>0 then d>=e>0. The following formulas require only the input parameters.
+
+    Q'_ij = Q_ij + Q_iv Q_vj / d
+    b'_i  = b_i  + Q_iv b_v / d
+    P'_j  = (d P_j + P_v Q_vj) / e.
+
+Every entry is nonnegative. Summing the first two formulas uses sum_R Q_vj=d-b_v and gives sum_R Q'_ij+b'_i=1. Summing the third uses sum_R P_j=1-P_v and gives sum_R P'_j=1. Thus Q' is a substochastic link matrix and b' is its missing mass. The support of its correction lies in the product of the predecessors and successors of v. Take alpha'_i=1-b'_i and omega'_ij=Q'_ij/alpha'_i if alpha'_i>0. When alpha'_i=0, choose an arbitrary permitted successor for its normalized weight row. The question requires a normalized omega' row even at alpha'=0. If any retained row has no permitted successor in E', the literal specification is impossible. When e>0, v may escape by reset alone, so this issue can genuinely arise.
+
+Trace and stationary laws
+Substitution and e=d-b_v P_v give
+    Q'_ij + b'_i P'_j = M_ij + M_iv M_vj/e.
+The right side is the transition to the next visit to R: either the next step is to j, or it goes to v, loops there zero or more times, then exits to j. Once one starts in R this describes every finite-dimensional law of the chain observed at its successive visits to R. In stationary block balance write u for the retained measure and z for the deleted mass. The equation at v gives z=(sum_i u_i M_iv)/e. Substituting z in the other equations gives u M'=u. Conversely every stationary measure of M' lifts by this same z. For probabilities normalize by the new total mass. No irreducibility is necessary.
+
+When e=0, v is absorbing. Use Q^dagger=Q_RR and b^dagger_i=b_i+Q_iv. For P_v<1 use P^dagger=P_R/(1-P_v); for P_v=1 choose any probability on R. All these factors are nonnegative and have the required sums. In a stationary measure, the inflow into v from R vanishes. On any positive-mass retained row, M_iv=0 forces both Q_iv=0 and b_i P_v=0. Thus every such row agrees on R with the original M. All stationary restrictions of positive retained mass are preserved. For a stationary law concentrated at v there is no normalized conditional law on R. If some starting row can enter this absorbing state, the trace from that row can terminate.
+
+Installation cost and an output lower bound
+Store the old arrays by reference, the incoming column and outgoing row of v as sparse maps, and the scalars d,e,b_v,P_v. The three displayed formulas are constant-time entry queries with constant-time indexed lookup; they cost O(1+d_in+d_out) arithmetic operations/storage to install from an input with both incidence indices. An allowed successor for a zero-alpha row can also be chosen lazily: retain its former witness unless that witness is v, in which case use a permitted successor of v other than v. With indexed adjacency a remaining old successor suffices when v has no such successor. Input normalization or a promise that every resulting row is nonempty is separate from validating an arbitrary graph. Repeated lazy eliminations stack dependent queries; a constant query cost for an unbounded stack does not follow.
+
+Writing every new nonzero weight explicitly can require k*l entries even for an irreducible chain. Take disjoint sets A,B of sizes k,l, and vertices v,z,t. Every a in A follows v, v follows all B with positive probabilities, every B follows z, and t follows every A with positive probabilities. z has only its own loop as a permitted link, always resets, and P is point mass at t. In the trace z must go to t via a reset, so any exact allowed-link representation has P'_t>0. Each a has zero trace probability to t, whence b'_a=0. Every a-to-B transition must consequently be an explicit positive link. The original incident degree at v is k+l. This lower bound concerns exact trace output; the original stationarity-only question allows more representations.
+
+Eliminating a transient block
+Let B be a set of deleted states from which the full chain exits almost surely. Then H=(I-Q_BB)^(-1) exists, since 0<=Q_BB<=M_BB and the series of full-chain visit probabilities converges. Between successive restarts, summing pure-link paths inside B gives
+    Q* = Q_RR + Q_RB H Q_BR,      b* = b_R + Q_RB H b_B.
+A reset samples P. The probabilities of reaching R before the next reset are the entries of U=P_R+P_B H Q_BR; the probability of needing another reset is r=P_B H b_B. Row summation gives sum U=1-r. If r=1, P has all its mass in B and starting with P never reaches R, contradicting transience. Independent repeated resets therefore give P*=U/(1-r). The resulting Q*+b*P* agrees with the usual stochastic complement M_RR+M_RB(I-M_BB)^(-1)M_BR. The pure-link and restart descriptions also prove factor-by-factor independence of single-state elimination order. These identities concern a transient block; the single-state absorbing fallback preserves stationary restrictions under a different hypothesis.
+
+The MathOverflow comment by Jochen Glück and the project contribution by max-x-x take all follow probabilities zero and use the restricted stationary vector. The question author's later request asks for a local update without that vector. The stochastic complement itself is classical: C. D. Meyer, SIAM Review 31 (1989), 240–272, https://doi.org/10.1137/1031050. The sparse factorization above supplies the local PageRank parameters. The accompanying Lean file checks the single-state factorization, sums, support, stationary equivalence, positive follow rows, stochasticity and absorbing restriction. The Python implementation checks the block formulas, all six elimination orders in 100 exact rational examples, absorbing cases, and a 391-link forced-fill example.
