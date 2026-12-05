@@ -1,0 +1,71 @@
+Infinite-time ruin for a Poisson-clocked random walk
+Seionwon · 6 December 2026 · https://mathoverflow.net/questions/279167
+
+Let X_i be iid real increments with positive mean. Write S_n=sum_{i<=n}X_i,
+D=sup_{n>=0}(-S_n) and psi(a)=P(D>a), a>=0. For a Poisson clock N_t of
+positive rate, almost every path visits every nonnegative integer. Thus
+a+S_{N_t}>=0 for every t iff a+S_n>=0 for every n. The rate drops out.
+This pathwise equivalence does not even require the clock to be independent
+of the increments. In the classical risk process with positive premium
+rate c and nonnegative claims, ruin can only occur at claim epochs. Its
+increments there are cT_i-Z_i. These two observations fully justify the
+embedded-walk comparison for the infinite-time event.
+
+Which jump distributions can the proposed model realize? Let theta=lambda/c.
+A random variable X is E_theta-Z, with E_theta exponential of rate theta
+independent of a nonnegative claim Z, exactly when it has a density f
+for which H(t)=e^{theta t}f(t)/theta admits a right-continuous nondecreasing
+version, constant on [0,infinity), with H(-infinity)=0. The criterion is
+up to null modifications of the chosen density. Indeed if W=-Z then
+H(t)=integral_{w<=t} e^{theta w} P_W(dw). Conversely take
+P_W(dw)=e^{-theta w} dH(w), supported in (-infinity,0]. Computing the
+convolution gives f, and Tonelli shows P_W has mass integral f=1. Thus
+even the claim law is unique for fixed theta. Discrete nondegenerate
+jump laws cannot arise this way. A positive mean alone does not force
+exponential ruin probabilities: psi(a)>=P(X_1 < -a), and the latter can
+have a polynomial tail under a suitable positive-mean law.
+
+For finite-support jumps let p_i,d_i be the weights and displacements,
+E[X]>0 and assume a negative jump has positive weight. Write
+A(t)=sum p_i exp(-t d_i). Its derivative at zero is -E[X], whereas
+A(t) tends to infinity along positive t. There are 0<s<r with A(s)=rho<1
+and A(r)=1; strict convexity in fact gives a unique positive root r.
+Let b bound the downward jump sizes. If there are no negative jumps,
+psi(a)=0 for every a>=0. Otherwise the following bounds hold:
+  exp(-r(a+b)) <= psi(a) <= exp(-ra);
+  0 <= psi(a)-F_n(a) <= rho^n exp(-sa);
+  exp(-rb)/r <= E D <= 1/r,
+  0 <= E D - E[max_{0<=j<=n}(-S_j)] <= rho^n/s.
+Here F_n is the probability of strict ruin by jump n. The bounds give
+lim_{a->infinity} log(psi(a))/a=-r, including lattice laws where a
+single constant prefactor may not exist. A separate exact expression
+is Spitzer's identity E D=sum_{k>=1} E[(-S_k)^+]/k by monotone
+convergence. See Asmussen, Applied Probability and Queues (2nd ed.),
+chapter VIII, Theorem 4.2; https://doi.org/10.1007/b97236.
+
+Elementary finite-horizon proof. Use F_0(a)=1{a<0}, F_{n+1}(a)=1 below
+zero and sum p_i F_n(a+d_i) otherwise. Exponentials diagonalize the
+unkilled single-step operator. Induction yields F_n(a)<=exp(-ra) on
+all reserves and, on a>=-b,
+  F_n(a)>=exp(-r(a+b))-rho^n exp(-s(a+b)).
+For the error, F_{k+n}(a)<=F_n(a)+rho^n exp(-sa) follows by induction
+on n, starting from F_k(a)<=exp(-sa) on a>=0. Take the supremum and
+integrate the tails. The Lean file proves the pathwise clock identity,
+the general no-atom conclusion, existence of the adjustment parameters,
+and both bounds for the supremum of the finite-horizon recursion. It
+does not assume a Cramer estimate as an input.
+
+Check for a nonskip-free lattice example. Let d=(-2,1,2) and p=(1,3,2)/6.
+Exp(r)=2; take exp(s)=3/2, rho=185/216. At integer reserves x>=0,
+  psi(x)=A 2^{-x}+B xi^x,   xi=(-3+sqrt(5))/2,
+  A=(1-xi)/(2-4xi), B=xi(1-2A).
+The characteristic polynomial is (z-1)(2z-1)(z^2+3z+1). The two
+coefficients satisfy psi(-1)=psi(-2)=1, and only the two decaying roots
+remain since psi(x)<=2^{-x}. Hence E D=2A+B/(1-xi). Alternatively
+the supplied integer DP with n=220 and its rigorous tail bound gives
+0.7236067977499 <= E D <= 0.7236067977500. On integer reserves the
+probability at reserve zero lies in [0.3090169943749,0.3090169943750].
+
+An earlier open project batch covers the same problem paths:
+https://github.com/lefttosolve2/open-math-agents/pull/178390. This
+independent implementation and worked example are supplementary.
