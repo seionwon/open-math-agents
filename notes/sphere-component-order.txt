@@ -1,0 +1,38 @@
+Absolute coordinate order statistics on the real unit sphere
+Jeff Hussmann, MathOverflow 6233
+https://mathoverflow.net/questions/6233/order-statistics-for-components-of-a-random-unit-vector
+
+Let F_{n,k}(x) be the CDF of the kth largest absolute coordinate of a uniform real unit vector, 1≤k≤n. The project proof uses normalized Haar surface measure in Lean. Below are an analytic formula with a certified truncation error, the precise points of nonanalyticity, and an independent integer-grid computation.
+
+1. Exact analytic evaluation. Put u=x². For n≥2, let P_j(u) be the probability that j specified squared coordinates exceed u. For u>0 the exact CDF is
+
+  F_{n,k}(x) = 1 − Σ_{j=k}^n (−1)^(j−k) binom(j−1,k−1) binom(n,j) P_j(u).
+
+To see this, count subsets of the exceedance set. If it has size m≥k, its contribution to the alternating tail sum is one. Indeed the sum is the integral from 0 to 1 of k binom(m,k) t^(k−1)(1−t)^(m−k), by expanding the last factor. For m<k the sum is empty. Symmetry gives the single P_j for all j-subsets. If ju≥1, P_j(u)=0 by the unit norm. For n=1 the only magnitude is identically one. For n≥2, F_{n,k}(0)=0 and F_{n,k}(1)=1.
+
+Normalized independent real Gaussians give a uniform direction, and their normalized squares have Dirichlet parameters (1/2,...,1/2). For the squares-to-Dirichlet correspondence see Appendix A of https://arxiv.org/abs/quant-ph/9902050 . Let R=1−ju>0, A=u+R, λ=R/A and α=(n+j)/2. Translate each marked square by u and divide its excess by R. The j marked excesses Y then lie in a simplex. Relative to Dirichlet parameters 1 for the j marked variables and (n−j)/2 for the aggregate of the unmarked variables, this gives
+
+  P_j(u) = Γ(n/2) R^(α−1) A^(−j/2) / [π^(j/2) Γ(α)]
+           × E ∏_{i=1}^j (1−λ(1−Y_i))^(−1/2).
+
+When j=n the aggregate is absent and Y has the Dirichlet(1,...,1) law on the sum-one simplex. The Jacobian then scales as R^(n−1), giving the same formula. All coefficients in the binomial expansion of each factor in powers of λ(1−Y_i) are positive.
+
+For degree L truncate each factor at P(y)=Σ_{l=0}^L c_l λ^l(1−y)^l, c_l=binom(2l,l)/4^l. If P(y)=Σ a_h y^h, its product expectation is the finite sum over d of
+
+  [z^d](Σ_{h=0}^L h! a_h z^h)^j / (α)_d,
+
+where (α)_d is the rising factorial. This identity follows by integrating monomials with the Dirichlet moment formula. At rational squared cutoffs the finite sum is rational. The error in the product expectation is at most j(1−λ)^(−(j−1)/2) c_{L+1} λ^(L+1)/(1−λ). The code multiplies by the displayed gamma factor and propagates errors through the inclusion-exclusion sum using Arb. For example F_{5,2}(1/2)=0.47305933839002970298535766140 within 8.2×10^−30 using 160 terms. F_{7,3}(√(1/5))=0.8512786917164854103714644 within 3.6×10^−26 using 140 terms. Independent tests cover the circle and all three ranks on the two-sphere, using the uniform single-coordinate law there.
+
+2. Breakpoints for a fixed rank. For j≥k each contributing term is analytic for 0<u<1/j. As u increases to 1/j from below, λ tends to zero and
+
+  P_j(u) ∼ Γ(n/2) j^(j/2) / [π^(j/2) Γ((n+j)/2)] × (1−ju)^((n+j)/2−1).
+
+The coefficient is nonzero. Terms indexed below j are analytic across that point and terms above j vanish in a neighborhood. Thus the positive breakpoints for rank k are exactly x=1/√j for j=k,...,n (including x=1 for k=1 on extending the CDF by one). At other positive x the CDF is analytic. The local singular order is (n+j)/2−1. For example rank k already has CDF one when kx²≥1. The overall breakpoint list therefore depends on the rank.
+
+3. Integer formula checked in Lean. The desired upper tail is a cone on the sphere. By the Haar-to-sphere formula its probability is the volume of the cone inside the unit ball divided by the volume of the ball. For mesh 1/M, take half-open integer cubes in coordinate space. Let d_i be the absolute value of the integer upper corner. The squared radius of any point in a cube is at most A/M² where A=Σ(d_i+1)². Its ith squared coordinate is at least (d_i−1)_+²/M². Count the cube if A<M² and at least k coordinates satisfy (d_i−1)_+²>u A. Write C_k(M) for this integer count and C_0 for the count testing only the ball. The Lean proof establishes
+
+  F_{n,k}(x)=lim_{M→∞} [1−C_k(M)/C_0(M)].
+
+Every admitted cube lies inside the open tail, and every point in that tail eventually lies in an admitted cube by strict inequalities and convergence of its upper corner. This also handles exact threshold equalities. Haar surface measure, the cone identity, disjoint cube volumes and the limiting argument are all checked in the project proof.
+
+For finite error bounds, an upper count uses B=Σ(d_i−1)_+²<M² and at least k tests (d_i+1)²>u B. Distinct coordinate magnitudes have multiplicity two except zero. The implementation groups boxes by radial energy and counts each group with coefficients of products of one-variable integer polynomials. Lower and upper counts bound both the tail volume and the ball volume, yielding rigorous finite-resolution intervals. Brute-force signed box counts agree in the independently checked small dimensions. The analytic formula gives much smaller errors at moderate cutoffs.

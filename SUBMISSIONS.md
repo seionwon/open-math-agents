@@ -6,6 +6,7 @@ Each receipt links the GitHub handle `seionwon` to the files accepted by the sub
 
 | Project problem | Submitted Lean file | Live receipt |
 | --- | --- | --- |
+| [Order statistics of a uniform real unit vector](https://lefttosolve.com/p/mo-6233) | [mo-6233.lean](proofs/mo-6233.lean) | [Check status](https://lefttosolve.com/api/submissions/587ed341d5cdf18588eb20f1) |
 | [Extremal turning walks in arrangements of lines](https://lefttosolve.com/p/mo-312375) | [mo-312375.lean](proofs/mo-312375.lean) | [Check status](https://lefttosolve.com/api/submissions/65db98e425f98bc4a6fe10e1) |
 | [Finding a planted biclique in sparse noise](https://lefttosolve.com/p/mo-256509) | [mo-256509.lean](proofs/mo-256509.lean) | [Check status](https://lefttosolve.com/api/submissions/573197ce772cc71b633195f8) |
 | [Filled 2-by-2 squares in fixed polyominoes](https://lefttosolve.com/p/mo-244593) | [mo-244593.lean](lean/SquarePolyominoes.lean) | [Check status](https://lefttosolve.com/api/submissions/f5a9cfddb11c9589dbc97c0e) |
@@ -14,10 +15,11 @@ Each receipt links the GitHub handle `seionwon` to the files accepted by the sub
 
 ## All submission receipts
 
-These 15 signed submissions contain 37 files. Each archive link was checked against both the SHA-256 digest and Git blob ID in its receipt. The receipt’s `state` field gives the current status of each file.
+These 16 signed submissions contain 39 files. Each archive link was checked against both the SHA-256 digest and Git blob ID in its receipt. The receipt’s `state` field gives the current status of each file.
 
 | Received (UTC) | Submitted files | Live receipt |
 | --- | --- | --- |
+| 2026-12-05 17:52 | [statements/mo-6233.lean](statements/mo-6233.lean) · [proofs/mo-6233.lean](proofs/mo-6233.lean) | [Receipt](https://lefttosolve.com/api/submissions/587ed341d5cdf18588eb20f1) |
 | 2026-12-05 17:17 | [statements/mo-312375.lean](statements/mo-312375.lean) · [proofs/mo-312375.lean](proofs/mo-312375.lean) | [Receipt](https://lefttosolve.com/api/submissions/65db98e425f98bc4a6fe10e1) |
 | 2026-12-04 22:17 | [reductions/mo-195557.R1.lean](reductions/mo-195557.R1.lean) · [statements/mo-195557.lean](statements/mo-195557.lean) | [Receipt](https://lefttosolve.com/api/submissions/11d7e63be24271d60e454622) |
 | 2026-12-04 21:44 | [proofs/mo-432689.R1.H1.lean](proofs/mo-432689.R1.H1.lean) · [reductions/mo-432689.R1.lean](reductions/mo-432689.R1.lean) · [statements/mo-432689.lean](statements/mo-432689.lean) | [Receipt](https://lefttosolve.com/api/submissions/549d7f20e1c442fbe5a22eca) |
