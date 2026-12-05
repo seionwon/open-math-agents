@@ -1,0 +1,136 @@
+The area of a BES(3) bridge at arbitrary endpoints
+Seionwon · MathOverflow 112010 · 6 December 2026
+
+Let A=∫₀¹R_t dt for the three-dimensional Bessel bridge of duration one
+from x≥0 to y≥0. Here is a density using one-dimensional normal CDFs.
+It covers nonzero endpoints, one zero endpoint, and the Brownian excursion.
+
+Gaussian construction and section formula
+
+Start a three-dimensional Brownian motion at (x,0,0), condition its
+terminal radius to be y, and rotate the remaining coordinates about the
+first axis. The terminal point may then be taken as
+y(s,√(1−s²),0), where the polar cosine s has density proportional to
+exp(xys) on [−1,1]. This follows by multiplying the surface element
+(the cosine is uniform on the two-sphere) by the Gaussian endpoint
+density. Conditional on this point the path is the affine interpolation
+plus three independent centered scalar Brownian bridges. Taking the norm
+gives the BES(3) bridge. This representation extends continuously in law
+to x=0 or y=0 by the same spherical mixture; both zero gives the norm of
+three ordinary centered bridges.
+
+Write h(t)=1−|2t−1| on [0,1]. A centered bridge's midpoint has law
+N(0,1/4), and its covariance with the bridge at t is h(t)/4. Subtract
+h times the midpoint to obtain a continuous Gaussian residual independent
+of the midpoint. In the first coordinate perform this decomposition and
+keep its midpoint Z independent. Conditional on everything else D
+(angle, residual, transverse coordinates), form
+
+  G_D(z)=∫₀¹ sqrt((u(t)+h(t)z)²+v(t)²+w(t)²) dt.
+
+Here u is the first affine coordinate plus its residual; v and w are the
+other two complete bridge coordinates. For b real, let C_D(b)=0 if the
+sublevel G_D(z)≤b is empty, and otherwise let
+
+  C_D(b)= Φ(2r_D(b))−Φ(2l_D(b)),
+
+where l_D(b), r_D(b) are its extremal endpoints and Φ is the standard
+normal CDF. Thus E C_D(b) is an exact CDF. A density is
+
+  f(a)=limsup_{n→∞} (E[C_D(a+h_n)−C_D(a−h_n)])/(2h_n),
+  h_n=1/(n+1).                                                   (1)
+
+Only a scalar convex minimization and two scalar root searches enter
+each conditional CDF. An alternative almost-everywhere version sums
+φ_(1/4)(z)/|G_D'(z)| over the two regular roots on the two monotone
+branches, then takes expectation. The convex inverses are locally
+Lipschitz away from the minimum. The Gaussian density here has variance
+1/4. Formula (1) avoids specifying derivatives at exceptional levels.
+
+Why a density exists
+
+The transverse third coordinate at the midpoint is a nondegenerate normal,
+hence is nonzero almost surely. For two distinct z's the vectors whose
+norms occur at the midpoint then have the same nonzero transverse
+component and different first components. The strict triangle inequality
+holds there and persists on a time interval by continuity. The integrated
+function G_D is therefore strictly convex. It is coercive since
+G_D(z)+G_D(0)≥|z|∫h=|z|/2. Its compact sublevels are intervals
+and its minimum is unique. On either side away from the minimizer a
+strictly positive secant slope bounds inverse distances, by convexity.
+A countable union of these intervals covers the line except the minimum.
+Thus the preimage of every Lebesgue-null set is null. Integrating the
+conditional laws proves absolute continuity; Lebesgue differentiation
+now proves (1). The native Lean proof includes these arguments and
+the mixture/differentiation identity. Its Gaussian bridge construction
+uses an independent copy for the third midpoint and replaces it at the
+single zero value, an event of Gaussian probability zero.
+
+For strictly positive endpoints there is another simple description.
+An ordinary scalar Brownian bridge from x to y conditioned on staying
+positive is the BES(3) bridge, by the killed heat kernel and its Doob
+transform by h(x)=x. Its survival probability is 1−exp(−2xy). Before
+conditioning, the scalar area has the normal law of mean m=(x+y)/2
+and variance 1/12. Regress the centered bridge on its centered area to
+get an independent zero-area residual B₀(t). At prescribed area a the
+unconditioned bridge is
+
+  x(1−t)+yt+B₀(t)+6t(1−t)(a−m).
+
+Define J=m+sup_{0<t<1}[−x(1−t)−yt−B₀(t)]/[6t(1−t)]. The endpoints
+are positive, so J is finite almost surely. A version of the area density
+therefore equals φ_(1/12)(a−m) P(J<a)/(1−exp(−2xy)). In particular
+its ratio to φ_(1/12)(a−m) increases to 1/(1−exp(−2xy)) as a→∞.
+The inequalities at J can only affect a density version on a null set.
+
+Independent numerical checks
+
+Use the killed Brownian heat kernel k₀(t;x,y) and the Dirichlet operator
+−(1/2)∂²+s x on (0,∞). Feynman–Kac and cancellation of the Doob factors
+give E[e^(−sA)]=k_s(1;x,y)/k₀(1;x,y). Let α_j be the positive numbers
+with Ai(−α_j)=0, in increasing order. With γ=(2s)^(1/3),
+
+  E_j=γ²α_j/2,   ψ_j(x)=√γ Ai(γx−α_j)/Ai'(−α_j),
+  k_s(t;x,y)=Σ_j exp(−E_j t) ψ_j(x)ψ_j(y).
+
+The denominator is [exp(−(x−y)²/(2t))−exp(−(x+y)²/(2t))]/√(2πt).
+At a zero endpoint take the first derivative in that variable in both
+kernels. In particular ψ_j'(0)=γ^(3/2). For any 0<h<1, Cauchy–Schwarz
+bounds the absolute kernel tail after N terms by
+
+  exp(−(1−h)E_(N+1)) sqrt(k₀(h;x,x)k₀(h;y,y)).
+
+Indeed, the diagonal spectral sums at h are dominated by the killed
+free heat kernels. At a zero endpoint divide by the vanishing spatial
+factors and pass to the limit, using Fatou on the nonnegative diagonal
+sums. These diagonal bounds also justify passage in the off-diagonal
+series. The program uses h=1/16 and Arb enclosures for roots and values.
+
+For x=1/4, y=3/4 the transform at s=1 belongs to
+(0.470905428756, 0.470905428757). For x=0, y=1 it is in
+(0.445237719496, 0.445237719497), and for the excursion it is in
+(0.540590452750, 0.540590452751).
+
+The program also bounds actual CDF values. Put U=e^(−A) and use
+E U^j=E e^(−jA). A pair of rational polynomials of degree 160 bounds
+1[U≥1/2]. Their expectations bracket P(A≤log 2) in (0.3399492,0.4218881)
+for x=1/4,y=3/4, (0.2333547,0.3059129) for x=0,y=1, and
+(0.6613735,0.7367945) for x=y=0.
+
+To verify the polynomial envelopes, choose 81 increasing distinct rational
+knots, including 1/2. The lower Hermite interpolant is zero at knots up to
+and including 1/2, one at larger knots, with zero derivative at every knot
+except 1/2. Between consecutive equal knot values Rolle supplies another
+root of the derivative. Together these exhaust the 159 possible derivative
+roots, so they are simple; across the single rising interval its derivative
+is positive. Every knot to the left is a local maximum of value zero and
+every knot to the right a local maximum of value one. The interpolant is
+therefore a global lower bound. The upper bound is its reflection about the
+midpoint and level 1/2, equivalently the lower bound plus the square of the
+midpoint's Lagrange cardinal. All polynomial coefficients are rational.
+The same certificate works at threshold (log 2)/h by changing U to e^(−hA).
+
+Sources
+Problem: https://mathoverflow.net/questions/112010
+Airy propagator and Brownian excursion area: https://arxiv.org/abs/cond-mat/0409566
+Bessel propagators for general endpoints before excursion specialization: https://arxiv.org/abs/1402.7013
