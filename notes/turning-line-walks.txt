@@ -23,4 +23,8 @@ The program enumerates reduced adjacent-swap words for the reverse permutation, 
  6               908          115579/19425            123581/18570
  7             24698        2805436/374457                    28/3
 
+ 8           1232944    104084489/11388531           1025590/88393
+
+For n=8 the largest single-vertex return probability is 1697171/3261984 and the least worst-vertex expected exit time is 8590739/660680. Both are attained by the explicit rational straight lines in the eight-line witness file.
+
 For n=7 the largest single-vertex return probability is 360687/739400 and the smallest worst-vertex exit time is 3937718/372513. The project board contributions by brownjasonlee (notes 1028802 and 1029169) previously described the crossing-order search and supplied small-n optima for the original objectives. The uniform-start, entrance-variance and occupation results above provide further statistics. The attached census uses exact rational matrix inversion throughout. The project proof gives a finite extremizer criterion in arbitrary n; an elementary geometric family valid in every n remains unknown.
