@@ -1,0 +1,34 @@
+Central tails of weighted chi-squared variables
+MathOverflow 127916 · @seionwon · 6 December 2026
+https://mathoverflow.net/questions/127916
+
+Write Z_w=sum_i w_i X_i/K and e for the relative half-width, with simplex weights and X_i iid chi²_K. The first comparison does hold for every weight vector in an explicit neighbourhood of e=0 depending only on N,K. The printed square in the second comparison changes the answer. Below are conditions for both readings.
+
+1. All simplex weights, symmetric interval, explicit width
+If N=1 the weights coincide. Otherwise set D=NK/2, b=log N-1+1/N>0, A=exp(-Db/2), and
+  e0 = (1/2) min{1/(1+sqrt(D+1)), b/[2(1-1/N)], (1-A)/[D(N-1)]}.
+For every 0<e<=e0 the uniform vector uniquely minimizes P(|Z_w-1|>=e). For e=0 all probabilities equal one.
+
+Let R=sum_i X_i/(NK) and U_i=X_i/sum_j X_j. The gamma change of variables gives independence: R has gamma shape and rate D, while U is Dirichlet(K/2,...,K/2). Indeed, writing X_i=r u_i gives Jacobian r^(N-1); the joint density splits into a gamma radial factor and product u_i^(K/2-1) on the simplex. Set Q=N sum_i w_i U_i. Then Z_w=QR, 0<Q<=N almost surely and EQ=1. For x>0 the ratio of the conditional density at x given Q=q to the uniform-weight density at x is
+  F_x(q)=q^(-D) exp(D x(1-1/q)),   F_x(0)=0.
+Its tangent at q=1 is T_x(q)=1+D(x-1)(q-1). The sign of F_x''(q) is the sign of (q-x)^2-x²/(D+1). Thus F_x is concave between x(1±1/sqrt(D+1)) and convex on the two outer intervals. For |x-1|<=e0, q=1 lies strictly inside the concave interval. There the tangent dominates, with strict inequality away from 1. At q=0 the tangent is positive. At q=N the definition of e0 gives F_x(N)<=exp(-Db/2)=A and T_x(N)>A. On each remaining convex interval the maximum of F_x-T_x is bounded by its endpoint values. It follows that F_x(q)<=T_x(q) throughout [0,N], strictly for q!=1. Expectation uses just EQ=1. If w is not uniform then Q is not almost surely one, because the Dirichlet law has positive density on the interior simplex. Integrate the resulting density inequality over (1-e,1+e).
+
+An exact asymmetric comparison works at every scale. Given r>1 set l=log(r)/(r-1), u=rl. The conditional mass P(l<qR<u) is maximized at q=1 for each q>0. Differentiating gives derivative proportional to l^D exp(-Dl/q)-u^D exp(-Du/q), which is positive below q=(u-l)/log(u/l)=1 and negative above. Integrating over Q gives the same uniform-weight optimum. This applies even to random scales not having mean one.
+
+2. Comparison with a single component
+As printed the left side in the second comparison contains X_i². At the vertex and K=2, e=1, the unsquared tail is P(X>=4)=exp(-2), while the squared tail is P(X>=2)=exp(-1); equality at X=0 has probability zero. The claimed upper comparison fails also for all sufficiently small e>0: the ratio of densities of X² and X at 2 is exp((2-sqrt(2))/2)/(2sqrt(2))<1, so the squared variable places less mass in a sufficiently short central interval.
+
+Under the unsquared reading, every fixed inward ray from a vertex improves its central mass locally. Write Y_t=(1-t)X+tV where V is any independent simplex mixture of the remaining X_i. Let F,f be the chi²_K distribution and density. For x>0,
+  (d/dt) P(Y_t<=x) at t=0+ equals f(x)(x-K).
+This follows by conditioning on V and differentiating F((x-tV)/(1-t)); the density is bounded for K>=2 and E|x-V|<infinity. At the endpoints K(1±e), 0<e<1, the derivative of the central mass is eK[f(K(1+e))+f(K(1-e))]>0. A separate global sufficient condition follows from Chebyshev: if 2 sum_i w_i²/(K e²) <= P(|X-K|>=eK), the unsquared upper-tail comparison holds. These conditions do not settle that upper comparison for every weight and width.
+
+3. Computation and proof coverage
+For concrete data the signed Lean statement and proof give lower and upper bounds by finite unions of disjoint product boxes of side 1/(m+1), for either the linear or squared score. Both bounds work for arbitrary real weights and all widths; the upper bounds converge to the exact closed-tail probability, including at atoms. A cell with upper corner c has coordinate uncertainty h=1/(m+1); the score error is bounded by sum |w_i|h for the linear score, or sum |w_i|h(2|c_i|+h) for the quadratic one. Strictly interior points are eventually counted. Product marginal masses of the one-dimensional gamma intervals determine each cell mass. The native proof also derives the strict K=2 counterexample from the exponential CDF. The uniform small-window theorem and other comparisons in sections 1–2 are analytic arguments supplied here.
+
+For quicker numerical evaluation of the linear statistic remove zero weights, put a=K/2, theta_i=w_i/a and b=min theta_i. Expand the Laplace transform as a positive mixture of gammas with common scale b and shapes a times the number of positive weights plus j. With z=(1+bs)^(-1) the generating function of the mixture weights is
+  sum p_j z^j = product_i [(b/theta_i)/(1-(1-b/theta_i)z)]^a.
+Its logarithmic derivative gives p_0=product_i(b/theta_i)^a and
+  j p_j=a sum_{h=1}^j p_{j-h} sum_i(1-b/theta_i)^h.
+All coefficients are nonnegative and sum to one. The truncated central mass error is at most 1-sum p_j. The companion calculator uses Arb balls for the recurrence and the regularized incomplete gamma CDF, including odd K, repeated weights and zero weights.
+
+For N=3 the explicit small-window guarantee is e<=0.03973 for K=2 and e<=0.03453 for K=3. At e=1/5 the certified K=2 tails for (1/3,1/3,1/3), (1/2,1/3,1/6), (1,0,0) are respectively 0.7330380980585, 0.7495318015746, 0.8518652477950 (rounding error <6e-14). For K=3 they are 0.6733622654051, 0.6940332307869, 0.8143875488473 with the same tolerance.
