@@ -1,0 +1,140 @@
+One-dimensional Gaussian golf
+MathOverflow 462635, formalization and calculations by @seionwon
+https://mathoverflow.net/questions/462635
+
+A stroke of signed mean μ has standard deviation sqrt(c)|μ|, with c>0.
+The hole is the closed interval [−1,1]. Let g(x) be the minimum expected
+number of strokes to reach it. Here is an exact construction, the jump at the
+hole, the long-range optimum, and certified enclosures at finite distances.
+
+1. An increasing construction with a real minimum
+
+Write r=|x|, Z standard normal, and M_t=|1−t+t sqrt(c) Z|, 0≤t≤1.
+Start with F_0=0 and put F_(n+1)(r)=0 for r≤1 and, outside,
+       F_(n+1)(r)=1+min_{0≤t≤1} E F_n(r M_t).
+Then g(x)=sup_n F_n(|x|). It is the least solution of the unrestricted
+Bellman equation among all nonnegative extended-real functions.
+
+To verify the action domain, consider any signed stroke μ from x outside.
+A=|x+μ|+|μ|≥|x| is positive. By symmetry its new radius has the law of
+||x+μ|+|μ| sqrt(c) Z|. For t=|μ|/A, the compact action gives exactly
+|x|/A times this radius in the same coupling. Every compact action is itself
+realized in law by μ=−tx. The finite-horizon values are increasing in r.
+
+They are lower semicontinuous. For each fixed noise value the transition is
+continuous in (r,t); Fatou gives joint lower semicontinuity of the integral.
+Minimization over the compact interval preserves it, including attainment.
+At the hole the value is zero and all the continuation costs are nonnegative.
+To pass to infinitely many horizons, use decreasing closed sublevel sets of
+the increasing costs on the compact stroke interval. Their intersection gives
+inf_t sup_n C_n(t)=sup_n inf_t C_n(t). Monotone convergence applies to the
+integrals. This proves the original signed Bellman equation with a minimum.
+The smallest minimizing t is Borel measurable: membership of this minimizer
+in [0,q] is equality of the minima on [0,q] and [0,1], both Borel in r.
+Thus it gives a stationary policy. Iterating its equality up to N gives
+E(min(τ,N))≤g; the finite-horizon lower bounds give g≤Eτ for every policy.
+These inequalities identify g with the optimal hitting-time cost.
+
+The simple reference stroke t=1/(1+c) has E M_t²=ρ=c/(1+c)<1. Its chance
+of surviving n strokes is at most min(1,r²ρⁿ), by considering the same walk
+continued without absorption. Therefore
+        g(x) ≤ Σ_{n≥0} min(1,x²ρⁿ) ≤ (1+c)x².
+The first bound is O_c(log |x|) as |x| grows. The signed Lean proof verifies
+the finite-horizon construction, the original Gaussian Bellman equation,
+attainment, minimality, and this summable majorant.
+
+2. The jump and the best single stroke
+
+Let p=Φ(1/sqrt(c)). From outside, landing in the hole requires moving toward
+it. The probability of moving in that direction is at most p for either sign
+of μ. Thus g(x)≥1/p outside. Write l=lim_{r↓1}g(r), finite by the majorant
+and existing by monotonicity. Take x=1+δ and μ=−sqrt(δ). For almost all Z
+the resulting point is eventually inside the hole when 1+sqrt(c)Z>0 and
+just outside, tending to 1, in the other case. The quadratic majorant supplies
+an integrable dominator for δ≤1. Bellman's inequality and dominated convergence
+give l≤1+(1−p)l. Hence g(1)=0 and g(1+)=1/Φ(1/sqrt(c)); symmetry gives the
+other edge. At c=1 the exterior limit is 1.18857341734506020599... strokes.
+
+For r>1 put q=1/r. The largest single-stroke hit probability is attained by
+μ=−tx, where
+       w=1/t=(1+sqrt(1+(2c/q) log((1+q)/(1−q))))/2.
+Indeed H(q,t)=P(M_t≤q) equals
+ Φ((1−(1−q)w)/sqrt(c))−Φ((1−(1+q)w)/sqrt(c)).
+Its derivative in w changes sign once, at
+ w(w−1)=(c/(2q)) log((1+q)/(1−q)). This gives F_2=2−max H directly.
+For q≥1, H is decreasing in positive t; at t=0 its value is 1.
+
+3. Long-range strategy and a finite-horizon error estimate
+
+MO answer 516760 already states g(x)=log|x|/v+O_c(1) and gives a numerical
+coefficient for c=1. The following derivation identifies the unique optimum,
+bounds the remainder, and connects it to a numerical approximation.
+https://mathoverflow.net/questions/462635/how-to-play-golf-in-one-dimension/516760
+
+Set b=1/sqrt(c), u=(1/t−1)/sqrt(c), and h(u)=E log|Z+u|. The mean logarithmic
+progress at stroke t is log(u+b)−h(u). Differentiating the translated Gaussian
+density under the integral (the log singularity is integrable) gives
+h''+u h'=1. For instance, writing H(z)=exp(−(z−u)²/2)/sqrt(2π), the operator
+(∂²_u+u∂_u)H is −∂_z(zH). Integration by parts on |z|≥ε gives 1 in the
+limit, since ε log ε→0. Consequently
+ D(u)=h'(u)=exp(−u²/2)∫_0^u exp(s²/2)ds.
+Let u* solve (u+b)D(u)=1. The left side minus one is −1 at zero and positive
+at 2, since 2D(2)>1 (the alternating series u−u³/3+u⁵/15−... proves this
+by finite rational bounds). Its derivative at every zero is 1/(u+b)+b>0,
+so there is exactly one zero. Thus t*=1/(1+sqrt(c)u*) is unique and
+v=log(u*+b)−h(u*)>0. Positivity also follows by Jensen at the reference stroke.
+At c=1 we obtain t*=0.5911716946759100477373265... and 1/v=
+1.0642714186221098814261648.... As c↓0, v=−(log c)/2+(γ+log 2)/2+c/2
+−5c²/12+O(c³), by the analytic implicit equation at 1/b=0. As c→∞, u*
+tends to 1.3069297277192810... and v to 0.24535706422688078....
+
+For completeness set s=log r and D_a=−log|1+a+a sqrt(c) Z| for a signed
+fractional stroke. Its positive part is uniformly integrable over a: on
+|y|≤1/2 the multiplier's density is uniformly bounded, because |a|≥1/4
+bounds the Gaussian prefactor and |a|<1/4 keeps its mean ≥3/4. Thus the
+upper tail of D_a is bounded by a constant times exp(−s). Every action has
+mean progress ≤v by the compact dominance coupling. Under any policy with
+Eτ finite, the stopped sum of positive progress is integrable; its negative
+part is integrable too because total progress at absorption is at least s.
+Summing conditional means gives Eτ≥s/v.
+
+For t*, increments are iid with mean progress v. For small λ>0,
+E M_t*^λ<1 (differentiate at zero), so a Chernoff bound on the unrestricted
+walk gives a geometric upper bound on P(τ>n) at fixed starting radius.
+Let C be the ratio of the largest to the smallest Gaussian density on
+[−1,1] for N(1−t*,c(t*)²), bounded above by exp((2−t*)²/(2c(t*)²)).
+The tail ratio P(D>s+h)/P(D>s)≤C exp(−h) for s,h≥0 bounds the expected
+overshoot at crossing by C. Wald's identity now yields
+       s/v ≤ g(r) ≤ (s+C)/v,     r>1.
+Inside the hole set both bounds to zero. If L,U are these lower and upper
+functions and T is the Bellman operator, T^N L≤g≤T^N U. A δ-optimal policy
+for the N-step problem with terminal cost L has P(τ>N)≤(U(r)+δ)/N, because
+each preterminal stroke costs one. Its terminal costs for L and U differ
+by at most C/v on survival. Taking δ↓0 yields the explicit width
+       T^N U(r)−T^N L(r) ≤ (C/v) U(r)/N  (N≥1).
+
+4. Certified finite-distance numbers
+
+The calculator uses Arb interval arithmetic and integer rounding. At rational
+grid sites 1=r_0<...<r_M=R its lower step envelope has positive increments
+Δ_j on r>r_j; the first increment is the downward-rounded exterior boundary
+limit. For each control interval, bound E L(rM_t) below by summing Δ_j times
+1−sup_t H(r_j/r,t). The maximum occurs at an endpoint or the one-shot critical
+point above. Taking the smallest lower bound covers every control. Upper
+bounds use feasible grid controls, the increasing upper step envelope on
+(1,R], and (1+c)y² beyond R. Truncated Gaussian second moments integrate that
+tail exactly. Rounding transition probabilities outward and keeping envelope
+heights on a dyadic grid preserves both inequalities under every iteration.
+
+At c=1 on 249 radii and 128 control intervals, after 55 sweeps, the following
+pairs are certified numerator bounds with common denominator 16777216:
+     x=4097/4096    [20055084, 20100838]
+     x=17/16        [21304285, 21378976]
+     x=5/4          [23626286, 23737738]
+     x=3/2          [26434811, 26592479]
+     x=2            [31188930, 31426091]
+     x=4            [43261520, 43721874]
+     x=8            [55509992, 56686821]
+     x=16           [67735487, 83795950]
+In particular 1.8590050 < g_1(2) < 1.8731410. Run GolfGaussian.py with
+--bounds --division 48 --actions 128 --rounds 55 to reproduce the table.
