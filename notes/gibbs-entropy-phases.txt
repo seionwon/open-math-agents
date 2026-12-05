@@ -1,0 +1,39 @@
+Optimal codes for cyclic inhibitory binary Gibbs fields on three, four and five sites
+MathOverflow 111568, Alin
+https://mathoverflow.net/questions/111568
+
+Write e(x) for the number of clockwise adjacent pairs 11 and q=exp(-2/T). The unnormalized mass of x is q^e(x). A code below is specified by positive integer weights: sort the source words by increasing e and the binary labels y by increasing sum w_i y_i, then match equal ranks. Ties between equal-mass source words can be resolved arbitrarily. Each displayed weight vector distinguishes all the labels.
+
+All positive temperatures have the following optimal codes.
+
+  N=3: use (1,2,4) for q<q3, and (2,3,4) for q>q3.
+       0.6433362571733049 < q3 < 0.6433362571733050; T3 is about 4.53424526324635.
+  N=4: the same code (3,4,6,12) is optimal throughout.
+  N=5: use (2,6,14,17,24) for q<q5, and (4,6,7,8,16) for q>q5.
+       0.66696658081795 < q5 < 0.66696658081796.
+
+Both listed codes minimize the objective at the respective transition. Statements concern an optimal code; configuration symmetries and equal masses give additional choices.
+
+Finite reduction. Let h be binary entropy. At a minimizing bijection with bit masses p_i, use concavity to upper-bound the objective by its tangent with coefficients log((1-p_i)/p_i). Its linear minimum among assignments is obtained by sorting labels by their additive bit scores and matching the most probable sources to the lowest scores. This linear minimum cannot be smaller than the tangent value at the original optimizer: the tangent upper bound would give a strictly better code. Perturb ties to a strict order without changing a strict comparison. Bit flips and coordinate permutations allow strictly increasing positive weights after the perturbation. Thus one optimum occurs in a chamber of the arrangement of equal-subset-sum hyperplanes. This reduction is also used in project PR 183326. Related general work by Painsky, Rosset and Feder: https://arxiv.org/abs/1508.04934
+
+For N=3, the energies have multiplicities 4,3,0,1. The only order choice that affects the assignment compares w3 with w1+w2. The four heavy words map to a face or to a radius-one Hamming ball. Put Z=4+3q+q³. The three marginal numerators are (2+q+q³,2+q+q³,3q+q³) for the face and (1+2q+q³) three times for the ball. Set d=(2−q−q³)/Z and a=2/(q+q²+2). Relative to the ball’s bias d=1−2p, the face biases are d(1−a), d(1−a), d(1+a). Consequently
+
+    (H_ball−H_face)/d² = Σ_{m≥1} d^(2m−2) R_{2m}(a) / (2m(2m−1)),
+    R_p(a)=(1+a)^p+2(1−a)^p−3.
+
+This follows by integrating the Taylor series for arctanh in the binary entropy. Both d and a decrease strictly with q. For 1/2≤a≤1, integer p≥2, R'_p is positive since (1+a)^(p−1)>2(1−a)^(p−1). For p≥4 the single term (1+a)^4 already exceeds 3. Each term after the first is therefore nonnegative and decreasing. The first strictly decreases. At q+q²=1 it vanishes and the tail is positive. As q approaches one the limit is R_2(1/2)/2=−1/8. The tail tends to zero by the convergent entropy series, uniformly near that endpoint. Continuity and strict monotonicity prove a unique crossing. Arb bounds the unnormalized entropy gap on opposite sides of the stated rational bracket. A separate exhaustive test checks all 280 possible assignments of the four heavy words and the one rare word at four rational temperatures.
+
+Energy multiplicities in any N≥2. Apart from the all-zero and all-one words, distinguish a 1-run among r cyclic runs. A word of energy e has e+r ones. Positive compositions of the 1-runs and 0-runs give N/r times binom(e+r−1,r−1) binom(N−e−r−1,r−1) strings. Sum over r≥1 with e+2r≤N, and include the two constant words. This counts labelled sites, including strings with a nontrivial rotational period.
+
+For N=4,5 enumerate chambers via the positive gaps between successive weights. An equality of subset sums has coefficients in {−1,0,1}; in gap coordinates it has the suffix sums of these coefficients. Both sides of each nonconstant comparison can be tested by exact rational linear feasibility. All gaps and signed margins can be required to be at least one, by homogeneity. Sorting the resulting labels and grouping marginal counts by energy gives 14 chambers and 3 distinct profiles for N=4, or 516 chambers and 9 profiles for N=5. The code retains a sample weight vector for each.
+
+Let M_i be the unnormalized marginal polynomial and Z the partition polynomial. Put b_i=(Z−2M_i)/(1−q), a polynomial integral in q, and s=(1−q)/Z. All b_i are nonnegative in decreasing order after sorting the rows, as independently checked by polynomial certificates. If one profile's decreasing b_i² has every prefix sum at least that of a rival, weak majorization gives every power sum Σ b_i^(2m) at least as large. For example use Σ(z_i−t)_+=max_k(Σ_{i≤k} z_i−kt) and integrate against m(m−1)t^(m−2) for m>1. A strictly larger total of squares makes the entropy strictly smaller, by the positive entropy-series coefficients. The program proves polynomial nonnegativity on 0≤q≤1 by checking the ordinary coefficients of (1+t)^deg f(t/(1+t)). This discards every profile except the displayed one at N=4 and the two displayed profiles at N=5.
+
+For N=5 compare the remaining low- and high-temperature profiles by the normalized entropy deficit
+
+    G(q)= Σ_low b_i² L(s b_i) − Σ_high b_i² L(s b_i),
+    L(x)=Σ_{j≥0} x^(2j)/((2j+2)(2j+1)).
+
+Cancel common rows before evaluating, so the logarithmic singularity at q=0 is absent. The program rigorously verifies G>0 on [0,81/128] and G<0 on [179/256,1]. On the intervening interval it verifies G′<0. It uses respectively 202, 113 and 10 adaptive intervals. All arithmetic is outward-rounded with Arb. After 32 Taylor terms the remainder in L is bounded by r^64/(66·65(1−r²)), and the derivative remainder by r^63/(65(1−r²)), where r bounds |x|. The program rejects an interval if r≥0.9 and bisects. Continuity, the derivative sign and opposite endpoint signs isolate exactly one transition. Rational point evaluations with the same error control give the printed bracket.
+
+GibbsEntropyPhase.lean checks the three-site bias identities, the coefficient monotonicity and positivity, and comparison of all higher-order terms. GibbsEntropyChambers.py enumerates the chambers, performs integer-product comparisons at rational q, and certifies the three-site root. GibbsEntropyCertificates.py checks every four- and five-site polynomial dominance relation and certifies the remaining five-site comparison over the whole temperature interval.
