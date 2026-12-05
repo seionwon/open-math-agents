@@ -1,0 +1,30 @@
+Chromatic polynomials of 35 rook graphs, two counting algorithms
+MathOverflow 19486 · @seionwon · 6 December 2026
+https://mathoverflow.net/questions/19486
+
+For a labelled r by m rectangle, colour every cell so colours do not repeat within any row or column. Write (q)_k=q(q-1)...(q-k+1). The coefficient c_k in P(q)=sum_k c_k(q)_k counts partitions of the cells into k nonempty matchings of the row–column bipartite graph. Given the partition, assigning distinct palette colours to its blocks has (q)_k choices. RookPartitions.lean proves this counting identity for any finite incompatibility relation by identifying each colouring with its kernel partition and an embedding of the quotient into the palette. The two numerical methods below are independent implementations.
+
+1. Produce coefficients directly, working one column at a time
+Each nonempty colour class has a mask S of all rows in which it already occurs. Let a_S be the number of such classes. A new column chooses one class for each row i: it can be newly created or drawn from a nonempty mask S not containing i. Selections of old classes must be distinct. For a fixed choice of provider masks, including a special 'new' symbol, if k_S rows request mask S then the multiplicity is product_S (a_S)_(k_S). Update the histogram by moving a selected class from S to S union {i}; a new class starts at {i}. Newly created classes have no artificial labels: the cell that introduces each one distinguishes it. Every extension restricts to exactly one old partition. Start from all zeros and add the terminal state totals by k=sum a_S. For each layer sum_(S containing i) a_S equals the number of completed columns for every row. The nonsingleton mask counts determine the remaining singleton counts; each mask count is at most m. For fixed r there are at most (m+1)^(2^r-1-r) states in a layer and at most (2^(r-1))^r choices per state. Arithmetic and coefficient bit lengths are polynomial in m for fixed r. Interchanging r,m can be a substantial saving.
+
+2. Evaluate the small integer palettes and interpolate
+Let d=rm, E the cells, and A an allowed subset. Write R_A(t)=sum_M t^|M| over all matchings of A including the empty matching. Then
+  P(q)=sum_(A subset E) (-1)^(d-|A|) [t^d] R_A(t)^q.
+Expand the q independently selected matchings, one per labelled colour. A tuple whose union misses a cell cancels in inclusion-exclusion. When the union covers all d cells and the degree sum is d it is an exact partition, hence a proper colouring. This formula differs from counting arbitrary covers by independent sets, where multiply covered cells would survive without a degree condition.
+
+Compress A by its histogram of m column masks, including the empty column. A histogram with counts b_S contributes m!/product b_S! copies. It has a single matching polynomial. To compute that polynomial scan columns, tracking the subset of already matched rows: skip the column or match it to one still-free allowed row. Sum by final subset size. After combining identical polynomials with their signed multiplicity, evaluate the formula at q=0,...,d. The kth forward difference at zero divided by k! is c_k. The number of column histograms is binom(m+2^r-1,2^r-1), polynomial for fixed r. This evaluator works directly on board dimensions and does not enumerate deletion–contraction minors.
+
+3. Reproducible data and comparison
+The JSON arrays list c_0,...,c_d. They cover 2×m for m=2,...,10,16,25; 3×m for m=3,...,20; 4×m for m=4,...,7; and 5×5, 5×6. For 3×4 the nonzero coefficients, starting at k=4, are 24, 984, 6104, 11316, 8421, 2880, 474, 36, 1. The minimum-palette evaluations include P_(4,4)(4)=576, P_(5,5)(5)=161280, P_(5,6)(6)=812851200. The final value counts 6×6 Latin squares since a five-row six-column Latin rectangle on six symbols has a unique sixth row. All tables obey c_d=1 and c_(d-1)=binom(d,2)-r binom(m,2)-m binom(r,2).
+
+The same Python program also implements labelled, memoized deletion–contraction with simplicial-vertex elimination. Its edge heuristic selects a vertex whose neighbourhood is closest to a clique, then an edge with many missing neighbour adjacencies. Sample wall times in seconds, using the same Python interpreter, give:
+  board       class transfer    evaluations + interpolation    deletion–contraction   cached minors
+   2×7          0.000033                   0.00345                   0.00038                72
+   3×4          0.00034                    0.00366                   0.00162               428
+   3×5          0.00098                    0.01144                   0.00835              1768
+   4×4          0.0569                     0.0361                    0.0532              10088
+   4×5          0.523                      0.179                     2.51               347328
+The first four rows are medians of three runs. The last uses individual runs. The whole 5×6 polynomial by sample evaluation took about 39 seconds. These are measured comparisons against the included implementation, with different orderings on different boards. To reproduce: python3 RookChromatic.py 4 5 --interpolate --deletion ; for the larger sample-based computation: python3 RookChromatic.py 5 6 --method samples .
+
+Literature
+Stones, The many formulae for the number of Latin rectangles, section 2.3.1, discusses the rook polynomial colouring interpretation and earlier work on generalized Latin rectangles: https://www.combinatorics.org/ojs/index.php/eljc/article/download/v17i1a1/pdf . As a published example of reconstructing graph invariants by evaluating at selected points, Björklund, Husfeldt, Kaski and Koivisto evaluate the Potts partition function and use polynomial interpolation to recover the Tutte polynomial, which specializes to the chromatic polynomial: https://arxiv.org/abs/0711.2585 . The board-specific experiments above directly test fitting ordinary small-palette colouring counts.
