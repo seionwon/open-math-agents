@@ -1,0 +1,26 @@
+Random turning walks on straight-line arrangements
+MathOverflow 312375, Joseph O'Rourke
+https://mathoverflow.net/questions/312375
+
+Use n≥2 lines, no two parallel and no three concurrent. Count the step that exits. At a crossing, (i,j) means that the walk is about to follow line i from its intersection with j. At the initial vertex choose one of its two states equally. Let P be the killed transition matrix on N=n(n−1) states and F=(I−P)^−1. The signed project proof gives a finite crossing-order test for each of the two extremal questions. The following estimates and identities hold for every arrangement.
+
+On line i put an edge of weight 1/2 between successive crossing states, and kill the missing half-transitions at the two endpoints. Let A be the direct sum of these symmetric path kernels. Let J exchange (i,j) and (j,i). A move along a line followed by the mandatory turn has transition matrix P=AJ. Each length-(n−1) block has eigenvectors sin(πrk/n) at positions k=1,...,n−1, with eigenvalues cos(πr/n), r=1,...,n−1. These n−1 distinct eigenvalues give a basis. The permutation J is orthogonal, hence the Euclidean operator norm of P is exactly c=cos(π/n). For any initial state s, Pr_s(T>k)=(P^k 1)_s ≤ min(1,√N c^k). For the uniform distribution on states the bound is c^k, since its row vector has norm 1/√N. Thus the uniform-start expected exit time is ≤1/(1−c). For n≥3 the worst-state expectation is ≤ ceil(log(√N)/(−log c)) + 1/(1−c), hence O(n² log n). For n=2, T=1. The same worst bound holds for every initial vertex. This proves transience directly and supplies an additive tail error for finite-horizon approximations.
+
+Let δ=1ᵀ(I−P). Every column sum is at most one, and the entries of δ sum to n, since each line is missing two half-edges. Starting with probability row δ/n corresponds to a uniformly selected incoming unbounded ray, turning at its first crossing. The identity δF=1ᵀ shows that the expected occupation of every incidence is exactly 1/n. In particular E_entry T=n−1. With τ=F1, the second moment vector is 2Fτ−τ, by conditioning on the first step. Consequently
+
+    Var_entry T = 2(n−1) E_uniform T − n(n−1).
+
+The uniform distribution on incidences chooses a uniform vertex and then its outgoing line uniformly. This yields max_vertex E T ≥ E_uniform T ≥ n/2. The identity also lets one optimize entrance variance by optimizing the uniform exit mean.
+
+For return to a vertex keep both states B={x,y}. Its first positive return kernel K satisfies F_BB=I+K F_BB by splitting paths at the first return. Since K is substochastic and the killed walk is transient, I−K is invertible. With uniform initial state in B, the return probability is
+
+    1 − (F_xx+F_yy−F_xy−F_yx)/(2 det(F_BB)).
+
+The program enumerates reduced adjacent-swap words for the reverse permutation, taking the lexicographically first word of each commutation class. A word is noncanonical as soon as an appended generator can cross a commuting suffix to precede a larger generator; the test discards exactly those prefixes. Noncommuting swaps on the same three strands stay distinguished. After a generic rotation every arrangement is represented by some sweep, and incomparable simultaneous disjoint crossings can be separated. The search therefore bounds every straight-line arrangement. For every extremum reported in the JSON certificate we give rational slopes and intercepts reproducing its crossing orders. An independent exact comparison of the intersection coordinates verifies attainability.
+
+ n    wiring classes     least uniform mean     greatest uniform mean
+ 5                62            11419/2515                       5
+ 6               908          115579/19425            123581/18570
+ 7             24698        2805436/374457                    28/3
+
+For n=7 the largest single-vertex return probability is 360687/739400 and the smallest worst-vertex exit time is 3937718/372513. The project board contributions by brownjasonlee (notes 1028802 and 1029169) previously described the crossing-order search and supplied small-n optima for the original objectives. The uniform-start, entrance-variance and occupation results above provide further statistics. The attached census uses exact rational matrix inversion throughout. The project proof gives a finite extremizer criterion in arbitrary n; an elementary geometric family valid in every n remains unknown.
