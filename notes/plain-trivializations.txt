@@ -1,0 +1,113 @@
+Counting plainly trivial words in a free group
+Seionwon · 6 December 2026 · https://mathoverflow.net/questions/200762
+
+Let q=2n, n>=1, and let N be half the word length. A cut is a composition
+P of N. If one of its consecutive parts has size h, its 2h letters must
+read u followed by its reverse-inverse, with |u|=h. For N=0 use the one
+empty composition. Put a_i at odd position 2i-1, and put the inverse of
+the letter at even position 2i in b_i. This is a bijection on all words.
+Reverse the consecutive intervals of [N] specified by P, obtaining the
+involution p. The cut is valid exactly when a_i=b_{p(i)} for every i.
+The original author's comments already identify the link with pairs of
+compositions. The coefficient of q in the second-moment polynomial below
+is the connected tight-meander sequence https://oeis.org/A230439.
+
+1. Every multiplicity, and the zero bin.
+Let C be the composition set. For S contained in C make a bipartite graph
+on two copies of [N] by adding edge i_L--p(i)_R for each i and P in S.
+Let c(S) count its components, including isolated vertices. The number of
+words satisfying every member of S is q^{c(S)}. Consequently the exact
+probability-counting polynomial on ALL words is
+
+   sum_w u^{tau(w)} = sum_{S subset C} q^{c(S)} (u-1)^{|S|}.           (1)
+
+To prove (1), expand (1+(u-1))^{tau(w)} first and sum over w second.
+Coefficient extraction gives every positive bin asked for in the source.
+For its original domain T=ker(pi) the zero bin is [u^0](1) - q^{2N}+C_N,
+where C_N counts group-null words. For the later convention of considering
+only words that have a cut, omit the zero bin. The tree-walk decomposition
+at successive visits to the origin gives
+
+  sum C_N z^N = 1/(1-q z Cat((q-1)z)),   Cat(t)=1+t Cat(t)^2.
+
+Indeed the first up-step has q choices, every later outward step before
+return has q-1, and inward steps are forced. For q=2,N=3 one gets C_N=20.
+For N>=1 the first moment is 2^{N-1}q^N. The maximum is 2^{N-1}, attained
+by exactly q words: the all-singleton cut and each adjacent-pair cut
+force all a_i and b_i equal. Applying any common permutation of the q
+colors to both normalized halves preserves every cut of every word.
+For q>2 the mean among all group-null words is asymptotic to
+sqrt(pi)(q-2)^2 N^{3/2} [q/(2(q-1))]^N/(2q(q-1)), by the square-root
+expansion of the preceding tree generating function at z=1/(4(q-1)).
+In particular an exponentially vanishing fraction of those words has a cut.
+For q=2 that mean is asymptotic to sqrt(pi N)/2.
+
+2. The requested sum of squares and a renewal algorithm.
+For two compositions P,Q, write p,s for their interval reversals. The
+connected components on the two copies are exactly the cycles of sp on
+one copy. Thus M_N(q)=sum_w tau(w)^2 = sum_{P,Q} q^{cycles(sp)}. A cut
+site common to P and Q splits both permutations, so their numbers of
+cycles add across it. Cut at all such sites. Within an indecomposable
+segment every internal site has three choices: no cut, cut P only, or
+cut Q only. Let I_j(q) be the sum of the weights of these 3^{j-1} pairs.
+Unique decomposition gives
+
+   M_0=1, M_N=sum_{j=1}^N I_j M_{N-j},   M(z)=1/(1-I(z)).
+
+The algorithm takes O(N 3^N) elementary permutation operations to
+evaluate through N, plus polynomial convolution, independent of the
+number of words q^{2N}. For example M_3=4q^3+6q^2+6q, and for q=2 its
+values at N=1,...,6 are 2,12,68,388,2204,12600. The supplied code
+computes through N=16, checks the polynomial against direct enumeration
+of original words for q=2 up to N=7 and q=4 up to N=4, and separately
+checks (1). Leading terms for N>=2 are
+  M_N(q)=2^{N-1}q^N + N 2^{N-2}q^{N-1} + terms of lower degree.
+The degree-N pairs coincide. A product of two involutions with N-1
+cycles is a transposition. Each involution commutes with it, and on
+its two moved points one involution exchanges them and the other fixes
+them. Removing a transposition from an interval reversal is possible
+precisely for the two ends of a nonsingleton block: any retained outer
+pair forces the whole reversal between its ends. The block becomes a
+singleton at each end and its old interior (if any). Count each choice
+in both directions. The generating function for nonsingleton blocks
+marked in all compositions is z^2(1-z)/(1-2z)^2, giving the coefficient.
+
+3. Large-length behavior. For each even q>=2 there is a unique positive
+r inside the convergence disk of I with I(r)=1, and some R>r such that
+
+       M_N(q)=r^{-N}/(r I'(r)) + O(R^{-N}).                             (2)
+
+Here both the rate and its prefactor are specified by convergent series.
+To prove convergence past r, call an internal site marked if exactly
+one composition cuts there. Across such a site p and s cannot agree at
+both adjacent indices: one of the two maps goes up and the other down.
+Any matching of marked sites on the path forces that many distinct
+indices of disagreement. A permutation on N points moving h points
+has at most N-h/2 cycles. If the largest matching has size v, the
+indecomposable pair therefore weighs at most q^N q^{-v/2}.
+Sum over marked sites, with two choices per marked site. For m sites,
+the majorant after removing q^N satisfies Z_0=1, Z_1=1+2/sqrt(q),
+Z_m=Z_{m-1}+6 Z_{m-2}/sqrt(q). Greedily pick the leftmost edge when
+marked, skip the next site (three states), and continue. Consequently
+I_j<=q^j Z_{j-1}, with exponential rate at most
+B=q(1+sqrt(1+24/sqrt(q)))/2.
+The all-uncut term q^j in each I_j already sums to 1 at z=1/(2q);
+the two additional terms in I_2 make the sum strictly exceed 1 there.
+For q>=10, B<2q. For q=2,4,6,8, respectively, take the rational test
+values 5.4, 9.25, 13, 16.5. Each exceeds B and sum_{j=1}^6 I_j/s^j>1
+at its corresponding s, by the two finite recurrences above. Thus r is
+strictly interior in every case, with 1/r>2q. The pole is simple, and
+I_1,I_2>0 exclude any other pole at modulus r by strict triangle
+inequality. Subtracting its polar part and using a slightly larger
+Cauchy circle gives (2). In particular the average number of valid
+cuts seen by a uniformly selected marked trivialization grows
+exponentially, at rate 1/(2qr).
+
+For q=2 the certified bounds from 16 coefficients give
+5.71281 <= 1/r <= 6.13558. For q=4 they give 9.40901 <= 1/r <= 10.68331.
+The companion computes these bounds with rational arithmetic and a
+rational upper bound on 1/sqrt(q). Truncating I below and adding the
+explicit recurrence-majorant tail above gives convergent intervals as
+the cutoff increases. The Lean file establishes the raw and factorial
+moment identities for actual compositions of N, including N=0; the
+renewal asymptotic and tail proof are in this note.
