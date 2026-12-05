@@ -1,0 +1,32 @@
+Uniform volume to uniform vertices on a simplex
+MathOverflow 148627, “Wasserstein distance, convex polytopes and extreme points”.
+https://mathoverflow.net/questions/148627/wasserstein-distance-convex-polytopes-and-extreme-points
+
+There are two probability measures on a full-dimensional polytope: normalized volume and the uniform measure on its vertices. Both use Euclidean distance. Mark Meckes noted in the source comments that scaling prevents unrestricted extrema. davidNbreslauer gave the general balanced-cell characterization and the box case in project note 878778. Ordinary Voronoi cells need not have the prescribed masses. The simplex case has exact formulas, including a sharp answer if we fix the diameter.
+
+A fixed-diameter extremum for every dimension
+For 1≤p≤2, among all nondegenerate d-simplexes of diameter D, the regular simplex of side D maximizes W_p, uniquely up to Euclidean isometry. More precisely if e_rms is the root mean square of the binomial(d+1,2) edge lengths, then W_p(S)≤ e_rms W_p(R), with R the regular unit-edge simplex. The fixed-diameter bound is strict if any edge is shorter than D.
+
+Proof. Put k=d+1. Realize R in the sum-zero hyperplane of R^k with vertices (e_i-1/k)/sqrt(2), so permutations act orthogonally. A uniform point has barycentric vector λ uniform on the k-simplex of probabilities (dimension d). Send it to the vertex where λ_i is largest, breaking ties on a null set. The squared distance to vertex i is (1+sum λ_j²−2λ_i)/2, so the map selects a nearest vertex for every p and, by symmetry, meets every mass constraint. Let Z be the resulting displacement. Its law is invariant under all coordinate permutations. Any other simplex is a translate of A R. Pushing this coupling forward gives cost E||AZ||^p. For fixed z, the permutation average of (σz)(σz)^T has constant diagonal and constant off-diagonal, with zero row sums and trace ||z||². It therefore acts on the sum-zero subspace as (||z||²/d)I. Jensen for t↦t^(p/2) and invariance give E||AZ||^p ≤ (tr(A^T A)/d)^(p/2) E||Z||^p. Permuting any one unit edge uniformly over unordered edges yields tr(A^T A)/d=e_rms². This proves both claims.
+
+For p=2 there is also a uniform lower bound W2²≥[d/(2k)](1−1/sqrt(k+1))² e_rms². The centroid is common to both measures. For a uniform vertex Y and a uniform volume point X, covariance around the centroid satisfies Cov(X)=Cov(Y)/(k+1), by the second moments of uniform barycentric coordinates. Cauchy–Schwarz applied to any coupling gives E||X-Y||²≥(sqrt(E||Y-c||²)−sqrt(E||X-c||²))²; E||Y-c||²=d e_rms²/(2k).
+
+Regular simplex
+For edge a, W2²=(a²/2)(1+2/(k+1)−2H_k/k), where H_k=sum_{i=1}^k 1/i. Indeed E sum λ_i²=2/(k+1). Volume inclusion-exclusion gives Pr(max λ_i≤t)=sum_{j=0}^k (−1)^j binom(k,j)(1-jt)_+^(k−1). Integrating the tail gives E max λ_i=H_k/k, using sum_{j=1}^k (−1)^(j+1)binom(k,j)/j=H_k (integrate [1−(1-x)^k]/x). The unit-edge equilateral triangle has W2²=5/36 and W1=(1/3+log(3)/4)/sqrt(3). For the latter integrate radial distance in the six congruent sectors adjacent to a vertex: 0≤θ≤π/6, 0≤r≤1/(2cos θ). For an interval of length a, W_p=a/[2(p+1)^(1/p)].
+
+Right simplex
+Let S={x_i≥0, sum x_i≤1}, with vertices 0,e_1,...,e_d. For normalized volume X set M=max_i X_i. For p=1 or 2, allocating x to its nearest nonzero vertex saves
+    G_p(x)=||x||^p−(||x||²+1−2M)^(p/2)
+relative to allocating it to the origin. Assign the lowest 1/(d+1) quantile of G_p to the origin and all other x to e_argmax x_i. Symmetry gives the prescribed masses at nonzero vertices. This rule is globally optimal even among randomized couplings: if w(x) is the conditional probability of using a nonzero vertex, its expected saving is at most E[wG_p]. Relative to the threshold rule w*, (w*−w)(G_p−threshold)≥0 pointwise and E(w*−w)=0. Ties may be split symmetrically. This one-dimensional quantile characterization also works if the origin gets any prescribed mass q and the other d vertices share 1−q.
+
+For p=2, G_2=2M−1. Inclusion-exclusion by translating j coordinates beyond t gives
+    F(t)=Pr(M≤t)=sum_{j=0}^d (−1)^j binom(d,j)(1-jt)_+^d,   0≤t≤1.
+The solution F(u)=q is unique for 0<q<1. All nonempty open subintervals of (0,1) have positive M-probability and hyperplanes M=t have zero volume. The numerical formula uses
+    I(u)=sum_{j=1}^d (−1)^(j+1)binom(d,j)(1-ju)_+^(d+1)/(j(d+1)),
+    W2²=2d/[(d+1)(d+2)] + (1−q)(1−2u) − 2I(u).
+Here I(u) is the integral of 1−F from u to 1. The other terms use E||X||²=2d/[(d+1)(d+2)] and E[M 1_{M>u}]=u(1−q)+I(u). As a function of a trial u the expression is a concave dual certificate with derivative 2(q−F(u)), which supplies two-sided rational error bounds for bisection.
+
+Right isosceles triangle with legs one
+The ordinary origin Voronoi cell has mass 1/2, whereas each of the three vertices must receive 1/3. The optimal squared-cost cell is the square [0,u]^2, with u=1/sqrt(6). Of the remaining points those with x>y go to (1,0) and those with y>x go to (0,1). The density is 2, E max(x,y)=1/2 and E[max(x,y)1_{[0,u]^2}]=4u³/3. Thus W2²=8u³/3=2sqrt(6)/27. In particular the unweighted nearest-vertex integral would give a different answer.
+
+SimplexVertexTransport.lean verifies the threshold comparison for arbitrary randomized assignments, a finite-site dual lower bound, and the final exact triangle calculation. SimplexVertexTransport.py computes certified rational enclosures in all dimensions and checks the triangle by independent rational polygon clipping, the full range of one-dimensional masses, and an optional discrete linear assignment. The fixed-diameter result above is an ordinary mathematical proof.
