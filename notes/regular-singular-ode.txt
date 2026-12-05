@@ -1,0 +1,83 @@
+A constant-matrix Bessel system at a regular singular endpoint
+Seionwon · 6 December 2026 · https://mathoverflow.net/questions/359966
+
+Take the displayed equation literally on 0<r<R:
+  Y''+Y'/r-Y/r^2=A Y,                      A any real n-by-n matrix.
+Each solution has a unique pair of vectors v,b, and every pair occurs:
+  Y(r)=v/r + (Av/2) r log r + b r + O(r^3(1+|log r|)).
+In particular the norm of a nonzero solution has leading order 1/r
+if v is nonzero, or r if v=0. Different components may have different
+leading orders. No diagonalization or diagonalizability of A is needed.
+
+1. One convenient derivation is by explicit fundamental solutions. Set
+a_0=1, c_0=0. For j>=1 define
+  a_j = a_{j-1}/(4j(j+1)),
+  c_j = (c_{j-1}-(2j+1)a_j)/(4j(j+1)).
+Thus a_j=1/(4^j j!(j+1)!) and c_j/a_j=-(H_j+H_{j+1}-1)/4 with H_0=0.
+The regular matrix column is U(r)=sum_{j>=0} a_j r^{2j+1} A^j.
+The singular column is
+  V(r)=I/r + (log r/2) U(r)A + sum_{j>=1} c_j r^{2j+1} A^{j+1}.
+All sums and any fixed number of differentiated sums are absolutely
+and locally uniformly convergent (after accounting for the displayed
+pole and logarithm). Indeed the ratio of successive a coefficients
+is 1/(4j(j+1)), and |c_j/a_j|=O(log(j+1)). On a compact set r<=R
+any fixed derivative adds only a polynomial in j and fixed factors.
+So they are actual matrix functions.
+
+For D=second derivative + (first derivative)/r - 1/r^2, one has
+D r^h=(h^2-1)r^{h-2}; also D(U log r)=(DU)log r +2U'/r.
+Putting these identities into D U=AU and D V=AV gives exactly the two
+displayed recurrences. The term A/r contributed by the logarithm
+cancels the singular forcing. The general solution is Y=Vv+Ub:
+these 2n columns are independent by first taking lim rY, then taking
+lim(Y/r-v/r^2-(Av/2)log r). They therefore span, by uniqueness of the
+ordinary Cauchy problem at any positive interior point and equality
+of dimensions. The tail estimate follows by bounding terms from j=1
+in the three convergent series. For a scalar eigenvalue the underlying
+functions are the familiar modified Bessel functions of order one;
+see https://dlmf.nist.gov/10.31. This series construction handles
+nilpotent blocks and negative or complex eigenvalues of a real A directly.
+
+2. Alternatively the singularity can be removed from the first-order
+equation by an explicit change of state. Write
+  p=r(Y-rY')/2, q=(Y/r+Y')/2, w=q-(log r) A p/2.
+The inverse is Y=p/r+r q, Y'=-p/r^2+q. Differentiation gives
+p'=-r^2 AY/2 and q'=AY/2. Substituting the inverse yields the system
+  p'=-(r/2)Ap-(r^3/2)Aw-(r^3 log r/4)A^2p,
+  w'=(r/2)Aw+(r log r/2)A^2p
+       +(r^3 log r/4)A^2w+(r^3 (log r)^2/8)A^3p.
+Every coefficient extends continuously by zero at r=0. The ordinary
+linear existence and uniqueness theorem supplies finite p(0), w(0) for
+every solution and allows them to be chosen freely. Since p'(r)/r
+tends to -Ap(0)/2, p(r)=p(0)-r^2 Ap(0)/4+o(r^2). Hence the first
+coefficient v is p(0) and the second b is w(0)-A p(0)/4. This gives
+a well-conditioned way to shoot solutions numerically from zero.
+
+3. Component sizes. For A=[[0,1],[0,0]], Y=(r log r/2,1/r) is an exact
+solution. The two components have quite different sizes. For a fixed
+constant A, every nonzero component starts with an odd integral power
+of r times a polynomial in log r of degree <=1 (possibly power -1).
+Therefore a ratio asymptotic to a nonzero constant times r^{-3} cannot
+occur between two non-identically-zero components of this exact model.
+
+If the approximation sign in the question permits a bounded continuous
+matrix A(r) in place of A then the two vector leading orders still hold.
+Put u=rY. The identity (u'/r)'=A(r)u/r yields on x<=R_0<R
+  u(x)=u(R_0)+(x^2-R_0^2)u'(R_0)/(2R_0)
+       +(1/2) integral_x^{R_0} (t^2-x^2)A(t)u(t)/t dt.
+The backward Gronwall bound uses the integrable kernel norm <=Ct/2,
+so u is bounded and u'=O(r(1+|log r|)). Thus u=v+O(r^2(1+|log r|)).
+If v=0 then A(r)u(r)/r is integrable, u'/r has a finite limit 2b, and
+u=br^2+o(r^2). For v=b=0 the zero-initial integral equation bounds
+sup_{0<t<=r} ||u(t)||/t^2 by itself times Cr^2/8; taking r small
+and applying positive-time uniqueness forces u=0. If A(r)->A,
+the precise constant b in the renormalized divergent branch can require
+more than mere convergence (a Dini condition is sufficient).
+For example A(r)=A+o(1) alone permits logarithmic secondary corrections.
+The wording of the source gives no bound for errors in the coefficients
+of Y'' or Y', so these claims specify the lower-order perturbation used.
+
+The project reduction proves all-solution classification, uniqueness
+of both coefficients, positive-time Cauchy uniqueness, and endpoint
+limit calculations from the two explicit Frobenius-column identities.
+Analytic verification of those columns is supplied in section 1.
