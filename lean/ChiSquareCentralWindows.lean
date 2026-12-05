@@ -244,4 +244,84 @@ theorem symmetric_window {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
     (fun x hx => (less x ⟨hx.1.le,hx.2⟩).le)
   exact ⟨1,⟨by linarith,by linarith⟩,less 1 ⟨by linarith,by linarith⟩⟩
 
+def slopeBound (D : ℝ) := (D+4)*Real.exp (D*(1+Real.log 4))
+
+private theorem ratio_deriv (D q x : ℝ) : HasDerivAt (fun t => densityRatio D t q)
+    (densityRatio D x q * (D*(1-q⁻¹))) x := by
+  apply (((((hasDerivAt_id x).mul_const (1-q⁻¹)).const_add (Real.log q⁻¹)).const_mul D).exp).congr_deriv
+  simp [densityRatio]
+
+private theorem slope_bound {D x q : ℝ} (hD : 0 < D) (hq : 0 < q)
+    (hx : x ∈ Icc (1/2:ℝ) 2) :
+    ‖densityRatio D x q * (D*(1-q⁻¹))‖ ≤ slopeBound D := by
+  let v := q⁻¹
+  let E := Real.exp (D*(1+Real.log 4))
+  let z := D*v/4
+  have hv : 0 < v := inv_pos.mpr hq
+  have hz : 0 ≤ z := by dsimp [z];positivity
+  have L := Real.log_le_sub_one_of_pos (div_pos hv (by norm_num : (0:ℝ)<4))
+  rw [Real.log_div hv.ne' (by norm_num)] at L
+  have expo : D*(Real.log v+x*(1-v)) ≤ D*(1+Real.log 4)+(-z) := by
+    calc _ ≤ D*(1+Real.log 4-v/4) := by
+              apply mul_le_mul_of_nonneg_left _ hD.le
+              nlinarith [hx.2,mul_nonneg (sub_nonneg.mpr hx.1) hv.le]
+         _ = _ := by dsimp [z];ring
+  have F : densityRatio D x q ≤ E*Real.exp (-z) := by
+    simpa [densityRatio,E,v,Real.exp_add] using Real.exp_le_exp.mpr expo
+  have absbound : |1-v| ≤ 1+v := by rw [abs_le];constructor <;> linarith
+  have small : Real.exp (-z) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith)
+  have ze : z*Real.exp (-z) ≤ 1 :=
+    (Real.mul_exp_neg_le_exp_neg_one z).trans (Real.exp_le_one_iff.mpr (by norm_num))
+  have core : D*((1+v)*Real.exp (-z)) ≤ D+4 := by
+    dsimp only [z] at ze ⊢
+    nlinarith [mul_le_mul_of_nonneg_left small hD.le]
+  have fp : 0 < densityRatio D x q := Real.exp_pos _
+  have epos : 0 < E := Real.exp_pos _
+  rw [Real.norm_eq_abs,abs_mul,abs_mul,abs_of_pos fp,abs_of_pos hD]
+  change densityRatio D x q*(D*|1-v|) ≤ slopeBound D
+  calc _ ≤ (E*Real.exp (-z))*(D*(1+v)) :=
+         mul_le_mul F (mul_le_mul_of_nonneg_left absbound hD.le)
+           (mul_nonneg hD.le (abs_nonneg _)) (mul_nonneg epos.le (Real.exp_pos _).le)
+       _ = (D*((1+v)*Real.exp (-z)))*E := by ring
+       _ ≤ _ := mul_le_mul_of_nonneg_right core epos.le
+
+theorem scale_lipschitz {D q x y : ℝ} (hD : 0 < D) (hq : 0 < q)
+    (hx : x ∈ Icc (1/2:ℝ) 2) (hy : y ∈ Icc (1/2:ℝ) 2) :
+    |densityRatio D y q-densityRatio D x q| ≤ slopeBound D*|y-x| := by
+  apply Convex.norm_image_sub_le_of_norm_deriv_le
+    (f:=fun t => densityRatio D t q) (fun t _ => (ratio_deriv D q t).differentiableAt) _ (convex_Icc ..) hx hy
+  intro t ht
+  rw [(ratio_deriv D q t).deriv]
+  exact slope_bound hD hq ht
+
+/-- The same Lipschitz modulus holds for every mixing law; no scale moment
+or scale support bounds are required. -/
+theorem mixed_lipschitz {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
+    [IsProbabilityMeasure μ] {Q : Ω → ℝ} (hm : Measurable Q)
+    (hq : ∀ᵐ w ∂μ, 0 < Q w) {D x y : ℝ} (hD : 0 < D)
+    (hx : x ∈ Icc (1/2:ℝ) 2) (hy : y ∈ Icc (1/2:ℝ) 2) :
+    |(∫ w, densityRatio D y (Q w) ∂μ) - ∫ w, densityRatio D x (Q w) ∂μ| ≤
+      slopeBound D * |y-x| := by
+  have fi {t : ℝ} (ht : t ∈ Icc (1/2:ℝ) 2) : Integrable (fun w => densityRatio D t (Q w)) μ := by
+    apply (integrable_const (Real.exp (D*(1-Real.log (1/2))))).mono'
+    · apply Measurable.aestronglyMeasurable
+      unfold densityRatio;fun_prop
+    · filter_upwards [hq] with w hw using ratio_bound hD hw ht.1 ht.2
+  rw [← integral_sub (fi hy) (fi hx),← Real.norm_eq_abs]
+  calc _ ≤ ∫ w, ‖densityRatio D y (Q w) - densityRatio D x (Q w)‖ ∂μ := norm_integral_le_integral_norm _
+       _ ≤ ∫ _w, slopeBound D*|y-x| ∂μ := by
+         apply integral_mono_ae ((fi hy).sub (fi hx)).norm (integrable_const _)
+         filter_upwards [hq] with w hw using scale_lipschitz hD hw hx hy
+       _ = _ := by simp
+
+theorem deficit_radius {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
+    [IsProbabilityMeasure μ] {Q : Ω → ℝ} (hm : Measurable Q)
+    (hq : ∀ᵐ w ∂μ, 0 < Q w) {D x : ℝ} (hD : 0 < D) (hx : x ∈ Icc (1/2:ℝ) 2)
+    (hgap : |x-1| < (1-∫ w, densityRatio D 1 (Q w) ∂μ)/slopeBound D) :
+    (∫ w, densityRatio D x (Q w) ∂μ) < 1 := by
+  have hc : 0 < slopeBound D := by unfold slopeBound;positivity
+  have h := mixed_lipschitz μ hm hq hD (by norm_num : (1:ℝ) ∈ Icc (1/2:ℝ) 2) hx
+  rw [lt_div_iff₀ hc] at hgap
+  linarith [(abs_le.mp h).2]
+
 end OMA.ChiSquareCentralWindows

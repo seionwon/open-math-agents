@@ -70,10 +70,56 @@ def radius_bound(n, degrees):
     return min(candidates) / 2
 
 
+def tangent_radius(n, degrees, steps=58):
+    """Certify the largest radius admitted by the two-endpoint tangent test.
+
+    The returned exact rational radii bracket the boundary of this sufficient
+    criterion. They do not assume the necessary radius for the probability
+    ordering coincides with the boundary of the criterion.
+    """
+    if n < 2 or degrees < 2:
+        raise ValueError("Use at least two weights and two degrees of freedom.")
+    size = arb(n)
+    shape = size * degrees / 2
+    gap = size.log() - 1 + 1 / size
+    curvature = 1 / (1 + (shape + 1).sqrt())
+
+    def verdict(radius):
+        e = ball(radius)
+        margins = [curvature - e, 1 - shape * e]
+        for h in (-e, e):
+            endpoint = (-shape * gap + shape * h * (1 - 1 / size)).exp()
+            margins.append(1 + shape * h * (size - 1) - endpoint)
+        if all(margin > 0 for margin in margins):
+            return True
+        if any(margin < 0 for margin in margins):
+            return False
+        return None
+
+    lower, upper = Fraction(0), Fraction(1)
+    for _ in range(steps):
+        # Avoid deciding the sign of an exact zero at a dyadic midpoint.
+        for alpha in (Fraction(1, 2), Fraction(1, 3), Fraction(2, 3)):
+            probe = lower + (upper - lower) * alpha
+            decision = verdict(probe)
+            if decision is None:
+                continue
+            if decision:
+                lower = probe
+            else:
+                upper = probe
+            break
+        else:
+            raise ArithmeticError("Increase Arb precision to resolve the sign.")
+    return lower, upper
+
+
 if __name__ == "__main__":
     weights = [["1/3"] * 3, ["1/2", "1/3", "1/6"], [1, 0, 0]]
     for k in (2, 3):
         print("K =", k, "uniform small-window theorem radius >=", radius_bound(3, k).str(13))
+        lower, upper = tangent_radius(3, k)
+        print("endpoint criterion boundary", ball(lower).union(ball(upper)).str(13))
         for e in ("1/100", "1/5", "1/2", "1"):
             values = [tail(k, w, e) for w in weights]
             assert values[0] < values[1] and values[1] < values[2]
