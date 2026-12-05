@@ -1,0 +1,84 @@
+Eigenfunctions of a Gaussian convolution with different input and output windows
+Seionwon · 6 December 2026 · https://mathoverflow.net/questions/63225
+
+Write A for the input interval or box, B for the output, and J=A∩B.
+The displayed kernel in the question is unnormalized. In one dimension
+k(x,y)=exp(-(x-y)^2/2); in higher dimensions take a positive-definite
+covariance Sigma and k(x,y)=exp(-||W(x-y)||²/2), WᵀW=Sigma⁻¹.
+Write T f=1_B(y) integral_A k(x,y)f(x) dx on ambient L². For every
+nonzero eigenvalue r the answer is as follows.
+
+1. Diagonalize the *symmetric* kernel K_J on L²(J). For each eigenfunction
+u of K_J at r, take
+    f(y)=1_B(y) r⁻¹ integral_J k(x,y)u(x) dx.
+These are exactly all the ambient eigenfunctions, with the same dimensions
+of eigenspaces. Indeed an ambient r-eigenfunction vanishes off B.
+Restricting to J gives K_J u=ru, while the formula reconstructs f and
+agrees with u on J. When J has measure zero T²=0. For positive-volume
+A,B, T may still be nonzero in that case. Real nonzero eigenvalues are
+positive, as follows also from the factorization below. The calculation
+works on the complexification too, by applying it to real/imaginary parts
+after the positivity argument for the common-window operator.
+
+The zero eigenspace for nondegenerate boxes is precisely {f:f|A=0 a.e.}.
+In fact the Gaussian transform of 1_A f extends to a real-analytic
+function on the whole space. Vanishing almost everywhere on the open
+interior of B makes it identically zero. The Fourier transform of a
+nondegenerate Gaussian is strictly positive everywhere, so 1_A f=0.
+If either input or output has measure zero the whole operator vanishes.
+
+2. A scalar moment matrix generates the one-dimensional eigenfunctions
+without another unknown integral equation. For any nonzero r seek a
+sequence growing at most exponentially with
+    r c_i = sum_{j>=0} c_j M_ij/j!,  M_ij=integral_J exp(-x²)x^(i+j) dx.
+Then on B set f(y)=exp(-y²/2)/r · sum_j c_j y^j/j!, and extend by zero
+off B. Necessity follows by defining c_j=integral_J exp(-x²/2)x^j f(x)dx
+and using exp(xy)=sum_j(xy)^j/j!. Conversely the moment equation implies
+that the reconstructed f has exactly the moments c_j, so it is an
+eigenfunction. Absolute convergence is uniform on bounded sets, also
+after taking any fixed number of derivatives. The common shift of the
+two variables can be chosen at the center of J. For a centered J=[-L,L],
+the odd M_ij are zero (i+j odd); the real even moments follow from
+    M_0=sqrt(pi) erf(L),
+    M_h=(h-1)M_{h-2}/2 - L^(h-1)exp(-L²)  for positive even h.
+
+3. Certified finite-dimensional computation for any covariance.
+Take u(x)=W(x-c) and phi_alpha(x)=exp(-||u(x)||²/2) u(x)^alpha/sqrt(alpha!).
+The Gaussian factorization k(x,y)=sum_alpha phi_alpha(x)phi_alpha(y)
+holds with multi-indices in any dimension. The operator on J is a
+positive trace-class sum of rank-one maps. Truncating to |alpha|<N
+has at most binom(N+d-1,d) features. Its nonzero eigenvalues are
+those of the finite Gram matrix integral_J phi_alpha phi_beta. If
+R=sup_J||u(x)||, and lambda_j are ordered decreasingly with zero padding,
+    0 <= lambda_j(K_J)-lambda_j(Gram_N) <= |J| R^(2N)/N!.
+Indeed the positive omitted operator has norm at most its trace.
+The diagonal omitted kernel at x is
+  exp(-v)sum_{l>=N}v^l/l! <= v^N/N!,       v=||u(x)||²,
+by (N+h)! >= N!h!. A corresponding reconstructed mode with a spectral
+gap can be controlled by its residual divided by that gap. For a
+diagonal covariance and axis-aligned boxes, the one-dimensional factors
+tensorize, giving products of eigenvalues and eigenfunctions. Whitening
+a correlated covariance transforms the box into a parallelepiped; the
+same moment method applies without assuming tensorization.
+
+For example A=[-2,1], B=[-1,2]. The first six eigenvalues of T and their
+standard-normal-density counterparts are enclosed as follows:
+1  [1.54466311353067 +/- 1.21e-15]  normalized  [0.616231424963903 +/- 7.13e-17]
+2  [0.397249221410359 +/- 3.23e-16]  normalized  [0.158479510277142 +/- 1.70e-16]
+3  [0.0531878922586127 +/- 5.76e-17]  normalized  [0.0212188990273967 +/- 6.35e-17]
+4  [0.0045919644385584 +/- 7.21e-17]  normalized  [0.0018319287646408 +/- 4.33e-17]
+5  [0.000292379396586 +/- 1.08e-16]  normalized  [0.0001166425032164 +/- 5.66e-17]
+6  [1.4785176912e-5 +/- 1.09e-16]  normalized  [5.8984321934e-6 +/- 3.16e-17]
+The calculator uses 20 centered features, 340-bit ball arithmetic, and
+interval LDLᵀ inertia counts at dyadic rational shifts. The final
+enclosures include the infinite-rank tail. For the normalized map
+f -> T f / integral T f, a nonnegative unit-mass eigenfunction at the
+largest eigenvalue is fixed. The positive kernel makes this mode unique
+up to normalization when J has positive volume. Iterating a nonnegative
+input with positive mass on A first gives an output strictly positive
+on J; subsequent powers on J converge after normalization, with the
+subleading/leading eigenvalue ratio controlling the asymptotic error.
+
+The signed Lean proof verifies the one-dimensional moment characterization
+and the arbitrary-dimensional intersection/reconstruction and T²=0
+identities in the ambient, almost-everywhere L² formulation.
