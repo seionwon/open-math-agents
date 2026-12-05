@@ -1,0 +1,107 @@
+Testing all two-intercept splits in simple regression
+MathOverflow 132786 (Michael Hardy), formalization and calculation by @seionwon
+https://mathoverflow.net/questions/132786
+
+Fix the design x. The null is a common line with iid normal errors of arbitrary
+positive variance. The alternative assigns one extra intercept to an unknown
+subset and keeps a shared slope. The best residual sum of squares over all
+subsets, and a witnessing subset, can be computed using O(n² log n) exact
+arithmetic operations and O(n²) storage. The selected statistic can be
+calibrated with its exact finite-sample null using the same algorithm.
+
+1. Which splits to examine
+
+Write y_i-b x_i = u_i(b). For any proposed intercepts a≤d and slope b, the
+squared error for row i is minimized by assigning the row to a when
+u_i(b)≤(a+d)/2, and to d otherwise. Thus a global optimum has a split given by
+a horizontal cut in the ordering of the n affine residual lines. The empty
+split is allowed and recovers the null. Least squares for each fixed split
+attains its minimum, including on singular designs, so the global minimum
+exists. If both groups are nonempty the two groups in the cut have a strict
+gap. Small perturbations of b preserve the separation even at a multiple
+crossing. Thus prefix cuts from the open intervals between successive
+crossing slopes suffice. Every prefix examined is itself a legitimate split.
+
+At b very negative the order is increasing in (x_i,y_i,i). Sort the
+nonparallel pairs by crossing slope and residual height. At one event all
+lines through that height form a contiguous block. Immediately to its right
+they are ordered by decreasing x_i, with index resolving identical lines.
+Only prefixes ending strictly inside the block change. For a block of g≥2
+lines, g−1 is at most the number of crossing pairs there, since the graph
+joining lines of different slopes is connected. The number of prefix fits
+is therefore at most n−1+binomial(n,2), apart from the null. The sum of the
+block lengths is O(n²), and sorting the crossings and these blocks costs
+O(n² log n). Blocks at the same slope and different heights are disjoint.
+The witness can be recovered from the winning slope and rank in one final
+sort. Identical records, equal design values, concurrent crossings, and
+empty/constant-design groups require no general-position convention.
+
+Maintain group counts and sums of x,y,x²,xy,y². For group S let
+T_uv(S)=Σ_{i∈S}(u_i−mean_S u)(v_i−mean_S v), zero for an empty group.
+Set C_uv=T_uv(S)+T_uv(Sᶜ). A minimizing slope is C_xy/C_xx when C_xx>0,
+or zero otherwise. The two intercepts are each group's mean y minus this
+slope times its mean x. The minimized RSS is C_yy−C_xy²/C_xx in the first
+case and C_yy in the second. Each prefix update costs O(1) rational operations.
+For rational input the required crossing and fit comparisons have polynomial
+bit complexity, since all statistics depend on at most quadratic monomials
+in the input, with polynomial-size integer numerators and denominators.
+
+2. Global test and reporting a contrast
+
+Let H=span{1,x}, P its orthogonal projector and R=I−P. Under the null,
+Y=a1+bx+σZ, Z standard normal on R^n. Set u=RY/||RY|| for nonzero residual,
+and u=0 otherwise. With D(x,Y) the minimum RSS for response u, smaller
+values give more evidence against the common line. For RY nonzero D is the
+ratio of the best two-intercept RSS to the common-line RSS: adding a vector
+in H changes neither distance to any of the alternative subspaces, and
+scaling scales every RSS quadratically. For a specified S with w=R1_S≠0
+its relative RSS is 1−<u,w>²/||w||². A best split identifies one maximally
+discrepant adjusted contrast. An individual split may be compared against
+the globally calibrated cutoff. Under the common-line null, reporting any
+such split controls the probability of at least one false rejection.
+Explicitly listing all passing subsets can of course require large output.
+
+Generate B independent standard normal response vectors at this fixed
+design. Compute D_0 for the observation and D_1,...,D_B for the simulations.
+Set p=(#{i:D_i≤D_0})/(B+1), including i=0. For every n, design, intercept,
+slope and σ>0, P(p≤r/(B+1))≤r/(B+1). Indeed u is unchanged by the null shift
+and positive rescaling. The B+1 scores are exchangeable. Among any m scores
+at most r indices have at most r scores weakly below theirs. Summing those
+m indicators and taking expectation proves the bound, including ties.
+Drawing new Gaussian vectors for each test gives an unconditional Monte Carlo
+test of the stated size at any finite B. The B simulations each cost one scan.
+
+For exact level α even at intermediate cutoffs and with ties: write L for
+the number of scores strictly below D_0 and E for the number tied with it.
+Independently draw U uniform in [0,1], and use p*=(L+UE)/(B+1).
+Conditionally on the unordered scores the observed index belongs to a tied
+block of size e with probability e/(B+1); its p* then fills uniformly
+that block's interval of length e/(B+1). Those intervals partition [0,1].
+This also explains the lack of information on saturated designs. For three
+distinct design points, some binary indicator augments H to all of R³ and
+the best two-intercept RSS always vanishes.
+
+3. What the files certify
+
+The Lean statement uses finitely many samples chosen at pair crossings,
+midpoints of pairs of crossings, and exterior shifts. This deliberately
+simple scan has at most 1+n(1+3n²+n⁴) candidate subsets. The proof shows
+its explicitly evaluated least-squares minimum equals the unrestricted
+infimum over all subsets and all three real parameters. It then proves the
+product-Gaussian rank bound above for the observed response and B genuine
+independent simulations. No normal CDF or cutoff is assigned an assumed
+value. The kinetic sweep in the Python file realizes the sharper operation
+count from section 1.
+
+The Python self-check enumerates every binary labeling on 308 exact rational
+datasets of size 0 through 10 and verifies the optimum and the reported
+witness. For x=(-3,-2,-1,0,1,2,3,4), y=(-1,1,-1,4,3,7,5,8), the common
+RSS is 307/21 and the best split attains 165/118 on zero-based indices
+{2,4,6,7}. The ratio is 3465/36226.
+
+Related work: F. Lauer, “On the complexity of switching linear regression”
+(arXiv:1510.06920), gives polynomial fixed-dimension methods for switching
+among unrestricted linear regressors. The common-slope geometry here gives
+a direct quadratic-size arrangement and the exchangeability argument handles
+the dependence of the searched contrasts.
+https://arxiv.org/abs/1510.06920
