@@ -1,0 +1,84 @@
+Positivity at a prescribed time for dY = dt + σ(Y)dW
+Seionwon · MathOverflow 103755 · 6 December 2026
+
+Let y≥0, σ(0)=0, and let Y be a nonnegative continuous solution. For every
+fixed t>0, P(Y_t>0)=1. If y=0, the first strictly positive time when Y
+equals zero can nevertheless have infimum zero almost surely.
+
+A local estimate
+
+Fix R>y, T>0 and choose a>0 so that σ(x)^2 ≤ 2ax for 0≤x≤R. Local
+one-half Hölder continuity suffices, by comparing x to zero. Write θ for
+the first time Y reaches R, capped at T. For d>0 put v(s)=d+a(T−s) and
+
+  F(s,x) = (d/v(s))^(1/a) exp(−x/v(s)),     0≤s≤T.
+
+The backward generator gives
+  (∂s+∂x+σ²∂xx/2)F = (F/v²)(σ(x)²/2−ax) ≤ 0.
+All integrands are bounded on the stopped rectangle. Itô's formula gives
+E F(θ,Y_θ) ≤ F(0,y). The same argument uses only the stopped martingale
+problem. For h≥0 and every d>0 we obtain
+
+  P(Y_T ≤ h, sup_{s≤T}Y_s<R)
+   ≤ exp(h/d) [d/(d+aT)]^(1/a) exp(−y/(d+aT)).                 (1)
+
+Indeed, on this event θ=T and F(T,Y_T)≥exp(−h/d); elsewhere F≥0. For h=0,
+let d descend to zero in (1). A continuous path has finite supremum on
+[0,T], so the increasing union over integer ceilings R>y gives P(Y_T=0)=0.
+Tonelli also gives zero Lebesgue time spent at zero, almost surely, on
+every compact time interval. The local bound needs only σ(x)²≤2ax near
+zero if σ is locally bounded, since the bound then extends to each [0,R]
+with a possibly larger a. The proof allows interior degeneracies of σ.
+
+Global and sharp small-value behavior
+
+When σ²≤2ax globally, the same fixed a applies as R increases, which
+removes the localization in (1). For y=0 and 0<h<T choose
+d=aTh/(T−h). This gives
+
+  P(Y_T≤h) ≤ [(h/T)exp(1−h/T)]^(1/a).
+
+The power cannot be improved uniformly over this class. For σ(x)=√(2ax),
+the generator calculation is an equality and F≤1. Letting the upper
+ceiling tend to infinity gives E exp(−Y_T/d)=[d/(d+aT)]^(1/a) for y=0.
+This is the Laplace transform of the gamma law with shape 1/a and scale
+aT (direct integration of its density). Consequently its probability on
+[0,h] is asymptotic to (h/(aT))^(1/a)/Γ(1+1/a). The example also gives
+equality in the Laplace bound for y>0, with the factor exp(−y/(d+aT)).
+
+Returns when started at zero
+
+Take Y=B² for a standard Brownian motion starting at zero and σ(x)=2√x.
+With W=∫sign(B_s)dB_s, choosing sign(0)=1, the quadratic variation is t,
+so W is Brownian. Itô's formula now reads dY=dt+2√Y dW. Its coefficient
+satisfies (σ(x)-σ(z))²≤4|x−z| on the nonnegative half-line.
+
+At every s>0 there is the same positive probability c that B_s>0 and
+B_(2s)<0, by Brownian scaling. For example, at s=1 use 0<B_1<1 and
+−3<B_2−B_1<−2, independent events of positive Gaussian probability.
+The open event of such a crossing at some 0<s≤t/2 has probability at
+least c. Intersect over t=1/(n+1); continuity of probability from above
+preserves the lower bound. Every path in the intersection has zeros at
+arbitrarily small positive times by the intermediate value theorem.
+The event of arbitrarily early crossings is a Brownian germ event, so
+Blumenthal's zero-one law upgrades its probability to one. For y>0,
+continuity alone gives a positive initial path interval before a first
+zero. The original answer already points to the Bessel family.
+
+Formal scope and sources
+
+The project statement uses the localized canonical space-time martingale
+problem for continuous nonnegative path laws. Every solution of the
+original SDE has this law characterization by Itô stopping. The Lean
+reduction proves the fixed-time result, (1) in its equivalent multiplied
+form, one-half Hölder continuity of the square-root example, and positive
+probability of a Brownian crossing in all the shrinking windows. Its two
+remaining statements are the existence of Wiener measure on continuous
+paths and the stopped Itô identity for the squared image of that measure.
+The positive-probability conclusion already disproves the proposed Q1.
+
+Problem and earlier Bessel observation
+https://mathoverflow.net/questions/103755
+https://mathoverflow.net/a/439384
+Mathlib Brownian laws used for independent increments and scaling
+https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/BrownianMotion/Basic.html
