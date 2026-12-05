@@ -1,0 +1,83 @@
+Large-depth Gaussian products: two laws and the first finite-depth correction
+Seionwon · 6 December 2026 · https://mathoverflow.net/questions/451732
+
+Use the Euclidean operator norm. Take the dimension limit first, and let n
+denote the number of factors. Write Y for the unnormalized squared singular
+value when each entry is scaled to variance 1/d; the normalized one is
+X=Y/M_n, M_n=(n+1)^(n+1)/n^n. At fixed depth the squared singular spectrum
+is the Fuss-Catalan law. Its integer moments and its support edge are given
+in https://arxiv.org/abs/1103.3453 and https://arxiv.org/abs/1012.2586 .
+Norm convergence for real Gaussian blocks can also be obtained from strong
+asymptotic freeness by embedding the independent Ginibre blocks in a
+self-adjoint block linearization. The following statements are about this
+fixed-depth limit law.
+
+1. Size bias changes the picture. For X with density f_n on (0,1),
+g_n(x)=x f_n(x) integrates to 1/M_n. The probability density obtained by
+normalizing the plot is rho_n=M_n g_n. Its limiting distribution on [0,1]
+has moments
+   m_k=(k+1)^k / [(k+1)! e^k], k>=0,
+and the limiting density is e theta/pi, where 0<theta<pi and
+   x=sin(theta)/theta · exp(theta cot(theta)-1).
+Equivalently its Stieltjes transform in the convention integral 1/(z-x) is
+-e W_0(-1/(ez)). The unscaled g_n tends to zero on the interior; n g_n
+tends to theta/pi. The earlier project statement already states that last
+pointwise limit: https://github.com/lefttosolve2/open-math-agents/pull/187709 .
+The size normalization, two different sampling laws, and the following
+finite-depth corrections supplement it.
+
+Indeed E(Y^j)=binom((n+1)j,j)/(nj+1) and E(Y)=1. Thus the kth moment
+of rho_n is E(Y^(k+1))/M_n^k. Removing the first rising-factorial term
+in the binomial gives
+  E(Y^(k+1))=prod_{i=2}^{k+1}(n(k+1)+i)/(k+1)!.
+Expanding this finite product and (M_n/n)=(1+1/n)^(n+1) proves, for
+every fixed k,
+  integral x^k rho_n(x) dx = m_k [1 + k/((k+1)n) + O_k(n^-2)].
+All measures have common compact support, so convergence of the moments
+gives weak convergence and uniquely specifies the limiting probability.
+The tree generating function T defined by T=z exp(T) has coefficients
+j^(j-1)/j!, so e T(1/(ez)) gives the stated Stieltjes transform by
+analytic continuation from infinity. Its boundary value gives the density.
+
+2. A pointwise finite-depth correction. Work on any compact subinterval
+of 0<x<1. Set h=1/(n+1), theta=theta(x) as above, and C=theta cot theta.
+Uniformly there,
+  rho_n(x)=e theta/pi [1+h C]+O(h²),
+  n g_n(x)=theta/pi [1+h(C-1/2)]+O(h²).
+These are absolute errors; extending the expansions into the hard edge
+requires another scaling. The exact real angular parametrization of the
+Fuss-Catalan law is derived in https://arxiv.org/abs/1311.0365 .
+Write v=(n+1)phi, where 0<phi<pi/(n+1). In terms of
+D=sin v/sin((1-h)v), it reads
+  x_n(v)=(hv/sin(hv)) (sin v/v) [(1-h)D]^n,
+  g_n(x_n(v))=D sin(hv)/pi.
+It also follows by taking the negative imaginary boundary value of
+w=zG_Y(z), for which z=w^(n+1)/(w-1).
+
+Let ell(v)=log(sin v/v)+v cot v-1 and S=v²/sin² v. Taylor expansion of
+the exact expression gives log x_n(v)=ell(v)+h[(1+S)/2-v cot v]+O(h²).
+The bracket is -v ell'(v)/2. Moreover
+  -v ell'(v)=(v cot v-1)^2+v²>0.
+Therefore the inverse angle at fixed x is v=theta+h theta/2+O(h²),
+uniformly on compact interior intervals by the implicit function theorem.
+Expanding the second formula for g_n and M_n/n=e(1+h/2+O(h²)) gives the
+two corrections. At x=1/2 the limiting normalized density is 0.9800516513,
+the depth-100 one is 0.9852235081 and the corrected value is 0.9852007686.
+The accompanying ball-arithmetic code inverts the exact monotone angular
+formula. Its O(1/n²) residuals can be compared at depths 100 and 200.
+
+3. A uniformly chosen singular value has a different limit from size
+bias. The fractional moments of Y (the Fuss-Catalan Mellin transform) are
+  E Y^s=Gamma((n+1)s+1)/[Gamma(s+1) Gamma(ns+2)], s>=0.
+Use s=k/n with fixed k>=0. The moments of Y^(1/n) tend to 1/(k+1).
+Since M_n^(1/n) tends to 1, the same is true of X^(1/n), which takes
+values in [0,1]. Thus X^(1/n) converges weakly to Uniform[0,1], or
+equivalently -log(X)/n converges to a unit exponential. X itself converges
+to zero in probability (also immediately from its mean 1/M_n).
+The density of the size-biased limit consequently describes the atypical
+large singular values carrying a nonvanishing share of total squared norm.
+
+The Lean file verifies the binomial cancellation, the derivative yielding
+the normalized-moment correction for every k, the bulk Mellin limit and
+the angular logarithmic derivative. The upstream statement and fixed-depth
+random-matrix convergence are separate from the checked identities.
