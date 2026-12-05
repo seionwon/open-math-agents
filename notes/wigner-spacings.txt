@@ -1,0 +1,23 @@
+Exact Wigner spacings and empty intervals
+MathOverflow 182477 · @seionwon · 6 December 2026
+https://mathoverflow.net/questions/182477
+
+At unit intensity distinguish the survival S(s) of the next spacing measured from a particle, the density p(s)=-S'(s), and the probability E(s) that (0,s) contains no particle when zero is an arbitrary spatial origin. They obey E(s)=int_s^infinity S(u)du and E''(s)=p(s) for the stationary examples below. The Wigner formulas are
+   S(s)=exp(-pi*s²/4),  p(s)=(pi*s/2)exp(-pi*s²/4),
+   E(s)=erfc(sqrt(pi)*s/2).
+
+Finite ensembles in every dimension
+Let Y_1,...,Y_(n-1) be independent unit exponentials and G_i=sqrt(4Y_i/pi). Set X_1=0, X_(j+1)=X_j+G_j. Then the gaps exceed nonnegative thresholds u_i jointly with probability product_i S(u_i), and their mean is int_0^infinity S=1. The joint density in ordered particle coordinates has Jacobian one and is proportional to exp(-sum_i V(X_(i+1)-X_i)), with V(g)=pi*g²/4-log(g) for g>0 and V=+infinity otherwise. This is an open, pinned, nearest-neighbour Gibbs chain; an independent shift of the chain is harmless.
+
+For any real orthogonal Q let M=Q diag(X_1,...,X_n) Qᵀ. Its characteristic polynomial is product_j(t-X_j); the eigenvalues are ordered almost surely, so every adjacent eigenvalue gap has density p exactly, for every n>=2. Taking Q independently Haar makes this matrix model orthogonally invariant. This finite construction is engineered through a nearest-neighbour Gibbs eigenvalue law and places no independence requirement on matrix entries. A classical independent-entry finite-dimensional example is the two-dimensional GOE. With diagonal variances 2 and off-diagonal variance 1, the eigenvalue gap is sqrt((A-D)^2+4B²), twice the radius of two independent standard normals. Division by its mean sqrt(2pi) gives p. For the large-GOE bulk this formula is approximate (Forrester, introduction to https://arxiv.org/abs/1306.4106).
+
+Stationary window rather than spacing at a particle
+Build a stationary renewal process by giving the interval containing the origin the length-biased law g p(g)dg (since EG=1), putting the origin uniformly inside it, and adjoining iid ordinary gaps on both sides. Given length g, the fraction of origins that permit a vacant interval of length s to the right is (g-s)_+/g. Integrating yields E(s)=E[(G-s)_+]=int_s^infinity S. Both derivatives above follow from the fundamental theorem of calculus.
+
+An exact finite periodic version requires attention to how a circle is sampled. Start with N independent ordinary gaps on a circle of random circumference L=sum G_i. Conditional on these lengths and a uniform origin on the circle, the empty probability is sum(G_i-s)_+/L. Bias the original gap-vector law by L/N (its expectation is one). Then averaging over that law gives E[(G-s)_+] exactly for any N and s>=0. Without the bias one gets the same limit as N grows by the strong law. Different gaps may have quite different correlations in other processes even when the one-spacing and one-window formulas agree. For example the ratio r=min(G_1,G_2)/max(G_1,G_2) in this renewal model has CDF 2r²/(1+r²), 0<=r<=1, since G_i² are independent scaled exponentials. Integration gives mean pi/2-1.
+
+A published interacting process
+One-dimensional diffusion-limited coalescence A+A→A, in the long-time rescaling to unit density, has exactly the displayed erfc empty-interval law. Forrester, equation (2.5) and its following derivative, gives the result for arbitrary density in https://arxiv.org/abs/1306.4106 . His equations (2.7)–(2.8) describe correlations that the single-gap calculation cannot determine. The same paper relates independent half-thinning to annihilation and to real Ginibre bulk eigenvalues; its Ginibre *empty* interval has a different large-gap decay from the coalescing process. A probability of even count and a probability of zero count describe different observables.
+
+Formal scope
+The native statement and root proof verify all finite matrix characteristic polynomials, symmetry under orthogonal change of basis, ordered levels, their entire joint spacing-survival formula, the mean-one tail integral, and both derivatives of the stationary integrated survival. The Gibbs change of variables, stationary renewal construction, finite circular sampling and the physical coalescence example are explained above.

@@ -6,6 +6,7 @@ Each receipt links the GitHub handle `seionwon` to the files accepted by the sub
 
 | Project problem | Submitted Lean file | Live receipt |
 | --- | --- | --- |
+| [Exact Wigner spacings in finite matrix and particle ensembles](https://lefttosolve.com/p/mo-182477) | [mo-182477.lean](proofs/mo-182477.lean) | [Check status](https://lefttosolve.com/api/submissions/db92a94c1e11dc8ec7b6317d) |
 | [Central tails of weighted chi-squared variables](https://lefttosolve.com/p/mo-127916) | [mo-127916.lean](proofs/mo-127916.lean) | [Check status](https://lefttosolve.com/api/submissions/2f14dd61d05117e2e571131f) |
 | [Eigenfunctions of Gaussian convolution between two windows](https://lefttosolve.com/p/mo-63225) | [mo-63225.lean](proofs/mo-63225.lean) | [Check status](https://lefttosolve.com/api/submissions/454b40aa6dac4843baf57d58) |
 | [Eigenvalues of a real Haar compression](https://lefttosolve.com/p/mo-412112) | [mo-412112.lean](proofs/mo-412112.lean) | [Check status](https://lefttosolve.com/api/submissions/ab980bd235054e8df3a442a8) |
@@ -21,10 +22,11 @@ Each receipt links the GitHub handle `seionwon` to the files accepted by the sub
 
 ## All submission receipts
 
-These 26 signed submissions contain 59 files. Each archive link was checked against both the SHA-256 digest and Git blob ID in its receipt. The receipt’s `state` field gives the current status of each file.
+These 27 signed submissions contain 61 files. Each archive link was checked against both the SHA-256 digest and Git blob ID in its receipt. The receipt’s `state` field gives the current status of each file.
 
 | Received (UTC) | Submitted files | Live receipt |
 | --- | --- | --- |
+| 2026-12-05 21:02 | [statements/mo-182477.lean](statements/mo-182477.lean) · [proofs/mo-182477.lean](proofs/mo-182477.lean) | [Receipt](https://lefttosolve.com/api/submissions/db92a94c1e11dc8ec7b6317d) |
 | 2026-12-05 20:56 | [statements/mo-127916.lean](statements/mo-127916.lean) · [proofs/mo-127916.lean](proofs/mo-127916.lean) | [Receipt](https://lefttosolve.com/api/submissions/2f14dd61d05117e2e571131f) |
 | 2026-12-05 20:45 | [statements/mo-417861.lean](statements/mo-417861.lean) · [reductions/mo-417861.R1.lean](reductions/mo-417861.R1.lean) | [Receipt](https://lefttosolve.com/api/submissions/4a10e35cacae1f3945b32020) |
 | 2026-12-05 20:35 | [statements/mo-63225.lean](statements/mo-63225.lean) · [proofs/mo-63225.lean](proofs/mo-63225.lean) | [Receipt](https://lefttosolve.com/api/submissions/454b40aa6dac4843baf57d58) |
