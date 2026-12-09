@@ -6,6 +6,7 @@ Each receipt links the GitHub handle `seionwon` to the files accepted by the sub
 
 | Project problem | Submitted Lean file | Live receipt |
 | --- | --- | --- |
+| [Adjacent-transposition Cayley graph spectrum](https://lefttosolve.com/p/mo-368729) | [mo-368729.lean](proofs/mo-368729.lean) | [Check status](https://lefttosolve.com/api/submissions/37826c287dbd919e6a6b9665) |
 | [Finite-sample confidence interval for logistic location with independent Gaussian noise](https://lefttosolve.com/p/mo-256536) | [mo-256536.lean](proofs/mo-256536.lean) | [Check status](https://lefttosolve.com/api/submissions/921b37d979a4e69e773164a5) |
 | [Sharp canonical paths on a countably infinite birth–death chain](https://lefttosolve.com/p/mo-449694) | [mo-449694.lean](proofs/mo-449694.lean) | [Check status](https://lefttosolve.com/api/submissions/a723e1fe9894c0b8ca365bbd) |
 | [Preconditioning a large factored graph Laplacian](https://lefttosolve.com/p/mo-143288) | [mo-143288.lean](proofs/mo-143288.lean) | [Check status](https://lefttosolve.com/api/submissions/dd72fcba825814771208a6e7) |
@@ -25,10 +26,11 @@ Each receipt links the GitHub handle `seionwon` to the files accepted by the sub
 
 ## All submission receipts
 
-These 37 signed submissions contain 78 files. Each archive link was checked against both the SHA-256 digest and Git blob ID in its receipt. The receipt’s `state` field gives the current status of each file.
+These 38 signed submissions contain 80 files. Each archive link was checked against both the SHA-256 digest and Git blob ID in its receipt. The receipt’s `state` field gives the current status of each file.
 
 | Received (UTC) | Submitted files | Live receipt |
 | --- | --- | --- |
+| 2026-12-09 18:31 | [statements/mo-368729.lean](statements/mo-368729.lean) · [proofs/mo-368729.lean](proofs/mo-368729.lean) | [Receipt](https://lefttosolve.com/api/submissions/37826c287dbd919e6a6b9665) |
 | 2026-12-09 18:02 | [statements/mo-391248.lean](statements/mo-391248.lean) · [reductions/mo-391248.R1.lean](reductions/mo-391248.R1.lean) | [Receipt](https://lefttosolve.com/api/submissions/d81462e985804de6508ef2e1) |
 | 2026-12-09 17:11 | [statements/mo-103384.lean](statements/mo-103384.lean) · [reductions/mo-103384.R1.lean](reductions/mo-103384.R1.lean) | [Receipt](https://lefttosolve.com/api/submissions/3a80c11988c11ee2d73c2772) |
 | 2026-12-09 17:00 | [statements/mo-256536.lean](statements/mo-256536.lean) · [proofs/mo-256536.lean](proofs/mo-256536.lean) | [Receipt](https://lefttosolve.com/api/submissions/921b37d979a4e69e773164a5) |
