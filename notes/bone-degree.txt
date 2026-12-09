@@ -1,0 +1,60 @@
+Rational mean codimension-two degrees on every closed combinatorial manifold
+
+For n≥3 let d=n+1=2h+e, with e∈{0,1}, and C=binom(d,2). Every fixed closed connected combinatorially triangulated n-manifold admits arbitrarily large triangulations realizing every rational r in
+
+    3n/(n−1) < r < C/(binom(h,2)+eh/2).
+
+In fact they can be obtained by stellar subdivisions supported inside a single original facet. For each n and r there is one pair (F*,B*) of positive integers such that all sufficiently large multiples of that pair are attainable as the facet and bone counts, on each such manifold. The starting multiple may depend on the manifold. The first intervals are (9/2,6), (4,5), (15/4,5), (18/5,14/3), (7/2,14/3) in dimensions 3 through 7. This theorem specifies an interior interval. Endpoints and the complete exterior spectrum require separate arguments.
+
+The dimension-three result was proved by Tamura, extending Luo and Stong. A prior Left to Solve note by davidNbreslauer obtains the dimension-four interval from Swartz, Theorem 5.14, and additionally characterizes the degree spectrum on the four-sphere. The construction below treats all dimensions, without a general face-vector realization theorem.
+https://mathoverflow.net/questions/103384
+https://projecteuclid.org/journals/osaka-journal-of-mathematics/volume-33/issue-3/The-average-edge-order-of-triangulations-of-3-manifolds/ojm/1200787102.full
+https://ems.press/content/serial-article-files/31668
+
+Face counts and facet replacement
+
+Let F=f_n(T), B=f_(n−2)(T). Each facet has C bones, so the desired mean is CF/B. Gluing a simplicial n-sphere S with one facet removed into a facet of T changes (F,B) by s(S)=(f_n(S)−2, f_(n−2)(S)−C). Indeed the two removed facets are the only missing top faces. Every bone of their shared boundary survives, and there are precisely C identifications of bones. All increments used below have positive first coordinate.
+
+Let P_j be the join of the boundaries of a j-simplex and a (d−j)-simplex, for 0≤j≤h. The boundary of a 0-simplex is the join unit {∅}. Writing a=j+1 and b=d−j+1, the number of facets is ab and the number of bones is
+
+    binom(a,3)b + binom(a,2)binom(b,2) + a binom(b,3).
+
+A facet omits one vertex of each factor. A bone omits two extra vertices in all. The three terms are the three ways of sharing those omissions. For j≥1, increasing j by one from j−1 changes (F,B), hence also s(P_j), by v_j=(c_j,t_j), where
+
+    c_j=d−2j+1,    t_j=binom(d−j+1,3)−binom(j,3).
+
+For example, the join face polynomial (by face size) equals [(1+x)^a−x^a][(1+x)^b−x^b]. Subtract the analogous polynomial for (a−1,b+1). The coefficient of degree d is c_j and that of degree d−2 is t_j. Equivalently direct substitution in the displayed counts and Pascal's identity gives the same differences. The simplex-boundary block s(P₀) is (d−1,binom(d,3)), of degree ratio 3n/(n−1).
+
+For a second family Q_N, join h cycles of N vertices and suspend once if e=1. Each cycle has N edges, N vertices and one empty face. The suspension factor has two vertices and one empty face. Hence
+
+    F=(1+e)N^h,
+    B=((1+e)binom(h,2)+eh)N^h+(1+e)hN^(h−1).
+
+It follows that the ratios C(F−2)/(B−C) approach the upper endpoint as N tends to infinity.
+
+Explicit realization by stellar subdivisions
+
+Start with a facet m of the given complex. Starring m at a fresh interior vertex replaces it with the simplex-boundary block P₀ minus its marked facet m. The corresponding abstract sphere is the boundary of a simplex on m together with its new vertex. On the boundary of any simplex on vertices V, starring a proper nonempty face A produces exactly the join ∂A * ∂((V\A)∪{v}), with v the new vertex. Facets omitting a vertex of A survive. The other facets formerly omitted one vertex of V\A and now omit one of A as well while gaining v. This proves the identity facet by facet. Stellar subdivision in one factor of a join gives the join with that factor subdivided.
+
+To make P_j for j>0, include the first interior vertex and j original vertices in A. To make Q_N, split off boundaries of triangles successively by choosing the one vertex of the residual simplex absent from its marked facet together with two other vertices. The new residual factor then misses the newly introduced vertex at the mark. Continue until the final factor is a triangle boundary or a zero-sphere. In each triangle, lengthen an edge incident to its vertex outside the mark by successive stellar subdivisions until the cycle has length N. In each operation the starred face uses a vertex outside m, so it belongs only to the inserted ball. Iterating such replacements in a descendant of m keeps all changes within that original facet.
+
+Integral lattice and exact rational realization
+
+Write t=binom(h,2). For e=0 the two central differences are v_h=(1,t) and v_(h−1)=(3,3t+1). They generate all of Z² by their determinant one. For e=1 they are (2,h²) and (4,2h²+2), generating exactly the lattice of all pairs (2x,h²x+2y).
+
+Every closed even-dimensional triangulation has its pair in the second lattice. Let R=f_(n−1) and L=f_(n−3). Summing the ridge degrees and the Euler formula in every two-dimensional link gives
+
+    (2h+1)F=2R,
+    2L=(2h−1)B−h(2h−1)R+binom(2h+1,3)F.
+
+The first equation yields F=2x and R=(2h+1)x. Reducing the second modulo 2 gives B≡hx≡h²x modulo 2. The link equation counts incidences of each codimension-three face with a bone, ridge or facet. Its link has Euler characteristic two.
+
+Only five types of block are needed, in order P₀,P_(h−2),P_(h−1),P_h,Q_N. Let X_i,Y_i denote their facet and bone increments. For r=p/q in the stated interval the weights w_i=qCX_i−pY_i include a negative one (P₀) and, by choosing N large, a positive one (Q_N). From the lattice argument there are integers a,b with (F,B)=a v_h+b v_(h−1). Thus the signed block multiplicities z=(0,b,a−b,−a,0) exactly cancel the initial pair. To make all multiplicities nonnegative, let P be the sum of the positive weights, D minus the sum of negative weights, and take u_i=D at positive weights, P at negative weights, and 1 at zero weights. Every u_i is positive and Σu_iw_i=0. For all sufficiently large integers m, z_i+m u_i are nonnegative. Applying these actual facet replacements gives the same manifold and produces the counts m(Σu_iX_i,Σu_iY_i), with ratio exactly r. All u_i and the limiting pair depend only on n,r and the choice of blocks. This also proves the common arithmetic progression assertion.
+
+A worked non-spherical example
+
+The period-three staircase triangulation of the four-torus has (F,B)=(1944,4050). For r=9/2, use N=12 in Q_N. Multiplicities (970,1051,1699,160,280) in the five indicated slots give exactly (105300,234000), so 10·105300/234000=9/2. Here the repeating increment is (10530,23400). The companion calculator independently enumerates faces in 51 small joins, checks 36 replacements by explicit stellar moves, tests four connected sums on periodic tori, and verifies 10,584 integer certificates through dimension 100.
+
+Formal verification
+
+The native reduction proves the signed integer lattice and positive multiplicity argument from the facet replacement counts and the two face-incidence equations. BoneEuler.lean additionally proves the entire second obligation. It builds Euler sums on actual face sets, proves invariance under vertex relabeling and under all stellar subdivisions using inclusion–exclusion on simplex intersections, and double-counts the signed incidences of spherical links. The remaining native obligation is the first one, the five realized increments described above.
