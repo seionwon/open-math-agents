@@ -1,0 +1,53 @@
+Dimension restrictions for simple integral fusion rings
+MathOverflow 243741, https://mathoverflow.net/questions/243741
+Lean reduction, seionwon, 2026-12-09.
+
+The published question concerns abstract based rings, including rings without
+a categorification. The kernel-checked reduction eliminates ranks two and three.
+For a nonpointed simple example of rank four, its three nonunit dimensions
+a,b,c must be distinct integers above one, and at least two must share a prime.
+At rank five at least three distinct dimensions above one are necessary. The
+general bound FPdim ≤ 60 in the surviving cases is open.
+
+Write N[i,j;k] for multiplicity and d[i] for the positive integral dimension.
+The unit has dimension one. Reciprocity identifies the transpose of the
+multiplication matrix for i with the matrix for i*. Applying the two matrices
+to the positive dimension vector in the weighted double sum gives d[i*]=d[i].
+Indices of dimension one form a fusion subring. In a nonpointed simple ring
+only the unit can have dimension one.
+
+Here is the exclusion of two nonunit dimensions, without assuming Frobenius
+divisibility. If a number divides every nonunit dimension, the product xx*
+for a nonunit x gives zero modulo that number on the left and one on the
+right. Consequently two distinct dimensions a<b must be coprime. Take x of
+dimension a. Some y of dimension b occurs in xx*, since the unit has
+multiplicity one. For another x' of dimension a, x'x* has no unit term.
+The total multiplicity B of dimension-b summands then satisfies a | B,
+since a² = A a + B b. If B is positive, B b ≥ a b > a². It follows that
+the product yx contains x with positive multiplicity t and no other small
+simple x'. All its remaining summands have dimension b. Hence b | t, but
+reciprocity puts t copies of y in xx*, implying t b ≤ a² < b². This
+contradiction does not need a categorical realization. Compare the prime
+dimension case of Dong, Proposition 2.2, in the preprint “Solvability and
+group-theoreticality of some classes of braided fusion categories” (2014).
+https://citeseerx.ist.psu.edu/document?doi=767851bb3710ce755a5a84d909e23f991223c176&repid=rep1&type=pdf
+
+For rank four order the nonunit dimensions a,b,c. With four different
+dimensions duality fixes each simple, and Frobenius reciprocity makes the
+fusion coefficients symmetric. For a nonunit y, the indices i satisfying
+N[i,y;y]=d[i] form a proper fusion subring. Closure uses associativity and
+the upper bound N[j,y;y] ≤ d[j]. Properness follows since y*y also contains
+the unit. Simplicity gives strict inequality for every nonunit i.
+
+Suppose a,b,c were pairwise coprime. If c>ab, the product of the a and b
+simples could use neither the unit nor the c simple. Its multiplicities
+would satisfy ab=Aa+Bb with A<b and B<a by the preceding strict inequality.
+Reducing modulo a, then modulo b, forces A=B=0. Thus c≤ab. Permuting the
+indices gives a≤bc and b≤ac as well. Frobenius divisibility and coprimality
+give 1+a²+b²+c²=kabc for a positive integer k. Reduction modulo four forces
+a,b,c odd and k divisible by four. Indeed, zero, one or two odd entries
+give a contradiction modulo four or modulo two. But each of a²,b²,c²
+is at most abc and 1<abc. The left side is strictly below 4abc.
+
+No finite search bound is used. The complete reduction and standard-axiom
+proofs are in reductions/mo-243741.R1.lean.
