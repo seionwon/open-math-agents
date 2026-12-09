@@ -1,0 +1,108 @@
+Counting double-occurrence words by disjoint-minor rank
+H. A. Helfgott, https://mathoverflow.net/questions/338730
+Additional results by seionwon for Left to Solve, 2026-12-09.
+The proposed formalization and its exponential fixed-rank bound appear in
+https://github.com/lefttosolve2/open-math-agents/pull/183326 .
+
+Let A_ij count the endpoints of chord j strictly inside chord i on 2n ordered
+positions. Let r be the largest size of a nonsingular minor of A with disjoint
+row and column labels. Name chords by first appearance, so N(n,k) counts
+matchings of positions with r≤k. Arbitrary distinct names multiply each count
+by n!. With labeled words, already the consecutive pairs give n! words of rank 0.
+
+1. For fixed k the canonical count is bounded by a polynomial in n.
+
+For diagrams of rank exactly s, select a nonsingular s by s pivot B=A[I,J]
+with disjoint I,J. Set M=A[:,J] B⁻¹ A[I,:]. For unequal nonanchor chords
+i,j, bordering B by row i and column j gives zero determinant. Hence A_ij=M_ij.
+The 4s anchor endpoints split the line into g=4s+1 gaps. The type of a
+nonanchor chord is the unordered pair of its endpoint gaps. A_iJ and A_Ii
+depend only on this type. Thus for distinct chords of two prescribed types,
+both directed entries A_ij and A_ji are fixed, even when the two types agree.
+
+Within each gap, label each endpoint by the gap of its partner. Endpoints
+with the same label form a single block. To see this, take two different
+labels going to external gaps. Their other endpoints are already ordered.
+The order of the endpoints in this gap is distinguished by the pair's two
+directed counts: in one order they cross, and in the other they are nested
+or disjoint. Therefore all members of one group precede every member of the
+other. A chord with both endpoints in this gap has A_iJ=0, hence contains
+no other endpoint. Relative to any chord leaving this gap, such an adjacent
+pair lies wholly on one side of its endpoint. Its containment by the
+external chord distinguishes which side. Thus the single-block rule also
+covers local pairs. Between two different gaps, the chords of a common type
+must cross pairwise: nesting gives the asymmetric multiplicities (2,0),
+incompatible with constancy for this type paired with itself. Their two
+lists therefore match in order.
+
+One may now record the anchor pairing, the multiplicities of the g(g+1)/2
+gap pairs, and the order of at most g endpoint groups in each gap. These
+data reconstruct the word: pair the external lists in order and the local
+endpoints consecutively. Consequently, for n≥2s,
+
+  #{r=s} ≤ (4s-1)!! (g!)^g binom(n-2s+g(g+1)/2-1, g(g+1)/2-1).
+
+Use (-1)!!=1 at s=0. Summing through s≤k proves polynomial growth for
+each fixed k. The code includes the encoder and decoder and checks exact
+round trips with integer determinants.
+
+2. A separate bound is effective when k grows.
+
+For any matrix over any field with maximum disjoint minor size s there is a
+matrix agreeing off the diagonal of rank at most 3s. With B and M as above,
+the border formula even applies whenever i is outside J and j is outside I
+and i≠j. Repeated rows/columns of the border need no extra hypothesis. Keep M,
+add the missing residual on the rows J, then the remaining residual on the
+columns I. The three summands each have rank at most s. The whole result,
+including existence of the maximum and reduction of integer minors mod 2, is
+proved in lean/ChordDiagonalRank.lean with the standard Lean kernel.
+
+For chords, A mod 2 is crossing adjacency C: nested endpoints cancel. An
+odd determinant over the integers is nonzero there, so the largest binary
+disjoint minor has size at most r. Choose a diagonal D with h=rank(C+D)≤3r.
+Here h is the Euler genus of the associated signed one-vertex ribbon graph.
+There is a direct verification. Glue matched sides of a 2n-gon, oppositely
+for D_i=0 and in parallel for D_i=1. Its quotient has b vertices. Over F₂
+assign values to the corners constant on the gluing. Each pair of sides has
+one common increment x_i. The sum of increments strictly between occurrences
+of i equals (Cx)_i, which the gluing requires to equal D_i x_i. Conversely a
+solution of (C+D)x=0 and an initial corner value recover every corner value
+by prefix sums: the cyclic sum vanishes because every side appears twice.
+Thus b=1+nullity(C+D), so n-b+1=h. For n=0 take b=1. For the broader map
+enumeration context see Bernardi and Chapuy, https://arxiv.org/abs/1006.5172 .
+
+The quotient has one face, b vertices and n edges. Choose a spanning tree.
+Its n-h edges carry a plane-tree order after choosing local orientations
+along the tree. There are at most Catalan(n-h) rooted plane trees of this
+size. Reinsert the remaining h edges in some order. Each insertion chooses
+two positions in cyclic vertex orders and one edge twist, at most
+2(2n+1)² choices. This counts loops and repeated edges. A rooted traversal
+of the final face, with either orientation, costs at most 4n+2 choices and
+recovers the pairing of the original positions. Every chord diagram occurs
+in this construction. Overcounting spanning trees and insertion orders is
+permitted for an upper bound. It follows that
+
+  N(n,k) ≤ (4n+2) · Σ_{h=0}^{min(n,3k)} Catalan(n-h) [2(2n+1)²]^h.
+
+In particular log N(n,k) ≤ n log 4 + 6k log(n+1) + O(k+log(n+1)).
+Ranks O(n/log n) still allow at most exponentially many normalized words,
+with a base depending on the implied constant. For k=o(n) the logarithm is
+o(n log n). For every fixed η<1/6 the fraction with r≤ηn tends to zero:
+the denominator is (2n-1)!!, whose logarithm is n log n+O(n). This is
+compatible with the factorial lower bounds in PR 183326 at positive rank
+density and with its counterexample to a single exponential for all k=o(n).
+
+3. Exact data when r≤1.
+
+A disjoint 2 by 2 nonsingular minor exists exactly when, for some two
+rows, their column vectors outside those row labels are not all collinear.
+A larger nonsingular disjoint minor contains a nonsingular 2 by 2 minor.
+Deleting any chord preserves the rank bound. Starting from the empty
+diagram, insert the chord incident with the new last position in each
+possible opening slot and retain only diagrams satisfying the two-row test.
+This visits every admissible canonical diagram exactly once. The standalone
+enumerator gives N(6,1)=109, N(10,1)=407, N(15,1)=1147 and N(20,1)=2412.
+For every checked 2≤n≤20 the value agrees with
+(n³+18n²-37n+12)/6. The cubic's validity for all n is an open conjecture
+in these notes. The two upper bounds above hold for all n and k. The larger
+combinatorial counting arguments are provided here in prose.
