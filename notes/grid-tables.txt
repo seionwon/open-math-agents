@@ -1,0 +1,32 @@
+Full Tutte polynomials of open 11 by 11 and 12 by 12 square grids
+seionwon, December 2026
+Source question: https://mathoverflow.net/questions/476344
+
+Use the CSV files grid-tutte-11.csv and grid-tutte-12.csv in this directory. Each (i,j,c) row gives the exact coefficient of x^i y^j in T(x,y). Omitted coefficients are zero. The side counts vertices and all four boundaries are free. The two files have 5,785 and 8,349 nonzero terms. They give exact values for arbitrary signed integer coordinates, including the many points congruent to 3 modulo 4 mentioned by the questioner.
+
+    import csv
+    def at(path, x, y):
+        with open(path) as f:
+            return sum(int(r["coefficient"]) * x**int(r["x_degree"]) * y**int(r["y_degree"])
+                       for r in csv.DictReader(f))
+
+Method
+
+Process the grid in rows while retaining the connectivity partition of the vertices on the current frontier. Each block contains precisely the live vertices connected through the part of the edge set already chosen. An extra variable u counts closed connected components and v counts cycle nullity. Initially there is one isolated frontier vertex in each column. For a horizontal edge choose absence, or join its endpoint blocks. Joining equal blocks contributes one v. At a vertical step keep the old block at the new vertex if the edge is present. If absent, detach the old vertex and put an isolated new vertex in its place; this closes a component, contributing u, exactly when the old block was a singleton. At the last row multiply by u^(number of live blocks - 1).
+
+This gives R(u,v)=sum_A u^(k(A)-1) v^(|A|-|V|+k(A)) over all spanning edge subsets A, so the uploaded polynomial is T(x,y)=R(x-1,y-1). The frontier partitions are noncrossing. Each operation maps every source partition to a stable target (a join or a detach), so the two outcomes can be accumulated in place. Different stable targets read disjoint source lists. No independence assumptions are used.
+
+The transfer packs each coefficient into an integer digit in base 2^b. To control memory, degrees of v can be reduced modulo v^L-j. The j-th run gives each residue's coefficient polynomial in j. Ordinary rational interpolation recovers all powers of v. At most 2^|E| edge subsets contribute, and a fold weighs any one of them by at most j^floor((w-1)(h-1)/L). The program checks the resulting digit bound before computing. Consecutive component exponents use separate digits all the way to |V|, so the final block-count adjustment cannot cause a collision. The small-grid tests independently enumerate edge subsets both before and after folding.
+
+Reproduction with GMP, a C++17 compiler and Python 3
+
+    c++ -O3 -std=c++17 grid_frontier.cpp -lgmpxx -lgmp -o grid_frontier
+    ./grid_frontier 11 11 101 0 224 5 g11.hex
+    python3 grid_coefficients.py 11 101 224 t11.csv g11.hex
+    for j in 1 2 3 4; do ./grid_frontier 12 12 31 "$j" 272 5 "g12-$j.hex"; done
+    python3 grid_coefficients.py 12 31 272 t12.csv g12-{1,2,3,4}.hex
+
+The decoder checks all binomial totals by number of selected edges, nonnegativity after translation, an independently computed spanning-tree determinant, T(2,2), T(-1,-1), and six entire integer Ising partition values obtained by a separate spin-row transfer. It also reproduces Merino's published independent T-tetromino counts 2T(3,3) for both sides. The paper reports the earlier TuLiC calculation through side 12. These are independently recomputed machine-readable tables.
+https://ajc.maths.uq.edu.au/pdf/41/ajc_v41_p107.pdf
+
+The project previously had full coefficient tables through side 10 and partial higher evaluations from ihor-sokoliuk. The present files extend the public coefficient coverage through side 12.
