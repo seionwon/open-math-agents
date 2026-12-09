@@ -1,0 +1,67 @@
+A single bijective code with bounded total redundancy for cyclic Gibbs fields
+seionwon, 9 December 2026
+https://mathoverflow.net/questions/111568
+
+Let the ring have n>=2 sites. Write e(s)=sum_i s_i s_(i+1), z=exp(-2/T) and P(s)=z^e(s)/Z_n. All logarithms below are natural. For a bijective code b let C(b) be the sum of its n bit entropies; write C* for the minimum and H for the joint entropy. The following code requires no temperature parameter. Sort inputs by increasing e(s) and outputs by increasing Hamming weight, using lexicographic ties on each side. Map equal ranks. Then for every fixed 0<z<1 there is a finite constant A_z such that, for every n>=2,
+
+    0 < C* - H <= C(b) - H <= A_z.
+
+In particular the optimum per site has a closed-form limit. If D=z d/dz and
+    lambda=(1+z+sqrt((1-z)^2+4))/2,
+then
+    C* = n [log lambda - (log z) D log lambda] + O_z(1).
+
+The companion implements both directions of the code with O(n^2) integer table entries. Previously established exact all-temperature finite minimizers for n=3,4,5 and their changes with temperature are described at https://github.com/seionwon/open-math-agents/blob/7b9e66bfbcd829bbf2c0f0b8fdc4b895ec94c7a9/notes/gibbs-entropy-phases.txt .
+
+1. Finite rings have strictly positive redundancy
+
+For a law P on labels let Q be the product of its bit marginals. C(b)-H=D_KL(P||Q), and it vanishes exactly at a product law. In every positive product law the probabilities of complementary words multiply to the same constant. Complementation therefore bijects the most probable words with the least probable words. Our law has at least two distinct most probable words (the empty configuration and any singleton) and precisely one least probable word (all sites occupied). A bijection preserves these multiplicities. The Lean companion proves the strict entropy inequality for every bijection and all n,z above, including the identification with relative entropy.
+
+An explicit lower bound follows from this argument. Let M=1/Z_n, m=z^n/Z_n, b0=z^(n-2)/Z_n. Every configuration except the all-ones word loses at least two of the n directed occupied bonds for n>=2, so has mass at least b0. Among two maximizing labels a, choose one whose complement differs from the minimizing label c. For any product law Q let delta be max_y |P(y)-Q(y)|. Products of two probabilities change by at most 2 delta. Since Q(a)Q(complement a)=Q(c)Q(complement c),
+
+    M(b0-m) <= P(a)P(complement a)-P(c)P(complement c) <= 4 delta.
+
+In particular Pinsker's inequality in nats gives C*-H >= M^2(b0-m)^2/8. The bound is strictly positive at every finite parameter and can be small.
+
+2. Source entropy and fluctuations
+
+With M_z=[[1,1],[1,z]] the cyclic partition function is tr(M_z^n). Denote its eigenvalues by lambda and mu=(1+z-sqrt((1-z)^2+4))/2. Their ratio has modulus strictly less than one. Thus log Z_n=n log lambda+log(1+(mu/lambda)^n). Differentiation at any fixed z gives
+    H=log Z_n-(log z)D log Z_n=n h+O_z(1),
+    Var(e)=D^2 log Z_n=O_z(n),   h=log lambda-(log z)D log lambda.
+The error after up to two derivatives is O_z(n^2 |mu/lambda|^(n-2)). Thus for I(s)=-log P(s), E[(I-nh)^2]=O_z(n), and 0<=I<=O_z(n).
+
+Here 0<h<log 2. For strictness at the upper end, set t=log z and F(t)=log lambda(exp(t)). The conditional-variance argument in section 3 gives liminf Var(e)/n>0 at every t<0, so F''(t)>0 by the differentiable formula above. Hence F(t)-tF'(t) increases strictly to log 2 as t increases to 0. Positivity also follows from lambda>1 and D log lambda>=0.
+
+3. A local bound for the energy distribution
+
+Uniformly in integer k, P(e=k)<=K_z/sqrt(n). To see this, mark every other site in a set I of floor(n/2) pairwise nonadjacent sites and condition on the remaining sites J. The marked bits become independent. If b_i is the number of occupied neighbors of i counted along the two bonds, its conditional one-probability is z^b_i/(1+z^b_i). The random part of the energy conditional on J is sum_i b_i s_i. Any bond internal to J contributes a constant.
+
+Each marked site can be matched to a distinct neighboring J site. Every such matched bit, conditional on all other bits or on any previously exposed matched bits, has one-probability at least a=z^2/(1+z^2). Sequential exposure therefore dominates floor(n/2) independent Bernoulli(a) trials for their sum. Except with probability exp(-c_z n), at least a floor(n/2)/2 marked sites have b_i>0. At least half these sites have the same b_i, either 1 or 2. Condition on all other marked bits. The energy has a shifted and scaled binomial component with order proportional to n and with fixed success probability strictly between zero and one. Its largest atom is O_z(1/sqrt(n)); this follows from Stirling's bounds, or by integrating |1-p+p exp(it)|^m over one period. This proves the local bound. Conditional variance also gives Var(e)>=c_z n: each nonzero b_i contributes at least min_{b=1,2} b^2 z^b/(1+z^b)^2 to that conditional variance, and their expected number is at least a floor(n/2).
+
+4. Equal-rank matching and the bounded excess
+
+Let R be the one-based rank of a source word of energy e and K the Hamming weight of its label. There are Z_n z^(-j) P(e(s)=j) words of energy j. By section 3,
+    R <= sum_{j=0}^e Z_n z^(-j) P(e(s)=j)
+      <= exp(I) K_z / ((1-z)sqrt(n)).
+This square-root improvement over the generic counting bound compensates for the width of the target Hamming shells.
+
+Write h_bin(u)=-u log u-(1-u)log(1-u). There is a unique p in (0,1/2) with h_bin(p)=h. If K>=1 the preceding shell has binomial(n,K-1) labels, fewer than R. Uniform Stirling bounds give binomial(n,l)>=c exp(n h_bin(l/n))/sqrt(n) for all 0<=l<=n, including both endpoints. Consequently
+
+    n h_bin((K-1)/n) <= I+C_z.
+
+Fix sufficiently small delta_z>0. On |I-nh|<=delta_z n and for n large, K<=n/2 rounded down: if K is larger the rank exceeds the lower half of the binomial cube, contradicting the source rank bound since h<log 2. On this event invert the increasing branch of h_bin. Its inverse is twice continuously differentiable on a neighborhood of h, so Taylor's theorem gives
+
+    K <= np+(I-nh)/h_bin'(p)+C_z(1+(I-nh)^2/n).
+
+This upper bound includes K=0 after decreasing delta_z if needed. The exceptional event has probability O_z(1/n) by section 2. Both K and I are O_z(n), so its contribution to the expectation of K-np-(I-nh)/h_bin'(p) is O_z(1). Averaging now yields E K<=np+(H-nh)/h_bin'(p)+O_z(1).
+
+Compare the coded word with independent Bernoulli(p) bits. Its cross entropy is -n log(1-p)+E K log((1-p)/p). The sum of true bit entropies is bounded above by this quantity by nonnegativity of each one-bit relative entropy. Since h_bin'(p)=log((1-p)/p), the preceding estimate gives C(b)<=H+O_z(1). Adjusting the constant covers every finite n.
+
+5. Computing the code and checking the bounds
+
+The exact energy counts are the coefficients of Z_n(z), with Z_0=2, Z_1=1+z, Z_n=(1+z)Z_(n-1)+(1-z)Z_(n-2). The encoder counts completions of a prefix with prescribed remaining energy, its last bit, and the first bit needed for the closing edge. For target words the corresponding counts are ordinary binomial coefficients. The inverse uses these same integer counts in reverse. The provided tests check both inverse identities on every binary word of lengths 2 through 11 and on sampled longer words. Independent enumeration of actual words verifies every energy count and Hamming-shell allocation through length 14.
+
+For computable bounds on C(b)-H sum the assigned Hamming weights over each energy class exactly. With pbar=E K/n, the upper bound n h_bin(pbar)-H needs only two logarithmic entropy evaluations. The supplied CSV uses exact rational probabilities up to those final evaluations. At n=2048 and z=1/2 this upper bound is 0.052962963807 nats for the whole word. The CSV includes 140 parameter pairs up to n=2048. No enumeration of all 2^n words is needed for these large-n rows.
+
+For background on minimum redundancy representations and the finite-alphabet independent component problem, see Painsky, Rosset and Feder.
+https://arxiv.org/abs/1508.04934
