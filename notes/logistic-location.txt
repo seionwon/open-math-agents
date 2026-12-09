@@ -1,0 +1,18 @@
+An exact sign-randomization interval for a noisy logistic location
+
+Source question https://mathoverflow.net/questions/256536
+
+Let X_i=u+s log(U_i/(1−U_i))+Z_i, independently, where U_i are independent uniform draws, Z_i are independent centered Gaussians independent of the U_i, and s>0. Neither s nor the Gaussian variance is needed. All errors are symmetric. For level 1−α, put k=floor(2ⁿ α/2). Compute all 2ⁿ−1 nonempty subset means with multiplicity. For k≥1 take the closed interval from the kth smallest to the kth largest of these means. For k=0 take the whole real line.
+
+For a candidate u set y_i=X_i−u. Flipping signs in A changes the score Σ y_i to Σ y_i−2Σ_{i∈A}y_i. The two inclusive rank tails among all 2ⁿ signed scores are therefore the counts of subsets with sum ≥0 and ≤0 respectively. Inverting the test retains u exactly when both counts strictly exceed k. Removing the empty subset drops both inclusive counts by one. Every other subset contributes to the lower or upper endpoint comparison according to whether its own mean lies below or above u. This proves the endpoint algorithm and handles all ties.
+
+On any finite sign orbit, at most k sign assignments fall in each rejected tail, even when scores repeat. The joint data law is invariant under independently reflecting each selected uniform seed U→1−U and each Gaussian seed Z→−Z. Integrating the finite orbit bound gives coverage at least 1−2k/2ⁿ. For the stated continuous independent model each pair of distinct signed scores is almost surely unequal: their difference has a nonzero coefficient on at least one independent observation with a density. Thus the bound is the exact attained coverage for the model when 2k≤2ⁿ. The native Lean proof verifies the finite rank, measurability, measure-preserving seed transformations, and coverage bound without assuming absence of ties.
+
+For the twelve observations in the question, the sample average is 337/200. There are 4095 nonempty subset means and k=floor(4096/40)=102. The 95% interval is [337/300, 911/400], approximately [1.1233333, 2.2775]. The attained model coverage is 973/1024 = 95.01953125%. The separate exact-arithmetic program checks the endpoint and the finite rank calculation on 80,704 signed assignments across 320 magnitude/level cases, including ties and zero coordinates.
+
+Why the usual t quantile is approximate. For n independent Gaussian observations the usual Student pivot has n−1 degrees of freedom and 0.975=1−0.05/2, 0.995=1−0.01/2. Here the Student interval is asymptotically valid by the finite-variance CLT and consistency of the sample variance. The Student law can already be distinguished at n=2. Take u=0,s=1, initially zero noise, and independent standard logistic X,Y with distribution F(x)=1/(1+exp(−x)) and density f. The absolute pivot is |X+Y|/|X−Y|. At threshold 3, the region in the positive quadrant with 0<X<Y is exactly X<Y<2X. Reversing the order and changing both signs gives four copies, so its tail probability equals
+
+    4∫₀∞ f(x)[F(2x)−F(x)] dx
+      = ∫₀¹ [2v/(1+v²)−v] dv = log 2−1/2 ≈ 0.19314718.
+
+Here v=2F(x)−1 and 2F(2x)−1=2v/(1+v²). A t₁ variable is standard Cauchy, with tail 2 arctan(1/3)/π≈0.20483276. The difference is strict. Coupling the observations as X+εG₁,Y+εG₂ shows that the tail probability converges to the logistic value as ε↓0: away from finitely many lines, the limiting strict event is a continuity set, and those lines have probability zero. The discrepancy therefore also holds for sufficiently small strictly positive Gaussian noise variances. The checked calculus companion evaluates the integral and proves the strict comparison.
