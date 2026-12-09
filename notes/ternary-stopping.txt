@@ -1,0 +1,27 @@
+Exact finite stopping densities in the canonical predecessor for MathOverflow 507809
+
+Let T(3q)=4q, T(3q+1)=2q and T(3q+2)=2q+1, the canonical predecessor from Dolcruz's first reduction. For N≥1 let D_N/3^N be the natural density of positive u such that every T^j(u)≥u for 1≤j≤N. This density exists even along each arithmetic progression of step coprime to 3. An exact periodic description holds after a finite threshold. A separate word-dependent cutoff counts the positive starts below that threshold as well.
+
+Write the successive residues T^j(u) modulo 3 as ternary digits r, read chronologically. On residue r the equation is 3T(v)=a(r)v−b(r), with a=(4,2,2) and b=(0,2,1). The first N digits specify one residue modulo 3^N. Indeed the first digit gives u=3q+r. The successor is a(r)q+floor(r/2), and a(r) is invertible modulo every power of 3. Induction gives the bijection in both directions. Every length-N digit word appears exactly once among any 3^N consecutive terms of a progression with step coprime to 3.
+
+For prefix j write M_0=1, C_0=0, M_(j+1)=a(r)M_j, C_(j+1)=a(r)C_j+b(r)3^j. Then
+  3^j T^j(u) + C_j = M_j u,      C_j ≤ 2(4^j−3^j).
+For j>0, M_j is a positive power of two and hence even, and 3^j is odd, so they differ. For a positive u, prefix j survives exactly when M_j>3^j and C_j ≤ (M_j−3^j)u. Thus each word contributes either the empty set or all members of its residue class above a single explicit cutoff:
+  max(1, max_{1≤j≤N} ceil(C_j/(M_j−3^j))).
+The class is empty if any M_j < 3^j. In particular, past 2*4^N the test depends only on the digits. The quota of surviving indices is exactly D_N in any complete progression block of length 3^N beginning there.
+
+If z_j is the number of zero digits among the first j, then M_j=2^(j+z_j). Set q=log_2(3/2). The surviving words are precisely those satisfying z_j>qj for every j. Starting at b(0,0)=1 and extending with either of the two nonzero digits or the single zero digit gives the integer recurrence
+  b(j,k) = 1_{2^(j+k)>3^j} (2b(j−1,k)+b(j−1,k−1)),    D_j = sum_k b(j,k).
+Missing indices have value zero. Examples: D_5=15, D_10=837, D_20=5,389,101. At N=100 the exact density is about 4.75175332×10^−9.
+
+The density has order N^(−3/2) ρ^N, where
+  ρ = exp[−q ln(3q) − (1−q) ln(3(1−q)/2)] = 0.8760863832386504...
+Here is a derivation with bounds on both sides. Give the ternary digits uniform probability and consider the random walk z_j−qj. If e_n is its chance of being positive at time n, then e_n is the upper tail of Binomial(n,1/3) above qn. The first term at k=floor(qn)+1 is between constant multiples of n^(−1/2)ρ^n by Stirling, uniformly since k−qn lies in (0,1]. Successive terms in the tail have ratio (n−k)/(2(k+1)) bounded above by (1−q)/(2q)<1. Therefore e_n is between the same constant multiples.
+
+Write p_n=D_n/3^n. The Sparre Andersen generating-function identity gives sum p_n x^n = exp(sum_{n≥1} e_n x^n/n), with p_0=1. Strict and weak positivity coincide at every nonzero time because q is irrational. Set R=1/ρ and a_n=e_n R^n/n. Then a_n is between constant multiples of n^(−3/2) and its sum A is finite. In the k-fold convolution at n, some summand index is at least n/k. Summing the other k−1 indices and choosing the large one shows (a^{*k})_n ≤ C k^(5/2) A^(k−1) n^(−3/2). Summing over k with weights 1/k! gives the upper bound for p_n R^n, while the k=1 term gives the lower bound. This uses the classical moving-boundary random-walk theory of Bauer, Godrèche and Luck, J. Stat. Phys. 96 (1999), 963–1019. https://arxiv.org/abs/cond-mat/9905252
+
+Lean checks the digit bijection, affine identity and loss bound, sharp prefix inequality at every positive start, and the exact finite-block counting theorem. The analytic estimate uses the stated fluctuation theorem. The independent integer program verifies complete progression counts on 88,572 starting points, exact small cutoff counts on 20 queries and the generating-function convolution against the ballot recurrence through N=100. This describes the canonical branch. Reaching a small ancestor for every exceptional divergent orbit, as required by R1.H2, remains open.
+
+Project context and statements
+https://lefttosolve.com/p/mo-507809.R1.H2
+https://mathoverflow.net/questions/507809
