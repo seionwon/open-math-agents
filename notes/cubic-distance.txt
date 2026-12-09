@@ -1,0 +1,107 @@
+MO 488780 | Computing distance for a planar cubic metric
+Source: https://mathoverflow.net/questions/488780
+Project: https://lefttosolve.com/p/mo-488780
+Contribution by seionwon, December 2026
+
+The line element is |z²−1| |dz|. Write F(z)=z³/3−z. The earlier project
+argument by davidNbreslauer uses a graph with vertices p,q,−1,1 and continues
+inverse branches along lines. Here the incidences in that graph are determined
+by real polynomial inequalities. For rational complex endpoints the answer is
+the minimum of at most five short sums of square roots of rational numbers.
+
+The six charts
+Let z=x+iy. The preimage of the real line is given by
+    y(3x²−y²−3)=0.
+In each closed half y≥0 and y≤0 label the three pieces
+    L: x≤0 and 3x²≥3+y²
+    M: 3x²≤3+y²
+    R: x≥0 and 3x²≥3+y².
+Include every label meeting a boundary point. Each open piece maps
+biholomorphically onto its corresponding open half-plane. In fact F has no
+critical value off the real line. Its three-sheeted covering over either
+half-plane is trivial because that half-plane is simply connected. The six
+listed connected components exhaust its inverse images. The closures map
+homeomorphically to the closed half-planes. To see the boundary assertion,
+the derivative x²−1 is of constant sign on each of the three real intervals.
+On either hyperbola substitute y²=3(x²−1) to get F=2x−8x³/3, strictly
+decreasing on each exterior x-range. The consecutive boundary arcs of
+each chart run in order through the entire real line. Properness of F gives
+continuity of this closed-face inverse also at the endpoints of these arcs.
+
+A developed chord lifts within one chart whenever its endpoints have a
+common label. Otherwise try every pair of endpoint labels. The straight
+segment [F(p),F(q)] may pass from the first chart to the second if it meets
+the following real interval, the image of their common boundary.
+
+* Same horizontal label, opposite upper/lower sides: for L use (−∞,2/3],
+  for M use [−2/3,2/3], for R use [−2/3,∞).
+* L and M on the same side: use [2/3,∞). On opposite sides use {2/3}.
+* M and R on the same side: use (−∞,−2/3]. On opposite sides use {−2/3}.
+* L and R have empty intersection.
+
+Call this endpoint test visibility. At an allowed crossing the unique chart
+inverses on both sides agree. A visible edge costs |F(p)−F(q)|. Its lift
+has exactly that length because ds=|dF|. The square-root inverse at a
+simple branch point becomes C¹ after a quadratic change of parameter on
+each incident piece, so the lifted route is admissible. For a real developed
+segment which goes through other critical values one can subdivide at those
+values before reparametrizing.
+
+Why five routes suffice
+Away from ±1 the developing coordinate F is a local isometry. At ±1 a
+holomorphic local coordinate ζ puts F into the form F(±1)+ζ². This gives
+a flat cone of total angle 4π, with its ordinary surface topology. Small
+developed disks have disjoint inverse neighborhoods at their finitely many
+preimages. A path leaving such a neighborhood from its center costs at least
+the disk radius. These observations show that the path metric separates
+points, has the usual topology and agrees locally with the stated Euclidean
+or cone length metric. Every closed metric ball is compact: development
+bounds it inside the inverse image of a bounded closed Euclidean disk,
+and the polynomial F is proper. A proper length space admits minimizing
+geodesics. The local segments in the Euclidean and cone charts can be taken
+piecewise C¹ without changing length.
+
+A minimizing geodesic cannot visit either branch point twice, since removing
+the intervening positive-length piece shortens it. Between successive branch
+visits its development is locally straight, hence a single straight segment.
+A non-real straight segment crosses the real line at most once. The two
+chart labels at that crossing meet on exactly the interface listed above.
+If the segment lies on the real line, an open subarc avoiding the branch
+points has one boundary label along its interior. Endpoint label multiplicity
+handles its ends. Thus the geodesic splits into visible edges. Take the
+cheapest visible route among p→q and the four choices with intermediate
+vertices [−1], [1], [−1,1], [1,−1].
+
+An independent real-axis certificate
+For every z=x+iy, |x²−1|=|x−1||x+1| ≤ |z−1||z+1|. Consequently
+P(x)=∫₀ˣ |t²−1|dt gives a lower bound |P(Re q)−P(Re p)| for every path.
+For real p,q the straight real chord attains it. In particular the two
+different preimages −2 and 1 of −2/3 have distance 8/3. The two branch
+points have distance 4/3. On the imaginary axis the chord attains its
+developed lower bound, so d(ia,ib)=|(a+a³/3)−(b+b³/3)|.
+
+General continuous tensor
+Use the complete graph on p,q and the mesh points of spacing 2^(−k) in
+[−k−1,k+1]². Give each edge its chord cost, integrated against the given
+tensor. These finite graph distances decrease to the path distance. For
+one C¹ arc, interpolate on uniform parameter subdivisions. On each cell
+the polygon velocity is the mean of the original velocity. Its difference
+from every velocity on that cell is bounded by the modulus of continuity of
+the derivative at the mesh width. The points themselves converge uniformly.
+The speed sqrt(g_z(v,v)) is uniformly continuous on the compact region of
+points and bounded velocities in question. Hence the integrated lengths
+converge. Concatenate over the finitely many arcs of an admissible path.
+For any resulting polygon, round its finitely many internal vertices to the
+dyadic mesh. Individual chord costs vary continuously with both endpoints,
+so the total tends to the unrounded cost. Every grid route is itself
+admissible, which proves the opposite inequality.
+
+Verification
+The signed Lean reduction proves nested grids, convergence after rounding
+each fixed polygon, the developed lower bound for every admissible path,
+the exact real-axis distance, and both route comparisons assuming the stated
+chart/geodesic obligations. The remaining general analysis obligation is
+polygonal approximation of a single smooth arc. The Python implementation
+uses exact rational arithmetic for every incidence, produces radical lists
+and encloses their minimum with integer square roots. Tests covered 1,250
+axis pairs and 250 rational triples for symmetry and the triangle bound.
