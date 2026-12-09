@@ -1,0 +1,78 @@
+Erdős 963, positive integer sets and exceptional shifts
+======================================================
+
+For each k, take a finite set P of at least 2^k distinct nonnegative integers.
+There is a subset S of size k+1 whose subsets of equal cardinality have distinct
+sums. To construct it, keep a largest parity class and divide by two, ignoring
+the common remainder. If both classes occur, keep one point in the opposite
+class and decrease the target by one. Within the majority class, equal-size
+equalities survive the scaling. Inserting the opposite point preserves the
+property because two subsets of equal size and equal sum must agree on whether
+they use that point, by reduction modulo two. Whole-class divisions terminate
+since the largest label decreases. The file proves the indexed version, so the
+certificate uses the actual original labels.
+
+Normalize an exact-size input by translating its least value to zero. For an
+affine certificate S in the resulting shape X, the only positive integral
+shifts h for which S+h fails to be dissociated are exactly the quotients
+
+    h = (sum(D)-sum(C)) / (|C|-|D|),
+
+with C,D disjoint subsets of S, |C|>|D|, positive numerator and integral
+quotient. A collision cancels the common support and yields this quotient.
+Conversely each quotient gives the collision. A ternary signing of k+1 points
+and its negative give at most one candidate between them. Thus there are at
+most (3^(k+1)-1)/2 candidates, independently of the diameter and bit length of
+the original coordinates. In the wide-positive branch only h < 3*diam(X)
+can occur. The official reduction includes the proof of its first hypothesis.
+Its second hypothesis asks for a different witness at each exceptional h.
+
+The separate file AffineExtraction.lean also proves an arithmetic exclusion.
+Suppose all elements of P lie in [m,M] and in one class r modulo q>0. Put
+L=q/gcd(q,r). If an affine certificate of size k+1 fails, there are integers
+u>v>=0, u+v<=k+1, L|(u-v), and
+
+    2*m*u + q*(u*(u-1) + v*(v-1)) <= 2*M*v.
+
+Indeed one can cancel equal support first. Distinct entries in each residual
+support are separated by at least q. The minimum sum on the larger support
+is m*u+q*u*(u-1)/2 and the maximum sum on the smaller is
+M*v-q*v*(v-1)/2. This is a finite test on the support sizes. Dropping the
+quadratic correction gives the sufficient condition
+
+    (k+1)*(M-m) < L*(M+m).
+
+To see this, any collision would imply (u-v)*(M+m) <= (u+v)*(M-m).
+The sharper quadratic test can still certify sets outside the range of the last
+display. For example k=3, P={8,9,...,15}, q=1 has 4*(15-8)>8+15,
+yet the quadratic test passes. The separate aspect-ratio argument in the
+linked research literature applies to other ranges.
+
+A positive arithmetic progression of length 2^k always contains an explicit
+certificate. Write b=a+d*(2^k-1) for its last term, with a,d positive. Choose
+b and the k points b-d*2^i for 0<=i<k. Their offsets from b have total
+d*(2^k-1)<b. Therefore the cardinality of a subset is determined by its sum
+(the value is in the interval (j*b-b,j*b] for cardinality j). Its
+binary offset sum then identifies all selected non-endpoint elements, and the
+known cardinality determines endpoint membership. BinaryProgression.lean
+checks the general progression including k=0.
+
+AffineTranslateSearch.py enumerates the positive exceptional shifts for an
+actual binary certificate, then searches independently for another witness.
+Exhaustive normalized shapes with minimum zero gave the following results
+(over all positive shifts, since all other shifts use the first certificate).
+
+  k   maximum diameter   shapes   exceptional (shape,shift) pairs   recovered
+  2          24           2024                2024                      2024
+  3          16          11440               39279                     39279
+  4          17            136                1126                      1126
+
+Some shapes have many exceptional shifts for the first certificate. For
+X={0,1,2,3,4,5,6,7,9,10,11,12,13,14,15,16}, it produces {0,1,2,4,16}
+and twelve distinct positive exceptions. At h=1 the replacement offsets
+{0,1,3,7,15} give the powers of two. The computations settle only these
+bounded families. The wide problem for arbitrary shapes remains open.
+
+Problem: https://www.erdosproblems.com/963
+Related pivot and multiscale estimates:
+https://erdosproblems.ai/wiki/theory/number_theory/L212_bounded_ratio_dissociated_subset/_proof
