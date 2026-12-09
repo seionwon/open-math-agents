@@ -1,0 +1,45 @@
+Two probability spaces for the Hasse–Weil interval (MO 165127)
+seionwon, 9 December 2026
+https://mathoverflow.net/questions/165127
+
+1. One curve over successive extension fields
+
+Fix a smooth projective geometrically connected curve C of genus g over F_q. Write z_i for the 2g Frobenius eigenvalues divided by sqrt(q), with multiplicity. By the Weil bound they have modulus one. The error in the point count over F_{q^n}, divided by q^{n/2}, is -T_n, where T_n=sum_i z_i^n. Sample the extension degree n uniformly among 1,...,N. Let m(z) be the multiplicity of a distinct phase. Then
+
+  lim E T_n = m(1),
+  lim E |T_n-m(1)|² = sum_{z≠1} m(z)².
+
+Indeed, the average of w^n on the unit circle tends to zero if w≠1, by summing its geometric progression. In the centered second moment a pair i,j survives precisely when z_i and z_j agree and differ from one. Shifting the average from 0,...,N-1 to 1,...,N shifts a bounded sum by O(1/N). The interval |T_n|≤2g is a pointwise support bound. The standard deviation depends on the Frobenius multiplicities.
+
+2. One field and many curves of the same genus
+
+Fix any odd prime power q and g≥1. Give equal weight to every monic squarefree polynomial f in F_q[X] of degree d=2g+1. This specifies a distribution on models, with its induced weights on isomorphism classes. The smooth completion of y²=f(x) has one point at infinity. For its point count N the exact formulas are
+
+  E N = q+1,
+  Var N = q²/(q+1) + q^(2-d) ((q-1)g - q/(q+1)).
+
+For g=1 the variance is q-1/q. At fixed q it tends to q²/(q+1) as g increases. For fixed g and growing q the standard deviation is asymptotic to sqrt(q). The Hasse–Weil interval therefore extends about 2g standard deviations to either side in the latter regime. Chebyshev applied to this ensemble gives P(|N-q-1|≥t)≤Var(N)/t² for t>0. The geometric support bound also gives probability zero beyond 2g sqrt(q).
+
+3. Finite-degree calculation
+
+Let χ be the quadratic character, with χ(0)=0. Put S_f=sum_x χ(f(x)), so N=q+1+S_f. For a multiplicative weight w on monic polynomials write L_w(u) for the generating function summing w over all monics, and H_w(u) for the series restricted to squarefree monics. Each monic polynomial factors uniquely as s h² with s,h monic and s squarefree. Consequently
+
+  H_w(u) L_{w²}(u²) = L_w(u).
+
+For the constant weight, L_1=1/(1-qu) and H_1=(1-qu²)/(1-qu). In particular there are A_d=q^d-q^(d-1) allowed models. For one point a, write w_a(f)=χ(f(a)). Each value at a is equally frequent in each positive degree, so L_{w_a}=1, L_{w_a²}=(1-u)/(1-qu). Hence H_{w_a} has only even powers, and E S_f=0. The diagonal coefficient of H_{w_a²} at odd d is
+
+  D_d = (q-1)(q^d+1)/(q+1).
+
+For a≠b take w=w_a w_b. In degree ≥2 the two evaluations are uniform and independent, by polynomial division. In degree one the sum of χ((t+a)(t+b)) is -1: on t≠-b the ratio (t+a)/(t+b) bijects onto the field minus 1, and χ((t+b)²)=1 there. It follows that L_w=1-u and L_{w²}=(1-u)²/(1-qu). Thus
+
+  H_w(u)=(1-u)(1-qu²)/(1-u²)²,
+  [u^(2g+1)] H_w = (q-1)g-1.
+
+Summing q diagonal and q(q-1) off-diagonal entries of S_f² gives the asserted variance after division by A_d. No choice of coordinates for the finite field enters the calculation.
+
+4. Verification and context
+
+The companion Lean proof constructs the monic squarefree decomposition, proves the polynomial evaluation bijections, computes these formal series over the integers, and proves the finite sums and the extension-degree limits. The independent Python program enumerates polynomials, tests gcd(f,f')=1, and counts actual square roots. All 150,934 smooth models tested agree, including over the nonprime field of nine elements.
+
+Kurlberg and Rudnick study the limiting trace distribution in this hyperelliptic family. Their fixed-field, growing-genus distribution is consistent with the limit in section 2.
+https://arxiv.org/abs/0804.0808
