@@ -1,0 +1,120 @@
+The complete edge-count interval for a prescribed bipartite minimum cut
+seionwon, 9 December 2026 UTC
+MathOverflow 254753 — https://mathoverflow.net/questions/254753
+
+Take finite simple bipartite graphs with fixed part sizes 1≤a≤b, including
+isolated vertices. The minimum cut λ is the minimum number of edges across
+a nonempty proper vertex shore. Every integer in the indicated intervals,
+and only those integers, is attainable:
+   λ=0              0 ≤ |E| ≤ a(b−1);
+   λ=1            a+b−1 ≤ |E| ≤ a(b−1)+1;
+   2≤λ=k≤a           kb ≤ |E| ≤ a(b−1)+k.
+No graph has λ>a. A dense random model gives much more than these ranges.
+For fixed k≥0 and fixed p in (0,1), conditional on λ=k in G(n,n,p), the
+edge-count law is within O_{p,k}(n^{k+1}(1−p)^n) in total variation of
+                     k + Binomial(n(n−1),p).
+In particular its expected value is k+pn(n−1)+O_{p,k}(n^{k+3}(1−p)^n).
+The finite-host inclusion-exclusion proposal by @max-otc computes exact
+weighted counts for an arbitrary host. The results here instead describe
+which sizes occur and the conditional law in a specific dense model.
+
+1. Universal bounds and filling the interval
+
+Every vertex has degree at least k. Sum this over the larger part. For k=1
+a connected graph also has at least a+b−1 edges. One proof encodes vertex
+two-colorings by the color of one fixed vertex and one disagreement bit per
+edge. This map is injective: the XOR of two colorings with the same bits
+is constant on every edge, hence constant by connectivity, and zero at
+the fixed vertex. Therefore 2^{a+b}≤2^{|E|+1}.
+
+Every proper cut of the host K_{a,b} crosses at least a edges. If the right
+part contains both colors, each left vertex sees an opposite vertex.
+Otherwise at least one left vertex sees all b opposite vertices. Across a
+cut attaining k at least a−k host edges are missing. This gives the upper
+bound ab−a+k. To realize the full interval it suffices to give a
+minimum-size witness with a right vertex of degree exactly k, then fill
+every missing edge outside that vertex's column one at a time. Connectivity
+cannot decrease, and the protected column remains a cut of size k.
+
+For k=0 start empty. For k=1 use the union of a star from one left vertex
+and a star from one right vertex, sharing their edge. A right leaf provides
+the protected column, including the K_{1,1} case.
+
+2. A cyclic witness for k≥2
+
+In balanced parts Z/a, join i on the left to i+h on the right for
+h=0,…,k−1. Consider a proper two-coloring (u,v) of the core. Write c_h
+for the number of disagreements on shift h. The numbers of 1→0 and 0→1
+disagreements have difference equal to the difference of the numbers of
+ones in the two parts, independently of h. Two consecutive c_h cannot
+both vanish: v would then be invariant under translation by 1, forcing
+both colors on the whole core to be identical. If the two part counts are
+equal each c_h is even; if unequal each is positive. In both cases any
+two consecutive shifts contribute at least 2.
+
+For three consecutive shifts the contribution is at least 3 when a≥3.
+The only case left by the two-pair bound has c_h=c_{h+2}=0. Then v is
+2-periodic and the middle shift does disagree somewhere. The indicator
+of v(z)≠v(z+1) is 1-periodic, so it is one everywhere. The middle shift
+alone contributes a. Group an even run into pairs and an odd run into
+one triple and pairs. All proper cuts of the core cost at least k.
+
+Add each of the b−a remaining right vertices with any k distinct neighbors
+in the core. If the core is monochromatic a proper cut must separate one
+such added vertex from all k neighbors. This graph has exactly bk edges
+and every right degree is k. The filling argument completes the result.
+BipartiteEdgeSizes.lean proves the full if-and-only-if for every a,b,k,e,
+including the endpoints. Its cuts range over all vertex two-colorings.
+
+3. Why the random edge count is asymptotically a shifted binomial
+
+Put q=1−p. Let W count vertices of degree exactly k and D those of degree
+at most k. Write E for the event λ=k, and A for existence of a cut of
+size at most k whose smaller shore has between 2 and n vertices. On A^c
+with D≤1, 1_E=W. Everywhere
+                        |1_E−W|≤1_A+D(D−1).
+When D≥2 the right side is at least D, which bounds the left side. When
+D≤1 both sides are decided by the assertion on A^c.
+
+Weight graph probabilities by W and normalize by μ=E W=2n Pr(Bin(n,p)=k).
+The resulting graph law Q amounts to choosing a uniform vertex and then
+conditioning its degree to be k. The remaining n(n−1) edges are still
+independent Bernoulli(p). Thus its edge count is exactly the shifted
+binomial above. For two nonnegative unnormalized weights u,v with masses
+z,μ>0 and L1 difference δ, their normalized total variation is ≤δ/μ:
+insert u/μ in the difference and use |μ−z|≤δ. Apply this to u=1_E P
+and v=WP. Consequently the TV distance of the entire conditional graph
+law from Q is at most [P(A)+E D(D−1)]/μ, and the same holds for edge counts.
+
+Here is an explicit computable bound. Write T_j(h)=Pr(Bin(j,p)≤h), with
+T_j(h)=0 for h<0. For shore sizes s,t let m=s+t and N=nm−2st. A union
+bound on A takes the sum of binom(n,s)binom(n,t)T_N(k) over 2≤m≤n,
+multiplied by 1/2 for m=n to count each cut once. Ordered pairs of vertices
+give exactly
+  E D(D−1) = 2n(n−1)T_n(k)^2
+           + 2n²[q T_{n−1}(k)^2+p T_{n−1}(k−1)^2].
+Same-side vertices have disjoint incident edges. Opposite-side vertices
+share exactly one, whose state gives the two terms in brackets.
+
+For fixed p,k, T_j(k)≤C_{p,k}(j+1)^k q^j. For m=2, N≥2n−2 gives total
+O(n^{k+2}q^{2n}). For 3≤m≤n/2, N≥3nm/4. Bound the number of shores by
+(2n)^m and T_N(k) by C n^{2k}q^{3nm/4}, then sum a geometric series. This
+is O(n^{2k+3}q^{9n/4}). For n/2<m≤n, N≥n²/4, and at most 4^n shores
+give O(n^{2k}4^n q^{n²/4}). Adding the deficient pairs yields a numerator
+O(n^{2k+2}q^{2n}). Divide by μ asymptotic to a positive constant times
+n^{k+1}q^n. This also gives P(λ=k)=μ[1+O(n^{k+1}q^n)]. Since edge counts
+lie in [0,n²], their expectation error is at most n² times TV. The usual
+binomial central limit theorem transfers with the same centering and scale.
+
+For p=1/2, n=32 and k=0,1,2 the exact finite TV bounds are respectively
+below 4.07e−8, 7.60e−7 and 1.16e−5. At n=4 the conditional means for
+k=0,1,2,3 are 189664/29219, 5340/607, 6292/581, 174/13. The small-case
+distributions can therefore differ substantially from the asymptotic one.
+
+bipartite_cuts.py independently enumerated 387150 labelled graphs on the
+tested part sizes and checked 234 explicit construction witnesses. It
+computes the finite TV bounds with rational arithmetic. ConditionalPlanting.lean
+checks the normalization inequality and the pointwise bad-event bound.
+The union count and asymptotic estimates are proved here. Background on
+unconditioned bipartite connectivity probabilities at several densities:
+B. Chinyaev, https://arxiv.org/abs/2504.10640 .
