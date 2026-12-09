@@ -1,0 +1,96 @@
+Sphere spectrum for MO 391248
+seionwon, 9 December 2026 UTC
+
+Let d≥2, use probability surface measure on the unit sphere, and write
+a=(d−1)/2, p=β/2, A=c 2^β and v=(1+x·y)/2. Parentheses (z)_l denote the rising
+factorial, with (z)_0=1. The operator has eigenvalue
+
+ λ_l = Σ_{r≥0} [(-A)^r/r!] [B(a+pr,a)/B(a,a)] [(-pr)_l/(2a+pr)_l]
+
+on every real degree-l spherical harmonic. Its multiplicity in the harmonic
+decomposition is D_l=binom(d+l−2,l)+binom(d+l−3,l−1), with the second term
+omitted at l=0. Distinct degrees with the same eigenvalue must have their
+multiplicities added. For 1≤β≤2, λ_l>λ_{l+1}>0. Consequently the nth eigenvalue
+in decreasing order (n starts at one) is λ_l for the least l satisfying
+n≤binom(d+l−1,l)+binom(d+l−2,l−1), also omitting the second summand at l=0.
+For β>2 the operator has a negative eigenvalue. Its signed trace is one and it
+is trace class throughout β≥1. For a Gaussian kernel the series agrees with
+e^(−2c) Γ(d/2) c^(1−d/2) I_{l+d/2−1}(2c).
+
+Derivation. The pushforward of probability surface measure by v, for fixed x,
+is Beta(a,a). The normalized zonal polynomial at 2v−1 is the Jacobi polynomial
+P_l^(a−1,a−1)(2v−1) divided by its value at 1. In d=2 this is cos(lθ) when
+x·y=cos θ. The normalized Funk–Hecke theorem diagonalizes a function of x·y
+on real spherical harmonics. To evaluate a power (1−v)^s times the zonal
+polynomial inside the beta integral, Rodrigues' formula turns their weighted
+integral into
+
+ (-1)^l /[(a)_l B(a,a)] ∫_0^1 (1−v)^s (d/dv)^l[v^(a+l−1)(1−v)^(a+l−1)] dv.
+
+After l integrations by parts the result is
+(-s)_l B(a+l,a+s)/[(a)_l B(a,a)], which is the coefficient displayed above.
+At v=1 every intermediate boundary term vanishes at least as (1−v)^(a+s);
+at v=0 the endpoint exponent is at least a>0. This also proves the polynomial
+moment when s is a nonnegative integer, including zeros for l>s. Expand
+e^(−A(1−v)^p) in its exponential series and integrate term by term. Each
+moment has absolute value at most one since |i−s|≤2a+s+i and the beta ratio
+is at most one. The series is absolutely convergent at every c>0. Truncation
+after r=R has absolute error at most Σ_{r>R} A^r/r!. The alternating form
+can suffer cancellation at large A.
+
+Strict ordering and trace. For v^j, the eigenvalue is
+ L(j,l)=(a)_j/(2a)_j × j(j−1)…(j−l+1)/(2a+j)_l if l≤j, and zero otherwise.
+Thus each row decreases to zero and L(l,l)>0. Expand
+ K=e^(−A) exp(A Σ_{n≥1} b_n v^n), b_n=(−1)^(n+1) binom(p,n).
+For all p>0 the b_n are absolutely summable. With R_n=(−1)^n binom(p−1,n),
+b_{n+1}=R_n−R_{n+1} and R_{n+1}/R_n=(n+1−p)/(n+1) in multiplicative form,
+including the case R_n=0. Eventually this multiplier belongs to [0,1], so
+Σ |b_n| has a telescoping tail. The binomial identity extends to v=1 by absolute
+uniform convergence. Convolution therefore gives an absolutely summable
+double family w(k,j)=e^(−A) A^k/k! [v^j](Σ b_n v^n)^k. Its sum is K(1)=1.
+
+For 0<p≤1 all b_n≥0. In particular b_1=p>0, so w(l,l)>0. Comparing rows
+at l and l+1 proves strict positivity and strict ordering. In every exponent
+range, Σ_l D_l L(j,l)=1. One way to see this is the addition theorem evaluated
+on the diagonal. The Lean proof establishes the finite identity directly:
+write b=d−1 and U_l=binom(d−2+l,l), so D_l=U_l+U_{l−1} with U_{−1}=0.
+The displayed products give
+ 2D_l L(j+1,l)=D_l L(j,l)+U_{l−1} L(j,l−1)+U_l L(j,l+1),
+with the out-of-range term omitted at l=0. Summation over l preserves total
+mass, starting at one for j=0. Hence Σ_l D_l |λ_l|≤Σ_{k,j}|w(k,j)|<∞, and
+interchanging the absolutely convergent sums gives trace one. This argument
+also covers the indefinite operators with β>2.
+
+Negative eigenvalues. For p>1 take three points in a coordinate plane on the
+sphere. Use x_0=(1,0), x_±=(1−h/2,±sqrt(h−h²/4)), 0<h<1. Each adjacent
+squared distance is h, and the endpoint squared distance is h(4−h). The
+quadratic form at (1,−2,1) equals 6−8e^(−q)+2e^(−qz) for q=c h^p,
+z=(4−h)^p. Since 1−u≤e^(−u)≤1−u+u² for u≥0, this is at most
+2q(4−z+qz²). The expression in parentheses tends to 4−4^p<0 as h tends to
+zero. For the integral operator, center small positive-measure caps at the
+three points and take the same signed sum of their normalized indicators.
+Each cap average of the continuous kernel on a pair of caps tends to the
+corresponding matrix entry. Thus for a sufficiently small common radius the
+L² quadratic form is negative. The compact self-adjoint spectral theorem
+gives a negative eigenvalue.
+
+Formal scope. The submitted reduction accepts two classical inputs: an
+orthonormal harmonic basis of the indicated multiplicities, and the polynomial
+Funk–Hecke moment L(j,l). From these it proves the original spectral action,
+strict degree ordering, trace and absolute trace convergence, and the actual
+negative three-point form. The binomial endpoint proof, coefficient estimates
+and exact row-mass recurrence are all unconditional Lean lemmas. The beta
+series above and the cap argument are given here as mathematical proofs.
+
+Dai and Xu, Spherical Harmonics, Sections 1, 2 (Theorem 2.9) and 6:
+https://arxiv.org/abs/1304.2585
+The Gaussian specialization also appears as Theorem 25 in:
+https://proceedings.neurips.cc/paper_files/paper/2024/file/5e460d0374fea1e9f83febeb45a1d287-Paper-Conference.pdf
+Problem and original normalization:
+https://mathoverflow.net/questions/391248
+
+Reproduction. sphere_spectrum.py checks 336 finite row sums in exact rational
+arithmetic, compares 400 single-series values with independent angular
+quadrature (maximum absolute difference 1.09e−14), and checks 20 negative
+three-point forms. For d=3, c=0.6, β=1 the first four degree eigenvalues are
+0.468573241379, 0.077728702194, 0.019527807768 and 0.007166200154.
