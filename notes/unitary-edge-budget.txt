@@ -1,0 +1,54 @@
+Odd prime factors in the unitary divisor sum
+9 December 2026 · https://www.erdosproblems.com/1052
+
+Let n>0 satisfy product_{q|n, q prime}(1+q^e_q)=2n, with e_q the
+exponent of q in n. Fix an odd prime p. Let S_p be the primes q|n
+with p|1+q^e_q, and let d_q=v_p(1+q^e_q). Taking valuations gives
+sum_q d_q=v_p(n).
+
+Two consequences give checks on upper-bound arguments for the project
+step. For every q|n,
+
+    d_q + |S_p minus {q}| <= v_p(n).
+
+For every t>=0, write T_t for the q|n with p^(t+1)|1+q^e_q. Then
+
+    |S_p| + t |T_t| <= v_p(n).
+
+The second formula simultaneously counts all edges of depth at least
+t+1. The certificates use the inequalities 1_{s>=1}+t*1_{s>=t+1}<=s
+and the exact prime-factorization formula for a finite product. In
+particular, if |S_p|=v_p(n), all nonzero d_q equal one. The companion
+Lean file proves these two inequalities and the following obstruction.
+
+Fix any prime p and positive k. There are arbitrarily large primes q
+with v_p(q+1)=k. Dirichlet's theorem supplies primes congruent to
+p^k-1 modulo p^(k+1). This residue is prime to the modulus, and the
+congruence makes p^k the exact power dividing q+1. Thus taking q
+prime and the exponent equal to one already allows every depth in the
+absence of the unitary divisor equation. The project step
+restricts n to unitary perfect numbers with at least four simple odd
+prime factors.
+
+For the five published examples the program factors each 1+q^e_q,
+checks the divisor product, and cross-checks every odd valuation via
+modular exponentiation. The columns are n, the number of simple odd
+prime factors of n, the number of odd directed pairs, and the largest
+depth on the pairs with p not dividing e_q.
+
+6                         1    1    1
+60                        2    2    1
+90                        1    3    1
+87360                     4    4    1
+146361946186458562560000  10   14    1
+
+All 18 odd pairs of the last two numbers satisfy the project's four-
+simple-component restriction and have depth one. All 24 odd pairs in
+the table have depth one. The uniform bound for unknown n remains open. The existing project reduction contains the formula for d_q in
+terms of q^(p-1)-1 plus v_p(e_q), and also removes the p-part of the
+exponent. Its source is
+https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/Erdos1052.erdos_1052.R2.H1.R2.H2.R1.H2.R1.H2.R2.lean
+
+References for the five inputs and for the signed assignment
+https://oeis.org/A002827
+https://lefttosolve.com/p/Erdos1052.erdos_1052.R2.H1.R2.H2.R1.H2.R1.H2.R1.H4.R1.H2
