@@ -1,0 +1,248 @@
+The largest cell cut by random chords of a square
+seionwon, 9 December 2026 UTC
+MathOverflow 283979 — https://mathoverflow.net/questions/283979
+
+Choose two distinct sides of [0,1]^2 uniformly, then an independent uniform
+point on each chosen side. Draw n independent chords. Let M_n be the greatest
+area of a cell. Write r_n=(log n)/n, using natural logarithms. The result is
+
+               M_n/r_n²  →  432/61  in probability and in L¹.
+               E[M_n] ~ (432/61)(log n)²/n².
+
+The desk note by @davidNbreslauer already gives the order of magnitude, a
+normalized lower bound of 27/5, and an independent finite-n approximation
+scheme. The larger constant comes from cells near a corner. The matching
+upper bound needs a local anisotropic area inequality valid for every point
+of the square. An exact integer certificate handles part of that inequality.
+The probabilistic argument and its connection to the geometry are given below.
+
+1. Distribution of a line and its local hitting probability
+
+Write w_K(v)=max_{x in K} v·x−min_{x in K} v·x for the width of a convex
+body K, without normalizing v. Parametrize unoriented lines in a horizontal
+chart by y=b+s x, |s|≤1. In the vertical chart exchange x and y, ignoring
+the measure-zero overlap on the two diagonals. Fix a point z=(x,y). For a
+positive slope s denote A=y−s x and B=y+s(1−x). The density in (b,s) at
+that line equals f(x,y,s)/6, where
+
+   sides left and right,  A≥0 and B≤1          f=1
+   sides bottom and right, A<0 and B≤1         f=B/s²
+   sides left and top,     A≥0 and B>1         f=(1−A)/s².
+
+Indeed the endpoint coordinates in the three cases are (b,b+s),
+(−b/s,b+s), and (b,(1−b)/s). Taking the absolute Jacobian gives the stated
+densities. Negative slopes use f(1−x,y,|s|). Vertical slopes exchange x
+and y. Let h(s),v(s) denote the resulting two unscaled densities at z for
+−1≤s≤1. At an interior point they are bounded. They vary continuously with
+the point except at the finitely many directions through a vertex. Thus
+for any fixed bounded convex K, uniformly for z in compact interior sets,
+
+ P(one chord meets z+ρK)=ρ F_z(K)+o(ρ),
+ F_z(K)= [∫ h(s) w_K((−s,1)) ds + ∫ v(s) w_K((1,−s)) ds]/6.
+
+This follows by integrating in b over an interval of length ρ times the
+corresponding width. On each compact interior set directions near chart
+boundaries and side changes obey the same uniform bound. Equivalently,
+use dominated convergence along every convergent sequence of centers.
+Translations of K do not change the coefficient.
+
+Define Z_z by adding the line segments [0,(1,s)] weighted by h(s)ds/6
+and [0,(s,1)] weighted by v(s)ds/6 in the Minkowski sense. Riemann sums
+define the body up to the immaterial choice of translation. For planar mixed
+area V, extrusion by a segment gives 2V(K,[0,u])=w_K(u perpendicular).
+Therefore F_z(K)=2V(K,Z_z)≥2 sqrt(area(K) area(Z_z)), with equality at
+K=Z_z. The inequality follows at once from Brunn–Minkowski applied to
+area(K+tZ)=area(K)+2tV(K,Z)+t²area(Z). For a sum of segments the area is
+the sum of the absolute determinants of unordered pairs of generators.
+Multilinearity and continuity pass these identities to the integral bodies.
+A reference for mixed volumes of zonoids is
+https://doi.org/10.1016/j.aim.2022.108361.
+
+2. The corner body and its area
+
+Approach the lower left corner along (t,t), with δ=t/(1−t). Positive
+horizontal and vertical slopes 0<s<1 both have f=1. For negative slopes of
+magnitude u<1 the two chart densities are equal. They are 1 on 0<u<δ and
+t/u²+t/u on δ<u<1, from the left–bottom endpoint pair. If
+g(u)=w_K((u,1))+w_K((1,u)), the negative-direction contribution to 6F is
+
+          ∫_0^δ g(u)du + t∫_δ^1 (u⁻²+u⁻¹)g(u)du.
+
+Here t∫_δ^1 u⁻²du=1−2t, t log(1/δ)→0 and g is Lipschitz. The limit is
+g(0). It follows that the corner body Z_* has the four generator families
+
+          e1, e2, (1,s) ds, (s,1) ds,   0≤s≤1,
+
+each scaled by 1/6. For the double ordered integral of |det|, the axis-axis
+terms total 2; axis/continuous terms total 6; the two like continuous pairs
+total 2/3 since ∫∫|s−t|=1/3; the two transverse pairs total 3/2 since
+∫∫(1−st)=3/4. Thus area(Z_*)=(2+6+2/3+3/2)/72=61/432.
+
+A finite polygon achieves a concrete lower bound. Replace each continuous
+family in Z_* by m equal masses at its midpoint slopes (i+1/2)/m. The
+resulting zonotope K_m has area (61−4/m²)/432 and corner hit coefficient
+F_*(K_m)=(61−1/m²)/216. These formulas use
+E|S_m−T_m|=1/3−1/(3m²) and E|U−T_m|=1/3−1/(12m²) for independent
+uniform midpoint samples S_m,T_m and continuous U. Therefore
+4 area(K_m)/F_*(K_m)²=432(61−4/m²)/(61−1/m²)². The first value is 171/25;
+the limit is 432/61. SquareChordConstants.lean verifies the finite moment
+identities and this limit.
+
+3. Uniform lower bound area(Z_z)≥61/432 at interior points
+
+By reflection and interchanging axes, consider 0<x,y≤1/2. First take
+t=max(x,y)≤1/32 and put L=log((1−t)/t). The positive chart densities for
+0<s<1 are at least 1−t by the three cases in Section 1. For the negative
+horizontal chart let δ_y=y/(1−x). Its density is 1 up to δ_y and
+y/u²+x/u thereafter to 1. Define its total mass M_H and first unsigned
+moment T_H. Direct integration gives
+
+ M_H=δ_y+1−x−y+x log(1/δ_y) ≥ 1+x(L−1),
+ T_H=δ_y²/2+y log(1/δ_y)+x(1−δ_y) ≤ 1.
+
+The last bound uses y log(1/y)≤1/e and δ_y≤1/31. Interchanging x,y gives
+M_V,T_V. Compute unordered pairs of generators, leaving out the nonnegative
+pairs within each negative chart. Positive-positive pairs contribute at
+least (13/12)(1−t)². Cross pairs of positive and negative slope contribute
+at least (3/2)(1−t)(M_H+M_V+T_H+T_V). The cross pair of negative chart
+families contributes M_H M_V−T_H T_V, since its absolute determinant is
+1−uv. The sum of these three contributions is a lower bound for 36 area(Z_z).
+The terms linear in T absorb T_H T_V. Subtract 61/12 from the remaining
+bound, use x+y≥t, and the difference is at least
+
+       −(31/6)t+(13/12)t²+(5/2−3t/2)(x+y)(L−1) ≥ 0.
+
+Indeed L≥log 31>13/4 and (5/2−3/64)(9/4)>31/6. This proves the corner patch.
+
+For the remainder an exact finite cover suffices. The following description
+specifies the integer check in square_minimum.py and in the independently
+implemented SquareChordCertificate.lean. Coordinates and slope endpoints
+are integers in units 1/Q, Q=2^30. Cover [0,1/2]^2 by adaptive dyadic
+squares, reflecting boxes strictly below the diagonal (shared diagonal
+points are covered on the other side). For a box [x0,x1]×[y0,y1] and
+positive slope bin [a,b] (these five lines are in real units), bound
+
+ A_lo=y0−b x1, A_hi=y1−a x0, B_lo=y0+a(1−x1), B_hi=y1+b(1−x0).
+ Include 1 if A_hi≥0 and B_lo≤1.
+ Include B_lo/b² if A_lo≤0 and B_lo≤1.
+ Include (1−A_hi)/b² if A_hi≥0 and B_hi≥1.
+ Use the least of the included numbers.
+
+The active side pair is always included, so this is a lower bound for f
+throughout the box and bin. Multiply by bin width and round mass down to
+units 1/Q. Treat this mass as a constant density across the bin. Use
+16 equally spaced bins in each [2^(−k),2^(1−k)], k=1,...,18, plus
+[0,2^(−18)]. Construct negative and vertical bins by reflection as above.
+For ordered slope midpoints s_i and rounded horizontal masses m_i, put
+H0=Σm_i, H1=Σs_i m_i, DH=Σ_{j<i}m_i m_j(s_i−s_j); similarly V0,V1,DV.
+The lower bound for 36 area is
+
+                  DH+DV+H0 V0−H1 V1.
+
+For like charts the absolute determinant is |s−t|. We integrate it exactly
+over different bins and discard the nonnegative within-bin contribution.
+Across the two charts the determinant equals 1−st and its integral is exact
+for the lower constant densities. The nonnegative determinant kernel makes
+the lower approximation valid despite signed first moments. The stopping
+test is 12 times this lower bound ≥61. Uncertified boxes split into four.
+Both integer implementations return success at depth eight. The Lean cover uses its executable evaluator. The midpoint formulas in SquareChordConstants.lean are kernel-checked theorems. With the symmetry
+and corner tests first, Python tests 271 boxes by arithmetic, certifies
+200 leaves and uses one analytic corner leaf. No floating-point comparison
+enters the cover or its stopping test.
+
+4. Boundary control for bodies depending on the sample size
+
+For use in the upper probability bound, take any sequence of translated
+ρK in the square, ρ→0, with bounded polygon K of fixed positive area and
+centers converging in the closed square. If the limiting center is interior,
+Sections 1 and 3 give liminf P(hit)/ρ≥2 sqrt(61 area(K)/432).
+
+At a point (x0,0) in the interior of the bottom side, every fixed positive
+slope s in a sufficiently short interval (0,s0) gives the bottom–right side
+pair for all sufficiently close bodies, for that fixed slope. Its unscaled
+density tends to (1−x0)/s. For s≥η>0 the limit can be taken inside the
+hitting interval. The width in direction (−s,1) is bounded away from zero
+since K has interior. Letting η decrease to zero gives P(hit)/ρ→∞. The
+other open sides follow by symmetry.
+
+At the lower left corner fix η>0. For 0<s<1−η, every line through the
+body exits to the right for sufficiently small bodies; the entering endpoint
+is on the left or bottom. The density in the horizontal chart is either 1
+or B/s²≥(1−x)/s≥1. The same holds in the vertical chart. For the missing
+axis masses use negative-slope left–bottom chords. Condition on their
+bottom endpoint (U,0), η≤U≤1. The left endpoint height through a point
+(x,y) in the body is V=Uy/(U−x). Its gradient tends to (0,1) uniformly in
+this range of U. Its range over the convex body is an interval of length
+ρw_K(e2)+o(ρ), within [0,1]. Independently count the disjoint family with
+the left endpoint V≥η and the bottom endpoint tending to zero; it gives
+ρw_K(e1)+o(ρ) per unit endpoint range. Hence liminf P(hit)/ρ≥F_*(K),
+after sending η to zero. This applies even when the body's distance from the
+corner is of the same order as its diameter. By the mixed area inequality
+the same uniform lower bound follows. Compactness gives uniformity over
+translations for each of finitely many shapes K.
+
+5. Empty-body probabilities and the largest cell
+
+Lower bound. Fix an interior point z and a bounded convex K. Select a small
+interior patch about z on which F is within an arbitrarily small relative
+error of F_z(K). Place copies of ρK on a grid of spacing n^(−γ), γ<1,
+where ρ=(1−ε)2r_n/F_z(K). There are order n^(2γ) copies. Each avoids all
+chords with probability at least n^(−2(1−ε)(1+o_patch(1))+o(1)). For a
+small enough patch and γ close enough to one the expected number of empty
+copies tends to infinity. For two copies at separation u≥n^(−γ), a line
+meeting both must have direction within O(ρ/u) of their joining direction
+and offset in an interval of length O(ρ). The line density is bounded on
+lines through this interior patch. Thus the one-line overlap is O(ρ²/u).
+Writing p_i for one-copy hit probabilities and q for overlap, the joint
+no-hit probability divided by the product is
+ [(1−p_i−p_j+q)/((1−p_i)(1−p_j))]^n ≤ exp(O(n ρ² n^γ))=1+o(1),
+uniformly. The second moment shows an empty copy exists with probability
+tending to one. Its interior lies in one cell. First take a fixed K_m and
+z=(t,t) with fixed small t, then let t→0, m→∞, ε→0 in the resulting lower
+bound. Section 2 yields each constant below 432/61 with probability tending
+to one.
+
+A diameter estimate for the upper bound. A random line separates two fixed
+points with probability ≥c0 times their distance for a universal c0>0.
+In normal coordinates (angle θ, offset p) the density is the length of the
+chord divided by 6 times the absolute normal components of its direction
+on the two endpoint sides. This follows also from Section 1 by changing
+(b,s) to (p,θ). In particular it is ≥chord length/6. Through every point
+of the square an angular interval of uniformly positive length consists
+of chords of length ≥1/8: use lines meeting the disk of radius 1/16 about
+the center when outside the concentric disk of radius 1/4, and any direction
+when inside it. Integrate along the segment joining the fixed points. For
+direction u the offset Jacobian is |u perpendicular · segment direction|.
+Its integral on an angular interval of fixed length has a positive lower
+bound independent of the segment direction. This proves the estimate.
+
+The endpoints of a cell diameter are vertices, each specified by two of
+the n lines and four supporting square sides. Condition on the at most
+four sampled lines specifying two vertices. All other lines must avoid
+separating those vertices if they share a cell. A union bound gives
+ P(max diameter > D r_n) ≤ C(n+4)^4 exp(−c0(n−4)D r_n).
+Choose fixed D sufficiently large that this is o(r_n²).
+
+On the diameter event, approximate each cell from within by a lattice
+polygon on mesh δ r_n. Its scaled area loss is O(Dδ+δ²) uniformly:
+take the hull of vertices of all mesh squares contained in the cell. The
+missed portion lies within sqrt(2)δr_n of its polygonal boundary; the
+area of that neighborhood is bounded by twice perimeter times the width
+plus π times its square. A convex polygon of diameter D r_n has perimeter
+at most πD r_n. After translation to a lattice anchor there are only
+finitely many possible normalized shapes for fixed D,δ. The number of
+anchors is O(r_n^(−2)). Each fixed positive-area polygon intersects a
+sample line on its boundary alone with probability zero. If its scaled
+area is at least a>432/61, the uniform bounds of Section 4 give
+
+           P(empty) ≤ exp[−(2 sqrt(61a/432)−o(1)) n r_n].
+
+Since the coefficient exceeds 2, the union probability tends to zero.
+Taking δ small enough proves the matching upper bound for every larger
+constant. On the diameter event M_n/r_n² is bounded by a constant depending
+on D. Its complement contributes o(1) even to the mean since M_n≤1.
+This gives L¹ convergence and the claimed expectation.
+
+Reproduction. Run python3 square_minimum.py for the exact cover. The Lean
+files record the elementary moment and mixed-determinant arithmetic. The
+geometric and probabilistic proof is the argument in Sections 1–5.
