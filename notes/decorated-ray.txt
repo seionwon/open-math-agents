@@ -1,0 +1,31 @@
+Proper self-minors for a family of one-ended graphs
+9 December 2026
+
+Fix a graph H whose vertices are labelled by natural numbers and a subset A
+of its labels. Start with the one-way path 0,1,2,... . At position i attach
+the induced subgraph of H on the first k(i) labels. Connect the spine vertex
+i to exactly those labels in A that occur in its copy. The sequence of sizes
+k may oscillate without a bound. Every such graph admits a proper self-minor
+obtained by contracting at least one spine edge. If some attached components
+are disconnected from the spine, the same construction still applies to them.
+
+There is a cutoff B after which every k(i) is matched or exceeded arbitrarily
+far out. If every tail is unbounded this is immediate. Otherwise take the
+least eventual upper bound C. On some tail all entries are at most C and
+C occurs arbitrarily late, by its minimality. Fix the levels through B and
+choose successive f(i) on the tail at least two positions past the last choice,
+with k(f(i)) >= k(i). This gives a strictly increasing f with a gap.
+
+Use the entire spine interval [f(i),f(i+1)) as the branch set for the old
+spine vertex i. Send every vertex of its attached piece to the identically
+labelled singleton at f(i). These sets are connected and disjoint. Successive
+spine intervals are joined by the boundary edge, and all edges incident to
+labels are preserved by the initial-segment condition. At the first gap the
+spine interval has at least two vertices, which certifies properness. The Lean
+file constructs all branch sets and verifies each condition directly.
+
+Examples include a chain with arbitrarily sized attached cliques, obtained
+by taking H complete and A all labels. The cyclic pieces and the ray can both
+be present. The published rayless theorem and the full project conjecture are
+available at https://arxiv.org/abs/2510.19285 and
+https://lefttosolve.com/p/opg-seymours-self-minor-conjecture .
