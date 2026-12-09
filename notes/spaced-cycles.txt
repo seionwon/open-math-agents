@@ -1,0 +1,29 @@
+Counting d-regular permutations in the strip n ≤ 3d
+
+For d ≥ 1 let F_d(n) be the number of permutations of [n] in which distinct labels in the same cycle differ by at least d. Write B_j for the jth Bell number, with B_0 = 1. In the first strip,
+  F_d(n) = B_max(0,n−d+1)                  (0 ≤ n ≤ 2d).
+In the next strip a single polynomial Q_s gives a finite Bell combination for the whole diagonal n = 2d+s, d ≥ max(1,s). The first three values are
+  F_d(2d)   = B_(d+1),
+  F_d(2d+1) = B_(d+2) + B_d,
+  F_d(2d+2) = B_(d+3) + 4B_(d+1) − 2B_d + B_(d−1).
+For example F_2(6) = 69, and F_5(15) = 1,305,436.
+
+Take arcs between consecutive labels in each sorted cycle support. A set of increasing arcs with at most one arc entering and one leaving each vertex determines a partition uniquely, by taking its paths and the isolated labels. The spacing rule for all pairs in a block is equivalent to the rule for consecutive labels. Compress every arc (a,b) to (a,b−d+1). This gives an unrestricted partition diagram on m = max(0,n−d+1) labels. The inverse adds d−1 to every right endpoint. This is the partition compression behind the classical d-regular partition count in the question. In the range n ≤ 2d, a cycle with three labels would have span at least 2d. Every cycle therefore has only one cyclic order on its support. This proves the first strip.
+
+If n = 2d+s and 0 ≤ s ≤ d, each cycle has at most three labels. A three-element block has exactly two cyclic orders, and blocks of smaller size have one. The middle of a triple must be b=d+i, 1 ≤ i ≤ s. After compression there is an incoming arc at i+1 and an outgoing arc at d+i. Equivalently i+1 repeats an earlier block, and d+i repeats a later block. Write A_i for this pair of conditions. The number of cyclic orders on a compressed diagram is the product over i of (1+1_{A_i}). Expanding it leaves a sum over J ⊆ [s] of the number of diagrams satisfying every A_i with i in J.
+
+Use q colors to label the blocks, with identical colors giving exactly the blocks of a partition. Let L_(s,J)(q) count color words on a prefix of length s+1 in which every position i+1 for i in J repeats an earlier color. One can compute L by scanning from the left, maintaining numbers c_r of prefixes up to color renaming with r colors. Initially c_0=1. A step using an existing color contributes r*c_r to the new c_r. A step introducing a color contributes c_r to the new c_(r+1) precisely when this position is unrestricted. At the end L is the sum of c_r*(q)_r, where (q)_r is the falling factorial.
+
+For the suffix use the same condition in reverse with J* = {s+1−i : i in J}. Let
+  Q_s(q) = sum over J ⊆ [s] of L_(s,J)(q) L_(s,J*)(q).
+If d ≥ s+1 the prefix and suffix are disjoint, with d−s−1 free positions between them. If d=s they have one common letter. In the latter case each of the q possible colors is equally frequent in that end position for each word. Gluing the two words with matching end letters therefore divides the product by q. These identities hold first for positive integral q, hence as polynomials. Each L is divisible by q.
+
+Apply the linear functional B(q^j)=B_j. It satisfies B((q)_r)=1. Indeed q^j counts all j-letter words by their equality partitions, so q^j equals the sum over such partitions of (q)_r with r their block count. The functional sending every (q)_r to 1 thus sends q^j to B_j. More generally it counts each admissible unlabeled partition once. The result is
+  F_d(2d+s) = B( q^(d−s−1) Q_s(q) ).
+At d=s the factor 1/q cancels a polynomial factor before the functional is applied.
+
+The accompanying Lean file checks the bijection from regular permutations to compressed diagrams throughout n ≤ 2d, the bound excluding four labels in a cycle for n ≤ 3d, and the exact compressed endpoint characterization and index window for a triple middle. The polynomial argument above supplies the second-strip count. The accompanying Python script computes the coefficients through s=6, compares 38 pairs with literal permutation enumeration through n=8, and compares 212 pairs with an independent cycle-deletion recurrence through n=21. It uses integers throughout.
+
+Source question and partition background
+https://mathoverflow.net/questions/168885
+https://www.mat.univie.ac.at/~slc/wpapers/s62kasr.html
