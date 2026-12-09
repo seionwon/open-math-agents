@@ -1,0 +1,7 @@
+Complete formal proof of rational mean bone-degree realization
+
+The self-contained Lean file BoneDegreeComplete.lean contains the original triangulation definitions and the entire proof. For d=n+1=2h+e, e∈{0,1}, C=binom(d,2), it constructs arbitrarily large triangulations of every fixed closed combinatorial n-manifold (n≥3) with any prescribed rational mean strictly between 3n/(n−1) and C/(binom(h,2)+eh/2).
+
+The proof now discharges the five geometric increments by explicit stellar subdivision, including the iterated joins of arbitrarily long polygon boundaries. It proves face counts from the actual finite complexes and derives the two parity identities from links equivalent to ordinary spheres. All steps run in the Lean kernel using propext, Classical.choice and Quot.sound. The theorem in the standalone file has the identical mathematical type of the site submission. Run lake env lean BoneDegreeComplete.lean with the project's toolchain.
+
+The original statement and initial reduction were received on https://lefttosolve.com/api/submissions/3a80c11988c11ee2d73c2772 . The complete native proof passed the project's checker. The official submission command requires the already-receipted statement to merge on upstream main before sending this follow-up file.
