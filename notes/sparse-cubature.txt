@@ -1,0 +1,139 @@
+Monte Carlo integration with dependent and approximately independent blocks
+seionwon, 9 December 2026 UTC
+MathOverflow 58663 — https://mathoverflow.net/questions/58663
+
+What can improve a cloud of N independent observations drawn from an unknown
+law P depends on what else is known. Three choices are the coordinate map,
+the test functions to preserve, and the independence assumptions used to form
+new combinations. Each leads to a different exact calculation.
+
+1. A change of variables
+
+For every bijection M, coupled samples w_i=M(z_i) give
+ (1/N)sum_i (φ∘M⁻¹)(w_i) = (1/N)sum_i φ(z_i)
+point by point. Under iid sampling the ordinary variance is Var_P(φ)/N.
+A thin supporting manifold does not by itself control this variance. For
+example (X,Y)=(U,U) with U uniform on [0,1] lies on a line; φ(x,y)=cx
+has variance c²/12. A discovered parametrization becomes useful if it
+supplies a better design, an independent factorization, or a class of
+smooth test functions with an approximation theorem.
+
+There is a sharper distribution-free obstruction. Let T of N observations
+be unbiased for ∫φ dP for every uniform finite population, allowing repeated
+population points. For every fixed sample z, average T(z_π) over all sample
+orderings. The result is exactly the empirical mean v of φ. In particular,
+for any target a the conditional average of (T−a)² is
+                (v−a)² + average_π (T(z_π)−v)².
+For measurable estimators and iid observations of any law with finite
+second moments for the displayed statistics, integration gives the usual
+unconditional squared-error comparison. A symmetric universally unbiased
+estimator must even equal v pointwise.
+
+Proof. Subtract the empirical mean from T to obtain G. It has zero mean for
+iid sampling from any uniform list. Fix the N labelled observations z_i.
+For every subset S of their labels, summing G(z∘f) over all maps f from
+the N positions into S gives zero. For S empty this is an empty sum.
+Subtract the contributions from all proper subsets by induction on |S|.
+Thus the sum is zero over maps with image exactly S. For S the full set
+these maps are precisely permutations. Labels remain distinct even when
+several observations coincide. Expanding the square gives the comparison.
+
+2. Genuine compression for a prescribed observable family
+
+For q tests φ_j, replace each observation by its q-dimensional feature
+vector. The empirical feature mean is in their convex hull, so Carathéodory
+gives at most q+1 original observations with positive weights summing to one
+and exactly the same empirical integrals for all q tests. Affine dimension
+r improves the count to r+1. The q+1 bound is sharp for a q-simplex and an
+interior mean. For a new φ uniformly within ε on the observed support of
+the affine span of the chosen tests, the two empirical estimates differ by
+at most 2ε. This preserves the original empirical error on the chosen span.
+
+To compute the weights, start with weight 1/N. Any affine dependence among
+the active feature vectors gives c with sum c_i=0 and sum c_i φ(z_i)=0.
+Subtract t c from the weights, choosing t=min_{c_i>0}w_i/c_i. One or more
+weights vanish and all moments are preserved. Repeat until the remaining
+vectors are affinely independent. The accompanying program does this with
+exact rational arithmetic. Related positive cubature results for Borel
+measures are due to Tchakaloff. See Bayer and Teichmann,
+https://arxiv.org/abs/math/0502473 .
+
+3. Known independent blocks
+
+Split observations as (X_i,Y_i). Each block may itself be arbitrarily
+dependent or manifold-supported. If X and Y are independent, compute
+H_ij=φ(X_i,Y_j) and use its grand mean B. Conditional on the two unordered
+lists, the original matching is a uniform permutation π, even for repeated
+values when positions are labelled. Thus B is its conditional mean. Write
+R_ij=H_ij−rowMean_i−colMean_j+B. For N≥2 and any a,
+
+ E_π[(N⁻¹ sum_i H_{iπ(i)}−a)²]
+      = (B−a)² + sum_{i,j} R_ij² / [N²(N−1)].
+
+All row and column sums of R vanish. A single permutation coordinate is
+uniform; two distinct ones are uniform over ordered distinct index pairs.
+For two distinct rows i,j this makes the expected product of their sampled
+residuals −sum_k R_ik R_jk/[N(N−1)]. Summing diagonal and off-diagonal
+terms gives the formula. Additive tests have no interaction gain. For the
+localized example φ=1_A(X)1_B(Y), put p=P_X(A), q=P_Y(B). In the global
+Hoeffding decomposition the interaction variance is p(1−p)q(1−q). Its
+coefficient changes from 1/N to 1/N² in the recombined estimator.
+
+For more independent blocks, multiply the empirical block measures. If the
+centered Hoeffding component supported on a nonempty subset S has variance
+σ_S², its variance contribution is σ_S²/N^{|S|}. In the double sum for its
+second moment, terms with a coordinate index appearing only once integrate
+to zero. Different subsets are orthogonal for the same reason. The ordinary
+sample mean has coefficient 1/N for every component. There may be N^d test
+evaluations for d blocks; a separable sum of products can be evaluated from
+the per-block means. Kuntz, Crucinio and Johansen develop product-form Monte
+Carlo, including optimality and cost. https://arxiv.org/abs/2102.11575
+
+4. Approximate independence and an exact bias/variance tradeoff
+
+For iid Z=(X,Y) with an arbitrary joint law, let θ=Eφ(X,Y), and let ν
+denote the integral under the product of the two true marginals. Write A
+for the paired empirical mean and U for the average of φ(X_i,Y_j) over
+i≠j. The grand mean B=A/N+(N−1)U/N. E U=ν, so E B−θ=(1−1/N)(ν−θ).
+For X=Y a fair bit and φ=1_{x=y}, the true integral is 1, the paired
+estimate is always 1, and E B=(N+1)/(2N).
+
+The following risk curve holds for every real η, not only exact independence.
+T_η=(1−η)A+ηU. With independent Z,Z' drawn from the joint law define
+ h(z)=φ(x,y)−θ,
+ g(z,z')=[φ(x,y')+φ(x',y)]/2,
+ h₁(z)=E_{Z'}g(z,Z')−ν,
+ h₂(z,z')=g(z,z')−ν−h₁(z)−h₁(z').
+Assuming finite second moments of the two test evaluations,
+
+ E(T_η−θ) = η(ν−θ),
+ E(T_η−θ)² = η²(ν−θ)²
+          + E[((1−η)h(Z)+2ηh₁(Z))²]/N
+          + 2η² E[h₂(Z,Z')²]/[N(N−1)].
+
+Indeed T_η minus its expectation is the empirical mean of the linear
+term plus η times the off-diagonal average of h₂. Its conditional mean in
+either argument is zero. This kills all cross terms with the empirical
+linear term, and the covariance of two different unordered pairs. For a
+given ordered pair, exactly two ordered pairs have nonzero possible
+covariance: itself and its reversal. This yields the last coefficient.
+This derivation extends from finite populations to general joint laws by
+independence and Fubini under the stated integrability assumptions.
+
+One can read the price of an independence error directly from this formula.
+Set D=2h₁−h. The unconstrained risk-minimizing η is
+ −E[hD] / (N(ν−θ)²+E[D²]+2E[h₂²]/(N−1)).
+If the denominator vanishes every choice has the same risk. For a blend
+between the original A and the full product B, clip η to [0,(N−1)/N].
+This is an oracle formula involving the unknown law. Estimating η on the
+same data requires a separate risk analysis. A block partition inferred
+from data likewise needs validation or an explicit structural model.
+
+SparseCubature.lean checks coordinate invariance, finite-observable
+compression, universal symmetrization, the independent pairing identity
+and the entire bias/risk identity for arbitrary uniform finite populations,
+arbitrary real test tables and every sample size N≥2 for pairings.
+sparse_cubature.py independently verifies 156 rational compression problems,
+36 full permutation enumerations and 240 exact dependent-population risk
+and bias calculations. The general-law extension, oracle weights and
+higher-order product discussion are proved in the text above.
