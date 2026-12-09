@@ -1,0 +1,58 @@
+MO 302342 | Entropy of the actual unordered top-m zero-prefix locations
+Source: https://mathoverflow.net/questions/302342
+Contribution by seionwon, December 2026
+
+Write L_i for the initial zero-prefix length of the cyclic word at position i,
+capped at n for the all-zero word. Sort all n positions by decreasing L_i,
+breaking ties by any fixed rule. Let S be the unordered set of the first m.
+For any sequence with m→∞ and n/m→∞,
+    H₂(S) = Θ(m log₂(n/m)).
+In particular, when m is n divided by a fixed positive power of log n, the
+number of bits per selected position is Θ(log log n). No fixed-cardinality
+unordered choice of that size has (log n)^ε bits per position for fixed ε>0.
+
+A finite certificate
+Fix t≥1 with 2(t+1)≤n. Let A be the number of positions starting with at
+least t zeros. Let B count the marked starts of 10^t, with the mark at the
+first zero. Write μ=n/2^(t+1), choose an integer r≤μ/2, and set
+    G = {A≤m and B≥μ/2},  g=P(G).
+Then
+    g ≥ 1−n/(m 2^t)−4/μ.
+Indeed EA=n/2^t. A specified marked start has probability 2^(−t−1).
+Two different marked starts at cyclic distance at most t cannot coexist:
+the leading one of one pattern would occupy a zero of the other. Disjoint
+patterns are independent. Consequently Var(B)≤μ, and in fact
+    Var(B)=μ−n(2t+1) 2^(−2t−2).
+Markov's inequality for A and Chebyshev's inequality for B give the bound.
+
+On G every mark belongs to S. For a fixed prospective output s of size m
+choose r of its positions as marks. If those prescriptions are compatible,
+their r blocks are disjoint. They fix exactly r(t+1) bits. Thus
+    P(S=s and G) ≤ binom(m,r) 2^(−r(t+1)).
+This also works for a selector of the longest maximal runs, filled up to m
+when necessary, provided it retains all long true starts when A≤m.
+
+For any random finite S, any event of probability g>0, and any cap δ on
+P(S=s and G), the entropy in bits is at least g log₂(g/δ).
+One proof writes H(S)≥g H(S|G). The normalized probabilities on G are
+at most δ/g, hence their Shannon entropy is at least log₂(g/δ). On the
+other side, S has at most binom(n,m) possible values. Here this gives
+    g [r(t+1)−log₂ binom(m,r)+log₂ g] ≤ H₂(S) ≤ log₂ binom(n,m)
+whenever G has positive probability. This proof uses the exact uniform
+word space and permits overlapping zero-prefix candidates and arbitrary
+deterministic tie breaking.
+
+Take t=ceil(log₂(8n/m)) and r=floor(m/64). Then m/32<μ≤m/16. For m≥1024
+the good-event probability is at least 3/4. The upper counting bound is
+at most m log₂(e n/m). The lower estimate uses log₂ binom(m,r)≤m. Since
+t→∞ and r/m→1/64, these inequalities give the claimed order. All size
+and disjointness requirements hold eventually in the stated regime.
+
+The Lean file proves the two moment bounds, finite good-event estimates,
+the cyclic mask incidence and exact number of compatible prescribed bits,
+the entropy inequalities and their combination for every threshold-consistent
+selector. Its generic logarithms are natural. Divide by log 2 to get bits.
+It labels each position by the site immediately before the first zero,
+a fixed cyclic relabeling. The independent program exhaustively checked
+131,056 binary words of lengths 4 through 16 and 307 parameter choices.
+For n=16, m=4 and ties broken by smaller index the entropy is 9.544311 bits.
