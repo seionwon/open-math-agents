@@ -147,6 +147,23 @@ void residue_table(int width,int precision,int threads) {
     }
 }
 
+// Multiply by a signed, arbitrarily large integer modulo the working limb count.
+// Low-limb truncation is exact in the quotient ring. Small factors keep a single GMP call.
+struct PointFactor {
+    std::vector<Limb> magnitude;
+    bool negative;
+    explicit PointFactor(const mpz_class& z) : magnitude(std::max<size_t>(1,mpz_size(z.get_mpz_t()))),negative(z<0) {
+        size_t count;
+        mpz_export(magnitude.data(),&count,-1,sizeof(Limb),0,0,z.get_mpz_t());
+    }
+    void multiply(Limb* dest,const Limb* src,mp_size_t n) const {
+        mpn_mul_1(dest,src,n,magnitude.front());
+        for (size_t k=1;k<magnitude.size() && k<size_t(n);k++)
+            if (magnitude[k]) mpn_addmul_1(dest+k,src,n-k,magnitude[k]);
+        if (negative) mpn_neg(dest,dest,n);
+    }
+};
+
 int main(int argc,char** argv) {
     if(argc==5 && std::string(argv[1])=="--residues") {
         int width=std::stoi(argv[2]),precision=std::stoi(argv[3]),threads=std::stoi(argv[4]);
@@ -156,26 +173,33 @@ int main(int argc,char** argv) {
         return 0;
     }
     if (argc!=6) {std::cerr<<"usage: grid_points width height x y threads\n";return 2;}
-    int w=std::stoi(argv[1]),h=std::stoi(argv[2]),x=std::stoi(argv[3]),y=std::stoi(argv[4]),nt=std::stoi(argv[5]);
-    if (w<1 || w>16 || h<1 || h>64 || nt<1 || nt>32 || std::abs(long(x))>1000 || std::abs(long(y))>1000) return 2;
+    int w=std::stoi(argv[1]),h=std::stoi(argv[2]),nt=std::stoi(argv[5]);
+    mpz_class x,y;
+    if (mpz_set_str(x.get_mpz_t(),argv[3],10) || mpz_set_str(y.get_mpz_t(),argv[4],10)) return 2;
+    if (w<1 || w>16 || h<1 || h>64 || nt<1 || nt>32) return 2;
     Basis b(w);
     const int nodes=w*h,edges=2*w*h-w-h;
-    unsigned bound=std::max({1L,std::abs(long(x)-1),std::abs(long(y)-1)});
+    mpz_class bound=std::max({mpz_class(1),mpz_class(abs(x-1)),mpz_class(abs(y-1))});
+    mpz_class top=bound-1;
+    size_t factor_bits=top==0 ? 0 : mpz_sizeinbase(top.get_mpz_t(),2);
     // Each grid edge set is the union of two forests, so |A|<=2 rank(A).
     // Thus closed components plus nullity never exceed the number of sites.
-    int bits=edges+nodes*std::bit_width(bound-1)+2;
-    int limbs=(bits+63)/64;
+    if (factor_bits>(std::numeric_limits<size_t>::max()-edges-65)/nodes) return 2;
+    size_t bits=edges+nodes*factor_bits+2;
+    size_t limbs=(bits+63)/64;
+    if (limbs>std::vector<Limb>().max_size()/b.words.size() ||
+        limbs>size_t(std::numeric_limits<mp_size_t>::max())) return 2;
+    const PointFactor xfactor(x),yfactor(y);
     const size_t size=b.words.size();
     std::vector<Limb> a(size*limbs),c(size*limbs);
     // The all-singleton partition is the lexicographically smallest word.
     a[0]=1;
-    auto transform=[&](const std::vector<Id>& inv,bool apply,int factor) {
+    auto transform=[&](const std::vector<Id>& inv,const PointFactor* factor) {
         auto chunk=[&](size_t first,size_t last) {
             for (size_t i=first;i<last;i++) {
                 Id s=inv[i];auto dst=&c[i*limbs];auto src=&a[size_t(s)*limbs];
-                if (apply && s+1<b.offset.size()) {
-                    mpn_mul_1(dst,src,limbs,std::abs(long(factor)));
-                    if (factor<0) mpn_neg(dst,dst,limbs);
+                if (factor && s+1<b.offset.size()) {
+                    factor->multiply(dst,src,limbs);
                     for (Id j=b.offset[s];j<b.offset[s+1];j++)
                         mpn_add_n(dst,dst,&a[size_t(b.parents[j])*limbs],limbs);
                 } else std::copy_n(src,limbs,dst);
@@ -188,11 +212,11 @@ int main(int argc,char** argv) {
         a.swap(c);
     };
     for (int i=0;i<h;i++) {
-        if (i) for (int j=0;j<w;j++) transform(b.back2,true,x);
+        if (i) for (int j=0;j<w;j++) transform(b.back2,&xfactor);
         if (w>1) {
-            transform(b.back,false,0);
-            for(int j=1;j<w;j++) transform(b.back2,true,y);
-            transform(b.back,false,0);
+            transform(b.back,nullptr);
+            for(int j=1;j<w;j++) transform(b.back2,&yfactor);
+            transform(b.back,nullptr);
         }
         std::cerr<<w<<"x"<<h<<" point "<<x<<","<<y<<" row "<<i+1<<"/"<<h<<"\n";
     }

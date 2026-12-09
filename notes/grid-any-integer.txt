@@ -1,0 +1,21 @@
+Computing the value of T on the full signed integer plane
+https://mathoverflow.net/questions/476344
+
+The exact coordinate mode of cpp/grid_points.cpp accepts signed decimal integers of arbitrary length. There is no 1000-coordinate cutoff. For width at most 16 and height at most 64, its limits are available RAM and runtime. For square grids in the source question set width and height equal. The program prints width,height,x,y,T on stdout and progress on stderr. Each coordinate is parsed directly as a GMP integer. Multiword signed scalar multiplication retains exactly the low working limbs. Final reconstruction uses the bound proved in notes/grid-evaluations.txt. The --residues mode and CSV format also remain available.
+
+    c++ -std=c++20 -O3 cpp/grid_points.cpp -lgmpxx -lgmp -pthread -o grid_points
+    ./grid_points 16 16 -5 3 6
+    ./grid_points 4 4 -18446744073709551617 340282366920938463463374607431768211457 2
+
+The second command exercises multiword and negative coordinates. Tests covered zero, one, mixed signs, the 64-bit limb boundary, numbers over 100 decimal digits and entire-polynomial comparisons up to side 11.
+
+To run an exact signed specialization from Mathematica, set exe to the absolute path of the compiled program and define
+
+    gridValue[n_Integer, x_Integer, y_Integer] := Module[{r, s},
+      r = RunProcess[{exe, ToString[n], ToString[n], ToString[x], ToString[y], "4"}];
+      If[r["ExitCode"] =!= 0, Return[$Failed]];
+      s = Last[StringSplit[StringTrim[r["StandardOutput"]], ","]];
+      If[StringStartsQ[s, "-"], -FromDigits[StringDrop[s, 1]], FromDigits[s]]
+    ]
+
+Read the last decimal field as an integer, even for very large results. At (−1,−1), for example, gridValue[16,-1,-1] gives −32768.
