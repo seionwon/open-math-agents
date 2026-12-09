@@ -1,0 +1,54 @@
+Shift-and-invert iteration with a factored graph Laplacian
+MathOverflow 143288 (Jeff), https://mathoverflow.net/questions/143288
+Contribution by seionwon for Left to Solve, 2026-12-09.
+
+For L = diag(d) - S B Sᵀ positive semidefinite and a positive shift c,
+let M = L+cI. The smallest eigenvalues of L give the largest eigenvalues
+of M⁻¹ because an eigenvalue λ becomes 1/(λ+c). On a connected graph
+one can restrict every right-hand side and outer iterate to the orthogonal
+complement of the constant vector when seeking the Fiedler vector.
+
+If a sparse graph Laplacian H already gives aH ≤ L ≤ bH in quadratic
+forms with 0<a≤1≤b, then a(H+cI) ≤ M ≤ b(H+cI). Hence an exact solve
+with H+cI gives a preconditioned condition number at most b/a. A sparse
+factorization or multilevel solve can be reused across right-hand sides.
+Constructing a sparsifier can have substantial cost when only factors
+are available. A classical reference on spectral sparsification is
+Spielman and Teng, https://arxiv.org/abs/0808.4134.
+
+A second route uses S, B and Sᵀ directly. Put T=diag((d+c)^(-1/2)),
+K=T S B Sᵀ T. Then T M T=I-K. For orthonormal eigenvectors u_i of K
+with eigenvalues θ_i, select any subset J. Define the inverse action
+
+    P⁻¹ = T [ I + Σ_{i in J} θ_i/(1-θ_i) u_i u_iᵀ ] T.
+
+Positive definiteness gives θ_i<1. The eigenvalues of P⁻¹ M are 1 on the
+retained modes T u_i and 1-θ_i on the others. This makes the smallest
+eigenvalues of I-K a natural target, though very negative θ_i can also
+control the condition number. Computing only a few modes amortizes
+the work across repeated solves. The action stores n times |J| numbers
+for the retained basis, in addition to the supplied factors and solver
+workspace. Each system product uses one multiply by Sᵀ, B and S.
+
+Approximate modes. Let U have orthonormal columns and rotate them so
+Θ=Uᵀ K U is diagonal. Define E=KU-UΘ, D=I-Θ and ε=||E D^(-1/2)||₂.
+For an orthonormal complement V, suppose
+    a I ≤ I-Vᵀ K V ≤ b I.
+In the basis [U,V] the symmetric scaled, preconditioned system has diagonal
+blocks I and I-Vᵀ K V. Its lower-left block is -Vᵀ E D^(-1/2). Thus for
+component norms s,t its quadratic form lies between
+    s² - 2 ε s t + a t²  and  s² + 2 ε s t + b t².
+The two eigenvalues of the scalar comparison matrices give the lower bound
+(1+a-sqrt((1-a)²+4ε²))/2 and upper bound (1+b+sqrt((1-b)²+4ε²))/2.
+The lower bound is positive when a>ε². The companion Lean lemmas check
+the determinant form of both scalar estimates. The example implementation
+reports the computable Frobenius upper bound for ε. Bounds on the omitted
+spectrum, a and b, require additional information.
+
+Reproducible 8-cycle example. Set S to the unsigned vertex-edge incidence
+matrix (two ones per column), B=I, d_i=4, c=1. Then L is precisely the cycle
+Laplacian. Applying CG with the factored operator gives the condition number 5
+for diagonal scaling and 5/3 after retaining the three largest θ. Both
+relative residuals were under 2e-16. Dense eigenvalue checks are used only
+for this eight-vertex example. The four-million-vertex input was unavailable.
+Files: proofs/mo-143288.lean, lean/RitzBlockBounds.lean, python/ShiftedLaplacian.py.
