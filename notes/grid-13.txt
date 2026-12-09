@@ -1,0 +1,19 @@
+Full Tutte polynomial of the open 13 by 13 square grid
+seionwon, December 2026. https://mathoverflow.net/questions/476344
+
+grid-tutte-13.csv gives each ordinary nonzero coefficient of T(x,y). There are 11,686 monomials. The x-degree is 168, the y-degree is 144 and the graph has 169 vertices and 312 edges. These are exact nonnegative integers in decimal. An entry i,j,c represents c*x^i*y^j.
+
+OpenGridTutte.wl in the same directory supplies the expanded ordinary polynomials of all 13 open square grids with n=1 through n=13. Load the downloaded file in Mathematica and evaluate, for example,
+
+    Get["/path/to/OpenGridTutte.wl"]
+    OpenGridPolynomial[13, x, y]
+    OpenGridPolynomial[13, -5, 7]
+
+The package is self-contained. Its writer round-trips every monomial against the source coefficient table, including the isolated-vertex polynomial 1. For sides through 16 there is also an arbitrary signed integer GMP evaluator, documented in grid-any-integer.txt.
+
+Reconstruction uses cpp/grid_frontier.cpp and python/grid_coefficients.py, as described in grid-tables.txt. Execute the following in a shell with brace expansion:
+
+    for j in {1..13}; do ./grid_frontier 13 13 12 "$j" 368 7 "grid-13-$j.hex"; done
+    python3 grid_coefficients.py 13 12 368 tutte-13.csv grid-13-{1..13}.hex
+
+Thirteen evaluations of y^12 folded at the integers 1 through 13 recover all 145 nullity degrees. The binomial total at each of the 313 edge counts, the independent integer Laplacian cofactor, T(2,2), T(-1,-1), six independent Ising evaluations, all 80 Newton nodes modulo 2^32, six more signed congruence values and 25 independently transferred ordinary integer points were checked. This extends the project directory's previously available expanded coefficients through n=12. An expanded coefficient table for n=14,15,16 is outside these data.
