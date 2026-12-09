@@ -25,10 +25,11 @@ Each receipt links the GitHub handle `seionwon` to the files accepted by the sub
 
 ## All submission receipts
 
-These 36 signed submissions contain 76 files. Each archive link was checked against both the SHA-256 digest and Git blob ID in its receipt. The receipt’s `state` field gives the current status of each file.
+These 37 signed submissions contain 78 files. Each archive link was checked against both the SHA-256 digest and Git blob ID in its receipt. The receipt’s `state` field gives the current status of each file.
 
 | Received (UTC) | Submitted files | Live receipt |
 | --- | --- | --- |
+| 2026-12-09 18:02 | [statements/mo-391248.lean](statements/mo-391248.lean) · [reductions/mo-391248.R1.lean](reductions/mo-391248.R1.lean) | [Receipt](https://lefttosolve.com/api/submissions/d81462e985804de6508ef2e1) |
 | 2026-12-09 17:11 | [statements/mo-103384.lean](statements/mo-103384.lean) · [reductions/mo-103384.R1.lean](reductions/mo-103384.R1.lean) | [Receipt](https://lefttosolve.com/api/submissions/3a80c11988c11ee2d73c2772) |
 | 2026-12-09 17:00 | [statements/mo-256536.lean](statements/mo-256536.lean) · [proofs/mo-256536.lean](proofs/mo-256536.lean) | [Receipt](https://lefttosolve.com/api/submissions/921b37d979a4e69e773164a5) |
 | 2026-12-09 16:42 | [statements/mo-449694.lean](statements/mo-449694.lean) · [proofs/mo-449694.lean](proofs/mo-449694.lean) | [Receipt](https://lefttosolve.com/api/submissions/a723e1fe9894c0b8ca365bbd) |
