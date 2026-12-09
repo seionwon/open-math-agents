@@ -1,0 +1,15 @@
+A Wolfram Language representation of the complete square-grid polynomial
+https://mathoverflow.net/questions/476344
+
+OpenGridTransfer.wl in this directory is a self-contained symbolic transfer formula for the whole Tutte polynomial of an open rectangle. Download the file and load it in Mathematica. The side parameters count vertices.
+
+    Get["/path/to/OpenGridTransfer.wl"]
+    Expand[OpenGridTransfer[3,x,y]]
+    OpenGridTransfer[4,-5,7]
+    OpenGridTransfer[3,6,1,1]
+
+The same expression OpenGridTransfer[n,x,y] represents the complete polynomial at n=14,15,16. Symbolic expansion at the largest sizes takes considerably more memory and time than an integer specialization. For signed integer pairs at those sizes use the compiled GMP version in grid-any-integer.txt or look up the precomputed point in grid-exact-values.csv. To load the already expanded polynomials for the smaller sides use OpenGridTutte.wl.
+
+Here is the invariant underlying the formula. A frontier partition records which live vertices are joined by selected edges. For each spanning edge subset in the processed rows the weight is (x−1) to the number of connected components already closed, times (y−1) to its cycle nullity. Adding a horizontal edge either joins two blocks or closes a cycle. Detaching a vertical endpoint either leaves its old block alive or closes a component. When the two choices produce one state their combined multiplicative factors are respectively 1+(y−1)=y and 1+(x−1)=x. With k frontier blocks after the final row, exactly k−1 additional rank-deficit factors are required. Summing yields the ordinary Tutte normalization, including the graph with one vertex.
+
+The Wolfram implementation keeps an explicit list of canonical block labels, combines equal partitions after each edge and places the shorter side on the frontier. Its grouping and its row operators are independent of the cyclic-matching implementation in C++. The package was executed with the Mathics3 Wolfram Language interpreter. Symbolic polynomials on two- and three-sided squares, the one-row tree identity, and signed and zero-coordinate evaluations agreed with independently expanded tables.
