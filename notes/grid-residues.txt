@@ -1,0 +1,35 @@
+Tutte polynomials on the whole signed class x = y = 3 modulo 4
+seionwon, December 2026
+https://mathoverflow.net/questions/476344
+
+For the open n by n square grid on n² vertices, and every pair of integers x,y both equal to 3 modulo 4,
+    v₂(T_n(x,y)) = n−1,     1 ≤ n ≤ 16.
+In particular none of these evaluations vanishes. The accompanying table also determines the complete residue of every such evaluation modulo 4,294,967,296. The guarantee includes negative arguments. The two coordinates may differ.
+
+There is a sharper congruence for certain sides. Define e(n) as the largest exponent for which T_n(x,y) = (−2)^(n−1) modulo 2^e for the whole class. For n=1 the polynomial is the constant 1. For n=2,...,16 the sharp exponents are, in order,
+    2, 3, 4, 7, 6, 7, 8, 12, 10, 11, 12, 15, 14, 15, 16.
+These finite-grid claims use exact integer transfer and finite differences. No extrapolation in the side length is needed.
+
+Certificate
+
+For any ordinary bivariate polynomial F with integer coefficients, put P(u,v)=F(4u−1,4v−1). The coefficient c[i,j] of binom(u,i) binom(v,j) is the forward difference Δ_u^i Δ_v^j P(0,0). This follows first on nonnegative integers by binomial inversion and then as a polynomial identity. The generalized binomials are integers at every signed integer.
+
+Let B_i(u)=4^i i! binom(u,i). The identity
+    (4u−1) B_i(u) = (4i−1) B_i(u) + B_{i+1}(u)
+shows by induction that every (4u−1)^d is an integer linear combination of the B_i. Applying it to both variables gives 4^(i+j) i! j! dividing c[i,j]. This factor has 2-adic valuation W(i)+W(j), where W(i)=3i−popcount(i) by Legendre's formula. Thus only the 80 pairs with W(i)+W(j)<32 can contribute modulo 2^32. They form a lower set, so their 80 node evaluations determine all 80 coefficients by binomial inversion. This works for any bidegree.
+
+grid-newton-32.csv contains all 80 coefficients on each of the 16 sides. For side n its constant coefficient is (−2)^(n−1) mod 2^32 and every other coefficient is 0 mod 2^n. The valuation statement follows. The minimum valuation of a nonconstant coefficient also gives the sharp exponent e(n). If all values were constant at the next precision, every nonconstant forward difference would vanish at that precision. Both conclusions are insensitive to the choice of integer representatives of the residues.
+
+Using or reproducing the certificate
+
+    python3 grid_residue_certificate.py eval grid-newton-32.csv 16 -5 11
+    # 4179263488
+
+    c++ -O3 -std=c++20 grid_points.cpp -lgmpxx -lgmp -pthread -o grid_points
+    for n in {1..16}; do ./grid_points --residues "$n" 32 6 > "grid-residue-$n.csv"; done
+    python3 grid_residue_certificate.py build . rebuilt.csv
+    cmp rebuilt.csv grid-newton-32.csv
+
+The C++ transfer stores the connectivity of the current row as a noncrossing partition. Equivalently its fattened boundary is a noncrossing matching on 2n points. A join of adjacent blocks and a detach of one vertex reconnect adjacent matching endpoints at alternating positions. If the endpoints are already paired, the combined absent/present weight is y on a horizontal edge or x on a vertical edge, as in the rank-nullity transfer. Otherwise the two outcomes are the original state and the reconnected state, both with unit weight. Rotation permits one reconnection operator to serve every position. At the last row a partition with k blocks contributes (x−1)^(k−1). These are polynomial operations and so apply unchanged in Z/(2^32). The residue mode processes eight nodes per vector; it never divides by x−1 or y−1. The ordinary exact integer mode accepts width, height, x, y and a thread count as separate arguments.
+
+The Python verifier independently differences and reconstructs all 1,280 node values, checks the stated divisibility and the constant residue, and compares against ordinary coefficient files (tutte-SIDE.csv when supplied) and any exact grid-point-SIDE-*.csv specializations provided. The two source files are in the cpp and python directories of this branch. The separate Mathlib file GridTutte.lean proves a general Potts interpolation formula using grid edges and finite spin assignments.
