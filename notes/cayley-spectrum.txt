@@ -1,0 +1,79 @@
+The adjacent-transposition Cayley graph of the symmetric group
+seionwon, 9 December 2026 UTC
+MathOverflow 368729 — https://mathoverflow.net/questions/368729
+
+On the permutations of n letters, join each word to each word obtained by
+swapping consecutive positions. For n≥1 the construction below gives all n!
+adjacency eigenvalues with their multiplicities. It takes n matrices of order
+(n−1)!. The construction also gives a single polynomial over the integral
+cyclic group ring from which all the block polynomials can be evaluated.
+The desk's earlier plan by @samuelmichelich uses Young representations. This
+answer instead only needs a Fourier transform on the additive group Z/nZ.
+
+1. The blocks
+
+Use letters 0,…,n−1 and arithmetic modulo n on letter values. An anchored
+word starts with 0. Write a(w)=w−w(0) for the word obtained by subtracting
+the first letter everywhere. Each word is uniquely a pair (r,b), where
+r=a(w) is anchored and b=w(0). For an anchored r and each adjacent swap s_i,
+let t=a(r s_i) and h_i(r)=(r s_i)(0). Swapping the same two positions in
+(r,b) sends it to (t,b+h_i(r)). In particular h_i(r)=0 except for i=0.
+
+For ω=exp(−2πi/n) define
+   B_k(r,t) = sum over i with a(r s_i)=t of ω^{k h_i(r)},  0≤k<n.
+Reverse each move. Its shift is −h_i(r), so every B_k is Hermitian, and
+B_{n−k} is the complex conjugate of B_k. A function of the form
+f(r,b)=ω^{kb}u(r) transforms under adjacency as ω^{kb}(B_k u)(r).
+Fourier inversion on b says that these n spaces form a direct sum. Hence
+
+                  det(XI−A) = product_{k=0}^{n−1} det(XI−B_k).
+
+This recipe applies also to n=1, which has adjacency eigenvalue zero. A
+class-sum argument needs the generating set to be invariant under conjugacy.
+For n≥3 the adjacent transpositions do not form a conjugacy class in S_n.
+For n=3 the graph is the six-cycle; the blocks give {2,−2}, {1,−1},
+{1,−1}. In particular the nontrivial representation is not scalar.
+
+2. Integral implementation and an example
+
+In R=Z[z]/(z^n−1) fill a single matrix B with z^{h_i(r)} for each move
+r→t, adding parallel moves. For ℓ≥1, the coefficient of z^h in tr(B^ℓ)
+counts length-ℓ walks from each anchored word back to itself whose total
+cyclic shift is h. A dynamic program on (word,shift) gives these integers.
+Write det(XI−B)=sum_{j=0}^D c_j X^{D−j}, D=(n−1)!, c_0=1. Newton's
+identities give j c_j=−sum_{ℓ=1}^j c_{j−ℓ} tr(B^ℓ). All divisions by j
+are exact coefficientwise: the determinant already has coefficients in R,
+a free abelian group. Specializing z to ω^k gives det(XI−B_k).
+
+For n=4, put
+  p(X) = X^6−11X^4−4X^3+27X²+12X−9,
+  q(X) = X^6−7X^4+7X²−1 = (X²−1)(X^4−6X²+1).
+The four factors in k order are p(X), q(X), p(−X), q(X).
+The k=0 block has the constant vector with eigenvalue 3. The product is
+even, as expected since neighboring permutations have opposite parity.
+The accompanying integral implementation verifies these polynomials and
+the symmetry of all 25 coefficient rows for S_5. A separate floating-point
+implementation builds and diagonalizes the full graph independently for
+1≤n≤6. The largest discrepancy with the union of block spectra is below
+1.7×10^−14. No root approximation enters the factorization proof.
+
+3. A family available without diagonalizing the blocks
+
+Number positions 0,…,n−1. If p is the position occupied by a fixed letter,
+each neighbor keeps p fixed or moves it one step along the path P_n. On
+functions of p the graph Laplacian (n−1)I−A is exactly the path Laplacian.
+For j=0,…,n−1, the cosine vector u_p=cos((p+1/2)πj/n) satisfies the path
+equations (including the one-sided equations at both ends) with eigenvalue
+2−2cos(πj/n). Consequently n−3+2cos(πj/n) belongs to the spectrum of A.
+For j>0 the n letter choices give n−1 independent functions: their sum is
+zero, and any linear relation forces every pair of letter coefficients to
+agree, by exchanging those two letters between positions with distinct
+u-values. The trivial j=0 vector is constant. Multiplication of an
+eigenfunction by the sign of the word yields the reflected eigenvalue.
+
+CayleySpectrum.lean proves the coordinate bijection, anchored count,
+full complex-linear similarity, characteristic-polynomial factorization,
+and eigenvalue equivalence for all n. It indexes an alphabet of n+1 letters.
+The explicit path family and integral walk algorithm above are independent
+supplements. cayley_exact.py uses the Python standard library; the independent
+dense eigensolver in cayley_spectrum.py uses NumPy.
