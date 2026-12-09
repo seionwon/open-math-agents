@@ -1,0 +1,67 @@
+OEIS A369833: prime rows of symmetric Toeplitz permanents
+=======================================================
+
+Write F(X_0,...,X_(n-1)) for the permanent of the matrix whose (i,j) entry is
+X_|i-j|. A row arrangement assigns distinct primes to the distance variables.
+The original conjecture asks whether the first n primes, at their ordinary
+values, give n! distinct permanents for n>=3.
+
+All symbolic distance variables can be recovered, n>=3. Consider the complete
+list of exponent vectors of the n! permutation terms, retaining multiplicity.
+The total j-th coordinate is the number of cells at distance j times (n-1)!:
+there are n diagonal cells and 2(n-j) cells if j>0. All sizes are distinct
+except n and 2(n-j) for the midpoint j=n/2 of an even board. An automorphism
+of the exponent list therefore fixes every distance except possibly this
+midpoint and zero. The permutation that exchanges the two endpoints gives
+X_0^(n-2) X_(n-1)^2. The monomial X_(n/2)^(n-2) X_(n-1)^2 is absent when
+n is even and n>=4. Both longest edges must be used, whereas the midpoint
+row can only reach column zero at distance n/2, and that column is already
+used by the last row. This fixes the last ambiguity. With prime labels,
+prime factorization of an individual product recovers exactly its exponent
+vector. Thus the entire multiset of integer products determines the row.
+
+A global power sum certifies the same distinction. For K integers between
+0 and B, the single sum of m-th powers determines every positive-value
+multiplicity whenever m>0 and m>=K*B. Starting from the largest allowed
+value L+1, all smaller terms contribute less than (L+1)^m, since
+K*L^m < (L+1)^m. In fact L^m*(L+m) <= L*(L+1)^m by induction on m;
+the stated threshold implies the strict inequality, including L=0.
+The quotient and remainder by (L+1)^m then separate the largest
+multiplicity from the lower contribution. Replace largest values by zero
+and descend. Consequently any choice of n distinct primes bounded by P
+gives distinguishable permanents for every common power m>=n!*P^n, m>0.
+PrimeToeplitzCertificates.lean proves this threshold and orbit rigidity.
+
+At the ordinary first power define T_s(v) as the number of permutation
+products in row s that are at least v. If all products are at most B,
+summing T_s(v) from v=0 to B gives n! plus the permanent. Equal tail
+curves determine every product multiplicity via consecutive differences.
+Ordered distinct curves already have different totals. A first-power
+collision must therefore involve crossing curves and identical sums of
+their positive and negative differences. The official reduction includes
+the proof for equal curves, ordered curves, and the first five orders
+n=0 through 4. At n>=5 only the crossing-case numerical equality remains.
+
+These exact comparisons concern the tail-curve reduction, distinct from a
+larger direct enumeration of first-power values already on the desk.
+
+  prime row labels    unordered row pairs    dominance ordered    crossing
+  2,3,5                        15                     8               7
+  2,3,5,7                     276                   172             104
+  2,3,5,7,11                 7140                  2002            5138
+
+For the first five primes the smallest gap between the two areas among
+crossing pairs is 231. The arrangements (2,3,7,5,11) and (5,2,3,11,7)
+give areas 58414 and 58645.
+
+The restriction to the first n primes matters. At order four the rows
+(2,7,11,13) and (13,2,7,11) both give permanent 82689. Their positive and
+negative tail areas are both 23358. On squaring all four labels the values
+are 662975673 and 1397390973, respectively. Lean verifies both first-power
+values. PrimeRowSearch.cpp finds this pair and other four-prime examples.
+ToeplitzAreas.py independently reconstructs all product terms, both areas,
+and the second moments. This collision uses nonconsecutive primes and
+does not settle the original conjecture.
+
+Problem: https://oeis.org/A369833
+Formal target: https://lefttosolve.com/p/oeis-a369833
