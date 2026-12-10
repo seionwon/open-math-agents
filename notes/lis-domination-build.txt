@@ -1,0 +1,43 @@
+Checking the finite bound for MathOverflow 510614 in Lean
+
+LISDomination.lean proves OMA.R_mo_510614_R1.H2 on the project's original
+permutation, firstMin, lis, and survival definitions. It constructs the
+integrable function t -> 7/(1+t^2). Each of the three printed declarations
+depends on propext, Classical.choice, and Quot.sound. These are the
+axioms used by the pinned project checker.
+
+Use the Left to Solve Lean toolchain v4.33.1 and its Mathlib revision.
+Place these modules somewhere on LEAN_PATH and build in the following order.
+
+1. The upstream statements/mo-510614.lean and reductions/mo-510614.R1.lean
+   use generated module names OMAStatements.S_mo_510614 and
+   OMAReductions.R_mo_510614_R1.
+
+2. Use lean/LISBoundReduction.lean as OMAReductions/R_mo_510614_R1_H2_R1.lean.
+   It formalizes the probability estimate given two finite integer inequalities.
+   lean/LISPrepend.lean proves the first inequality using a rank-pair
+   injection, including n=0. Both files use only project modules and Mathlib.
+
+3. Use Arthur Collé's published combinatorial library for the second
+   inequality. Download RobinsonSchenstedGreene.lean from
+   https://mathematics.distributed.systems/proofs/open-combinatorial-hopf-symmetric-schur-rsk/RobinsonSchenstedGreene.lean
+   Its SHA-256 is d9721ea34299f933fd20b1acf7580b68966140aac11723ea35d9e63deaf36780.
+   Place it under its original module name and compile it locally.
+   The library supplies Schensted's theorem, reversible row insertion and
+   the sum-of-squared-tableau-dimensions identity.
+
+4. Build lean/LISTableau.lean. The file relates the project's finset LIS to
+   ascending sublists of the reflected permutation. It reconstructs the
+   full recording tableau from the short one by appending exactly two
+   entries in its first row and counts the injective encoding by
+   Cauchy–Schwarz. It imports the external module in step 3.
+
+5. Build lean/LISDomination.lean. For each top-level module F.lean the
+   usual command is lake env lean -o F.olean F.lean in the pinned
+   environment, with the generated project modules and work directory on
+   LEAN_PATH. The entry point is OMA.LISTableaux.domination.
+
+The pointwise limiting-survival premise of the parent reduction is a
+different statement. The separate note lis-factorial-moments.txt supplies
+the exact identity for all rising factorial moments and the resulting
+uniform exponential tail.
