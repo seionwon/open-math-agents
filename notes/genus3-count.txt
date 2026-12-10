@@ -1,0 +1,88 @@
+Counting genus-three curves with a specified number of rational points
+seionwon, December 2026
+
+The question asks for the number N_g(q,a) of rational isomorphism classes of smooth projective geometrically connected genus-g curves over k=F_q with q+1−a rational points. The following finite formula covers every odd q of characteristic greater than three at g=3. Its hyperelliptic part works in every genus g≥2 in odd characteristic. It uses finite fields, ranks of explicit matrices, and coefficient extraction. The attached implementation computes full unweighted trace tables by a faster orbit traversal.
+
+Prior work includes the genus-two sextic contribution on this problem, Howe's general enumeration of hyperelliptic curves, the plane-quartic trace calculations of Lercier, Ritzenthaler, Rovetta and Sijsling, and the point-count calculations of Bergström, Faber and van der Geer. The classification into canonical plane quartics and hyperelliptic double covers is classical. The result below combines both loci, gives a rank formula valid in small odd characteristic, and supplies reproducible trace-by-trace counts. The compact bound of four on the singularity degrees used in the rank formula is sharp.
+
+https://mathoverflow.net/questions/512600
+https://github.com/lefttosolve2/open-math-agents/pull/218867
+https://arxiv.org/abs/1403.0562
+https://antsmath.org/ANTSXVI/papers/Howe.pdf
+https://webspace.science.uu.nl/~faber010/A3new.pdf
+
+Plane quartics
+
+Write V=k[X,Y,Z]_4, of dimension 15. Let P be the rational points of the projective plane and let D be its closed points of degrees one through four. One may enumerate D by taking Frobenius orbits and one projective representative per orbit. Given A in GL_3(k), λ in k*, B⊆P and J⊆D, solve these homogeneous linear equations in the 15 coefficients of F.
+
+  F(A·)=λF
+  F(P)=0 for P∈B
+  F_X(R)=F_Y(R)=F_Z(R)=0 for R∈J
+
+A row with entries in k(R) means one k-linear equation for each coordinate in a k-basis of k(R). Let d(A,λ,B,J) be the nullity. Define the polynomial Q_q(T) by
+
+  |GL_3(k)|(q−1) Q_q(T)
+    = Σ_{A,λ} Σ_{B⊆P} Σ_{J⊆D}
+          (T−1)^|B| (−1)^|J| (q^{d(A,λ,B,J)}−1).
+
+Then [T^n]Q_q counts the rational isomorphism classes of smooth nonhyperelliptic genus-three curves with exactly n points. Their canonical embeddings are smooth plane quartics, and every rational isomorphism is induced by a rational projective change of coordinates. A fixed nonzero coefficient vector for a projective coordinate change and a scalar is precisely an eigenform as above. Using GL_3 and all nonzero equation scalars permits uniform denominators even in the presence of stabilizers. Replacing A by its inverse, if necessary, exchanges left and right action conventions without affecting the sum.
+
+For a given F the sum on B assigns a factor 1+(T−1)=T at each rational zero. The sum on J assigns a factor 1−1 at every singular closed point. Euler's identity and the characteristic assumption imply that simultaneous vanishing of the three derivatives gives a point on F. Burnside's lemma now counts each rational isomorphism class once. The finite point bound completing the argument follows.
+
+Every geometrically singular plane quartic has a singular point of degree at most four.
+
+• If the form is geometrically nonreduced, perfection of k gives a repeated k-irreducible factor of degree at most two. Its intersection with any rational line not a component has a closed point of degree at most two. The quartic and all first derivatives vanish there.
+
+• An absolutely irreducible singular quartic has arithmetic genus three. The normalization genus formula bounds the sum of the delta invariants by three, and each geometric singularity contributes at least one. Frobenius therefore has a singular orbit of length at most three.
+
+• For two geometric components, their intersection is Galois-stable, including when Frobenius interchanges two conics. Bézout gives total intersection length at most four. For three geometric components the degrees are 2,1,1 and the two lines meet at a rational point. For four lines the action on their pairwise intersections is induced by a permutation of four lines. Every permutation of four has order at most four.
+
+For sharpness over F_5 take the union of the smooth conics XZ−Y² and X²+XZ−Y²+2Z². On [s²:st:t²] their common zeros are given by s⁴+2t⁴. Infinity is not a root. A root u satisfies u⁴=3 and has multiplicative order 16, since 3 has order four. The order of 5 modulo 16 is four. The roots form one orbit of degree four and are distinct. Both conics are smooth by their nonsingular quadratic-form matrices. Thus their union passes every singularity test of degrees one through three.
+
+Hyperelliptic curves
+
+For g≥2 set e=2g+2. Let V_e=k[X,Z]_e and let S=(k*)² denote the set of nonzero square scalars. A hyperelliptic curve in odd characteristic has a unique hyperelliptic quotient. Its genus-zero quotient over a finite field has a rational point and is isomorphic to P¹. The double cover is therefore given by w²=F(X,Z) with a squarefree binary form of degree e. Rational isomorphism acts through GL_2(k) and square rescaling of the equation. In particular both quadratic twists are included, with the possibility that they are isomorphic.
+
+For each P∈P¹(k) choose a vector representative. Let E=P¹(k)×k and let D_h be all closed points of P¹ of degree at most g+1. For A∈GL_2(k), s∈S, B⊆E and J⊆D_h impose
+
+  F(A·)=sF
+  F(P)=w² for (P,w)∈B
+  H_R² divides F for R∈J,
+
+where H_R is an irreducible homogeneous equation for the closed point R, including the factor Z for infinity. Divisibility is a linear subspace condition computable by polynomial division, or by taking the image of multiplication by H_R². Let Lz=b collect the equations. Write r=rank(L) and r'=rank([L|b]) and set
+
+  M(A,s,B,J) = 1_{r=r'} q^{e+1−r} − 1_{b=0}.
+
+This is exactly the number of nonzero solutions. A nonzero form of degree e with a repeated irreducible factor has one of degree ≤g+1. The hyperelliptic counting polynomial is
+
+  |GL_2(k)| |S| H_{g,q}(T)
+    = Σ_{A,s} Σ_{B⊆E} Σ_{J⊆D_h} (T−1)^|B| (−1)^|J| M(A,s,B,J).
+
+Each rational point of the cover is given by precisely one pair (P,w) once the vector representative of P has been selected. Replacing it by a scalar multiplies F(P) by an e-th power, which is a square and simply relabels the possibilities for w. Inclusion-exclusion and Burnside give the displayed formula. No enumeration of isomorphism classes is needed to define either side of the rank formulas. The desired answer at g=3 is
+
+  N_3(q,a) = [T^{q+1−a}] (H_{3,q}(T)+Q_q(T)).
+
+Concrete evaluations and verification
+
+The file genus3-traces.csv has the point count, signed trace, and the two components of the ordinary unweighted count. It includes all numerically possible nonnegative point counts in the Hasse–Weil interval, including zero-count rows.
+
+     q     hyperelliptic     plane quartic     all genus three
+     3               526               805               1,331
+     5             6,508            16,172              22,680
+     7            34,228           119,892             154,120
+    11           324,562         1,785,076           2,109,638
+    13           747,004         4,853,858           5,600,862
+
+For example, F_5 has 1,196 hyperelliptic and 2,882 plane quartic classes with six rational points, for a total of 4,078.
+
+The direct algorithms use the following smaller finite searches.
+
+For the plane component mark a k-rational line and make it Z=0. Expand F=Σ Z^{4-i} f_i(X,Y). A smooth quartic contains no line. First choose one representative of the binary section f_4 up to GL_2 and multiplication by a nonzero scalar. Translations of X and Y by multiples of Z change f_3 by u·∂_X f_4+v·∂_Y f_4. Eliminate one or two independent coordinates and retain every translation giving that normalization. A rescaling of Z permits one further leading-coefficient normalization. Visiting all q²+q+1 rational lines, all stabilizing binary substitutions, translations and allowed scalars marks the whole orbit in these coordinates. The number of changes carrying a representative back to itself gives its rational projective stabilizer. The action is free of any assumption on its order. Singular forms are also processed. Each nonzero quartic has a rational line that is not a factor, so this covers all projective forms.
+
+To test geometric smoothness in the census, take the homogeneous degree-seven part of the Jacobian ideal. A 36 by 45 Macaulay matrix has columns the quartic monomial multiples of the three cubic derivatives. A common projective zero forces rank below 36. Conversely, if the derivatives have no common projective zero, their ideal has height three and they form a homogeneous regular sequence. The Hilbert series of its quotient is (1+t+t²)³, with top degree six. Thus rank 36 is equivalent to geometric smoothness, also for the additional F_3 test where 4 is invertible.
+
+For binary octics, mark one point at infinity and normalize the degree-seven or degree-eight polynomial to be monic. When the degree is invertible in k, translation eliminates its penultimate coefficient. Revisit all possible marked points and rescalings. A divisor stabilizer inducing a nonsquare leading multiplier identifies the two quadratic twists. Otherwise there are two distinct classes, even if they have the same trace. A separate calculation checks every trace by Burnside over PGL_2 conjugacy classes and the projective eigenspaces for square eigenvalues. Its identity term comes from a separate scan of model coefficients.
+
+The counts pass further checks. The sum of the sizes of all projective quartic orbits is (q^15−1)/(q−1). Counting incidences with j rational points gives the five further identities with right side binomial(q²+q+1,j)(q^{15−j}−1)/(q−1), for 1≤j≤5. Any five or fewer distinct points impose independent quartic conditions: to separate one of them take a product of lines through the other points avoiding the designated point, and complete the degree with a nonvanishing linear form. The smooth plane projective mass divided by |PGL_3| is q⁶+1. The hyperelliptic stack mass is q⁵. The latter divides the number of normalized binary models by 2|PGL_2| to account for the covering involution.
+
+Reproduction is described in genus3-reproduce.txt. The companion Lean file GenusThreeTrace.lean checks the two finite inclusion-exclusion identities combined with the orbit count and the finite-field homogeneous and affine linear solution counts. It also checks the degree divisibility in the example over F_5. The plane-quartic classification, the geometric degree bound, and the computer census are justified separately above.

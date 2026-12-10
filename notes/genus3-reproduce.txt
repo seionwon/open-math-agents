@@ -1,0 +1,19 @@
+Reproduce the genus-three trace tables
+
+Use the cpp and python directories of this branch. The plane program uses the 16-byte integer-vector extension supported by Clang and GCC. Keep assertions enabled to run the exhaustiveness and incidence checks. Each CSV program writes progress or errors to stderr and its table to stdout.
+
+    c++ -O3 -std=c++17 cpp/plane_quartic_orbits.cpp -o planes
+    c++ -O3 -std=c++17 cpp/binary_octic_orbits.cpp -o octics
+    for q in 3 5 7 11 13; do
+        ./planes "$q" > "quartic-$q.csv" || exit 1
+        ./octics "$q" > "octic-$q.csv" || exit 1
+    done
+    python3 python/verify_octic_burnside.py octic-{3,5,7,11,13}.csv
+    python3 python/genus3_tables.py . genus3-traces.csv 3 5 7 11 13
+    cmp genus3-traces.csv notes/genus3-traces.csv
+
+The Lean result imports Mathlib. In the pinned Left to Solve environment run
+
+    lake env lean /path/to/GenusThreeTrace.lean
+
+The source prints the axioms of the orbit-rank formula, the affine solution count and the F_5 extension-degree test. An independent source for earlier plane-quartic trace computations and classification is Lercier, Ritzenthaler, Rovetta and Sijsling. https://arxiv.org/abs/1403.0562
