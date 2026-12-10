@@ -1,0 +1,134 @@
+An exact single-exponential algorithm for disjoint longest subsequences
+MathOverflow 480604. https://mathoverflow.net/questions/480604
+
+Given a permutation of length n, we can determine in O(n log n)
+time and O(n) space whether it contains a disjoint longest increasing
+subsequence and longest decreasing subsequence. Over all permutations
+the number satisfying the condition can instead be computed in
+O(poly(n) 8^n) bit operations and space. This answers the source's
+question asking for a more efficient enumeration. The conjectures on
+eventual strict growth and convergence to 1/2 remain open.
+
+1. A simultaneous crossing criterion.
+
+Cut the permutation diagram after k positions and after c values,
+0<=k,c<=n. In the southwest and northeast quadrants take the longest
+increasing lengths and let I(k,c) be their sum. In the northwest and
+southeast quadrants take the longest decreasing lengths and let D(k,c)
+be their sum. Let I,D be the unrestricted optima. There is a disjoint
+optimal pair if and only if I(k,c)=I and D(k,c)=D for some cut.
+
+Indeed for any disjoint increasing chain A and decreasing chain B,
+choose the smallest k such that every remaining member of B has value
+strictly smaller than every remaining member of A (vacuously at n).
+When k>0 the failure at k-1 produces a member i of A and d of B at or
+after the previous cut with value(i)<value(d). Every earlier A member
+in the prefix through k is no larger than i in position; every earlier
+B member is no larger than d in position. Monotonicity therefore puts
+each prefix A value strictly below every prefix B value. When k=0 the
+prefix is empty. Within A and within B their monotonicity separates
+opposite arms. The defining property of k separates the remaining
+two right arms. Thus all low values (prefix A and suffix B) are
+strictly below all high values (prefix B and suffix A). Take c between
+them, allowing empty arms. The four quadrants contain the four arms.
+Conversely increasing chains in opposite increasing quadrants can
+be concatenated, as can the two decreasing arms; the chains produced
+are disjoint. Applying both directions to maximizers proves the claim.
+The Lean files CrossingSeparation and CrossingRanks prove this exact
+equivalence for the registered definition OMA.S_mo_480604.hasDisjointLongest.
+
+For every fixed position cut k, I=max_c I(k,c) and D=max_c D(k,c).
+For I split an optimal increasing chain at k; all its prefix values
+are smaller than its suffix values, so some value cut separates these
+two arms. Concatenation bounds I(k,c) in the other direction. Reverse
+the value order to get the same assertions for D.
+
+2. Four tails and the single-permutation algorithm.
+
+For an ordered list of distinct labels let U.low contain the minimum
+possible final value at each positive length of an increasing
+subsequence. U.high contains the maximum possible final value at each
+positive length of a decreasing subsequence. Both are sets: successive
+increasing minima strictly increase, and successive decreasing maxima
+strictly decrease. Appending x inserts x in U.low and removes the
+least old value >=x if it exists. In U.high remove instead the greatest
+old value <=x if it exists, then insert x. This is the patience sorting
+invariant: the longest increasing list ending in x extends the longest
+old length with a minimum below x; all other old lengths retain their
+minima. Reflection gives the decreasing rule.
+
+Let U be the pair for the prefix and V the pair for the suffix read
+backwards. At any value cut c use l(U,c)=#(U.low<=c), h(U,c)=#(U.high>c).
+Then I(k,c)=l(U,c)+h(V,c) and D(k,c)=h(U,c)+l(V,c).
+When a low tail x replaces y>x, the l profile gains 1 exactly on
+[x,y), with y=n+1 if no old tail was removed. The h profile has the
+reflected interval update. Collect all these updates from both ends
+using binary search on tails. Sweep k, maintaining I(k,c)+D(k,c) over
+all c by range additions and a segment tree recording the maximum.
+At each k equality of the maximum with I+D is precisely the criterion.
+There are O(n) updates, each taking O(log n) time.
+
+3. Counting all permutations without looping over n! orders.
+
+Use subsets S of the n labels. A state (S,U,V) has two tails of the
+prefix on S and two tails of the reversed suffix on its complement.
+For each x outside S create the edge
+
+    (S,U,append(V',x))  -->  (S union {x},append(U,x),V')
+
+for every U on S and V' on the remaining labels other than x. At S
+empty allow each possible V with empty U once, and at S full require
+V empty. Each permutation gives exactly one path: U is determined
+forward from the empty start and V backward from the empty finish.
+Conversely the edge labels on each complete path are a permutation;
+these two recursions force its profiles. No multiplicity is attached
+to the initial suffix profile, as the backward condition determines it.
+
+Delete a state if some c simultaneously maximizes its two profiles
+I(k,c),D(k,c). This test uses only (U,V) by the fixed-k maximum identity
+in section 1. Dynamic programming in increasing |S| now counts precisely
+the permutations with NO disjoint optimal pair. Subtract from n!.
+An unrestricted run of the same transfer must give exactly n!.
+
+For a subset of k labels at most 4^k pairs of masks can occur.
+For each S both sides together have at most 4^n profiles, and all
+transitions can be generated with at most n*4^n choices for this S
+by enumerating x,U,V'. Generating the profile dictionaries in order
+of cardinality and testing a value cut use at most polynomial overhead.
+There are 2^n subsets. Even the path counters need O(n log n) bits:
+for a fixed state a partial path is determined by its ordered prefix
+and supplied suffix profile. This proves the stated bit bound for
+arbitrary n. It improves on a per-permutation decision test even before
+using any empirical estimate for the number of reachable profiles.
+
+4. Exact checks.
+
+The C++ implementation generates only reachable pairs of tails. For
+k=1,...,11 their counts are 1,2,4,10,26,75,210,613,1761,5089,14627.
+A separate small-permutation brute force enumerates all chain subsets
+and compares the decision on every permutation through n=8. The simple
+sweep counted all 479001600 permutations at n=12. A second implementation
+uses the eight symmetries of the permutation diagram and iterates orders
+with fixed boundary entries. A third algorithm uses the exponential
+two-sided transfer just proved. An independent variation counts only
+prefixes up to the middle: reflect values to identify equivalent used
+subsets and read the second half backwards to pair two prefix counts.
+For odd n sum also over the unused middle label, including its two
+patience updates. With the state-deletion test disabled the transfer
+returns n! in every audited run.
+
+All listed counts, including the empty permutation, are in the companion
+CSV. The simulation rows in that file are separately labelled and give
+no proof of an asymptotic limit. Compile each C++ program with C++20,
+-O3 and thread support; keep lis_crossing_profiles.hpp beside both
+transfer sources. Example commands:
+
+    ./lis_crossing check 8
+    ./lis_crossing exact 12
+    ./lis_crossing_transfer 13 --audit
+    ./lis_crossing_halves 16 6 --audit
+    ./lis_crossing sample 10000 3000 480604
+
+The Lean audit of the separation and rank equivalence reports only
+propext, Classical.choice and Quot.sound. The counting algorithms and
+the complexity proof are supplied as source and written mathematics.
