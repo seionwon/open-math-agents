@@ -1,0 +1,96 @@
+The full 15 by 15 open-grid Tutte polynomial modulo 2^32
+MathOverflow 476344, James Propp's question on square grids
+
+The file grid-15-mod32.csv contains all 21,259 nonzero coefficient
+residues of the ordinary polynomial T(x,y) of P_15 × P_15. Its degree
+in x is 224, its degree in y is 196, and the graph has 420 edges.
+Representatives range from 0 to 4,294,967,295. Missing rows in the
+CSV represent zero residues. Every allowed exponent pair except (0,0)
+actually has a positive residue, so the same file also determines the
+complete support over the integers. For symbolic or numeric Wolfram
+Language calculations, load OpenGridTutteMod3215.wl and use
+OpenGridTutteMod32[15,x,y]. Integer arguments return an integer residue.
+
+The companion grid-15-coefficient-intervals.csv gives attainable lower
+and upper bounds for individual INTEGER coefficients under the known
+residues, support, and exact axis and marginal data. Among the 21,260
+candidate pairs, 442 coefficients are determined exactly, including
+441 positive ones. Of those, 21 are positive off both axes. An additional
+23,065 distinct pairs in the 225 by 197 degree rectangle are forced zero
+by the support bound. Each candidate value belongs to its stated
+interval and to the stated residue class.
+
+Transfer and reconstruction
+
+The noncrossing frontier transfer uses the Catalan Dyck basis, with one
+variable u for extra components and another v for independent cycles.
+Its output is T(1+u,1+v). The recurrence is the same join/detach recurrence
+as in the exact 14 by 14 table. Each 32-bit operation takes place in
+(Z/2^32)[u,v]/(u^225,m(v)), where m is a monic degree-eight polynomial.
+The 25 choices of m are pairwise coprime modulo two. Polynomial extended
+Euclid over F_2 followed by five Newton inverse lifts gives unit
+resultants in Z/2^32. Sequential Chinese remaindering recovers all
+degrees in v, since 25·8>196. The decoder checks every input remainder
+against its interpolation and applies the ordinary binomial translations
+u=x−1,v=y−1. It checks that for each of the 421 edge counts the sum of
+rank/nullity coefficients equals the corresponding binomial coefficient.
+
+For any graph on the grid with rank r, the cycle rank is at most
+r+2−ceil(2 sqrt(r+1)). Indeed, a connected component with m vertices
+spanning a rows and b columns has at most 2m−a−b internal edges, and
+a+b≥ceil(2 sqrt(m)). Distinct connected components can be translated
+without changing their separate edge sets so that consecutive ones
+touch at a single vertex: choose a rightmost vertex of the first and
+a leftmost vertex of the second; make the former its topmost rightmost
+vertex and the latter its bottommost leftmost vertex. Their column
+intervals intersect in just the joining column and their extents there
+meet in the shared vertex. Iterating produces a connected plane grid
+subgraph with r+1 vertices and the same cycle rank. Binomial translation
+only lowers degrees and preserves the resulting downward-closed bound.
+The 16 by 16 implementation can use this support to omit unused quotient
+blocks on a staircase.
+
+Integer lift bounds
+
+Fix the zero-variable coefficients on both axes at their separately
+calculated integer values. For each remaining cell let h_ij≥0 be the
+integer multiple of 2^32 added to its representative. Denote the row
+totals left for h by R_i and the column totals by C_j. They come from
+the exact T(x,1) and T(1,y). The allowed columns in row i form the
+initial segment 1,...,t_i. In the formulas below the zero axes carry
+zero marginal. Define
+  S(k) = sum_{j≤k} C_j − sum_{i:t_i≤k} R_i.
+For cell (i,j), its largest possible h is the minimum of R_i, C_j and
+S(k) for j≤k<t_i. A forced lower bound on h is feasible after subtracting
+it from both its row and column marginals exactly when all the new prefix
+slacks stay nonnegative. This gives the maximum formula.
+
+The minimum possible h is
+  max(0, R_i + sum_{t_l<j} R_l + C_j − sum_{k≤t_i} C_k).
+In the row-to-column network, bound edge (i,j) by a proposed upper
+capacity while leaving every other allowed edge unlimited. Hall cuts
+unaffected by that edge are already feasible. A new cut can include
+row i and only other rows of length <j: including a second row reaching
+j restores the missing column. Its sharpest condition includes all
+those short rows. This yields the displayed lower bound. The integral
+max-flow theorem realizes both extrema, one cell at a time.
+
+Checks and files
+
+Independent checks covered 25 exact signed integer evaluations, 80
+mixed forward differences modulo 2^32, and 844 exact univariate
+coefficients from T(x,0), T(x,1), T(0,y), T(1,y). The complete
+coefficient array for side eight and its integer lift intervals were
+also cross-checked against its exact polynomial at several precisions.
+For comparison, the ordinary exact 14 by 14 table and package are
+in the same archive at commit db2047b4cd.
+
+Build cpp/grid_modular_polynomial.cpp with a C++17 compiler and
+cpp/grid_dyck_basis.hpp. Put the resulting grid_modular_polynomial
+executable next to the Python transfer and decoder scripts, then run
+grid_modular_series.py 15. The files grid_modular_verify.py and
+grid_integer_lifts.py reproduce the checks and the interval CSV from
+the exact marginal files and the signed-point/Newton tables.
+
+Source question
+https://mathoverflow.net/questions/476344
