@@ -1,0 +1,103 @@
+Exact mean waiting times for all binary Hamming balls through dimension 15
+MathOverflow 243757. Contribution by seionwon, 10 December 2026.
+Problem: https://mathoverflow.net/questions/243757
+
+Sample uniform independent vectors from the full ball B of radius k in
+F_2^n, including zero; T is the first draw on which a fixed unit e
+belongs to the span. The 120 fractions in sparse-exact-means-15.csv
+cover all 1<=k<=n<=15. The unique minimizer is k=n for n=1,...,5,
+and k=3 for each n=6,...,15. At n=15 the latter mean is
+14.146695197388102; the exact numerator and denominator have 187 and
+186 decimal digits. A separate rigorous asymptotic argument rules out
+unbounded minimizing radii; the computation here is finite.
+https://github.com/seionwon/open-math-agents/blob/7abe639052/notes/sparse-bounded-minimizers.txt
+
+Subspace inversion. For a subspace U of dimension r write A_U=|B∩U|
+and b=|B|. For each subspace W, the chance that all t rows lie in W is
+(A_W/b)^t. Invert this relation on the subspace lattice to get the
+distribution of the span W itself. Sum over W missing e. For fixed
+U missing e and codimension d=n-r, the coefficient of (A_U/b)^t is
+  C_d = product_{i=1}^{d-1}(1-2^i).
+Indeed in the quotient by U the intermediate spaces must avoid the
+nonzero line of e. The number of j-dimensional possibilities is
+2^j times the Gaussian binomial [d-1 choose j]_2: project off the
+line and then choose one of 2^j graphs. Multiply by the lattice
+Moebius value (-1)^j 2^(j(j-1)/2) and sum by the finite q-binomial
+theorem. Since e belongs to B, A_U<b. Summing the geometric series
+over t gives the exact identity
+  E[T] = b sum_{U : e not in U} C_(n-dim U)/(b-A_U).
+
+Catalog computation. Classify binary linear subspaces up to coordinate
+permutations. Under puncturing at the final coordinate, each child is
+either the graph of a linear functional on an r-dimensional parent
+or the extension of an (r-1)-dimensional parent by the new unit vector.
+These alternatives are disjoint and exhaustive. Extend a representative
+of each parent in all these ways, multiplying each contribution by
+the parent's number of labelled subspaces. Coalesce equivalent children
+with nauty using the colored bipartite incidence graph between coordinates
+and whole selected weight layers. Add layers in a coordinate-invariant
+order until they span the code. Incidence-graph isomorphism then induces
+a coordinate permutation taking one spanned code to the other. Duality
+supplies the upper half of the rank distribution.
+
+If a representative has labelled multiplicity m and w_1 units in its
+weight enumerator, the fraction of its orbit missing the specified unit
+is (n-w_1)/n by coordinate symmetry. Each enumerator gives A_U for
+all k simultaneously. At n=15 the numbers of representatives in ranks
+zero through seven are 1, 15, 158, 1546, 14036, 101818, 467266, and
+1074526. The million-class middle rank accounts for 246614610741341843
+labelled spaces. The small code path directly computes the exact Markov
+chain on all spans for every n<=5 and agrees with the inversion.
+
+Independent audits. Each rank total equals [n choose r]_2. For nonzero
+weights j, the total w_j over all labelled rank-r codes is
+binom(n,j)[n-1 choose r-1]_2. For an ordered pair of weights i,j the
+total w_i(w_j-1_(i=j)) is
+binom(n,i)(binom(n,j)-1_(i=j))[n-2 choose r-2]_2.
+Distinct nonzero vectors over the binary field are linearly independent.
+The separate audit verifies all first moments and ten selected pairs
+(where distinct) at each rank, including the corresponding dual
+catalogs, for 2790 identities through n=15. Exact rows also agree with
+the independent dense-ball formula below and the transitive endpoints.
+
+Transitive cases. If linear symmetries preserving B act transitively on
+its nonzero words, the chance the next draw raises the rank equals
+(b-1)/b times P(T>t). Sum the expected rank increments over all t.
+The span reaches the full space almost surely because B spans it;
+hence the total is n and E[T]=nb/(b-1). This covers k=1,2,n-1,n.
+For k=2 identify the binary space with the even-parity vectors of
+length n+1 by adjoining the parity bit. The nonzero ball elements
+become exactly the weight-two vectors. For k=n-1, all vectors except
+the all-ones vector occur; its linear stabilizer is transitive on the
+remaining nonzero vectors. The other two cases are immediate.
+
+Deleting the top two weight layers in arbitrary dimension. When k=n-2
+and n>=3, let D be the excluded n+1 vectors: the all-ones vector a and
+a+e_i for all i. For each rank r, let N_(r,s) be the number of r-spaces
+missing e and containing exactly s elements of D. Compute its binomial
+moments M_(r,j)=sum_s binom(s,j)N_(r,s) by choosing j-element subfamilies
+of D. If such a family spans a space of dimension h containing e it
+contributes zero. Otherwise its contribution is
+  [n-h choose r-h]_2 - [n-h-1 choose r-h-1]_2.
+Only O(n) family types occur under permutations fixing the target: choose
+whether a and a+e occur, and the number t of other vectors. The
+multiplicity is binom(n-1,t). Exact binary elimination gives h and
+tests e-membership. Invert the triangular matrix of ordinary binomial
+coefficients to obtain N_(r,s). Finally use the subspace formula above
+with A_U=2^r-s. This computes the mean at k=n-2 using polynomially
+many integer-arithmetic operations in n.
+
+The accompanying sparse-dense-means.csv gives reduced exact fractions
+for all dimensions 3 through 50 and for 64,80,96,128. The last mean
+has a 936386-bit reduced denominator and 8190 distinct denominator
+terms before cancellation. Every overlapping fraction agrees with the
+independent code enumeration. The last CSV column divides the gain
+(E[T_n]-E[T_(n-2)]) by E[T_n]-n, to retain the sign and scale when
+both means round to n. In the tabulated range the sign becomes positive
+at n=6. No extrapolation of its sign is required by the algorithm.
+
+Reproduction: python/sparse_binary_codes.py requires pynauty. It writes
+all catalog representatives and their multiplicities into the chosen
+output directory; the mean table uses Python fractions. Run
+python/sparse_code_moments.py on those catalog files for the incidence
+audit. python/sparse_dense_ball.py uses only the standard library.

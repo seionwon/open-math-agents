@@ -1,0 +1,15 @@
+dimension 1 incidence moment identities checked 6
+dimension 2 incidence moment identities checked 18
+dimension 3 incidence moment identities checked 40
+dimension 4 incidence moment identities checked 75
+dimension 5 incidence moment identities checked 96
+dimension 6 incidence moment identities checked 119
+dimension 7 incidence moment identities checked 144
+dimension 8 incidence moment identities checked 171
+dimension 9 incidence moment identities checked 200
+dimension 10 incidence moment identities checked 231
+dimension 11 incidence moment identities checked 264
+dimension 12 incidence moment identities checked 299
+dimension 13 incidence moment identities checked 336
+dimension 14 incidence moment identities checked 375
+dimension 15 incidence moment identities checked 416
