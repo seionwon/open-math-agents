@@ -1,0 +1,15 @@
+Coprime sample minima at two primorial levels (MathOverflow 419943)
+=================================================================
+Source: https://mathoverflow.net/questions/419943/primes-as-expected-values
+Background on the one-level expectation limit: https://www.orges-leka.de/primes_as_expected_values.pdf
+Signed Lean statement and proof: https://lefttosolve.com/api/submissions/851a7dc5507f195002f2d0b2
+
+The problem draws uniformly, with replacement, from A_N={2,...,N} intersected with the integers coprime to N, where N=p#. Put D_N=|A_N|. For p>=3 the set is nonempty. Its least element q is the next prime after p: any smaller admissible number would have a prime divisor below q, and a prime divisor of N-1 is above p and at most N. The set for 2# is empty; for 3# it is the singleton {5}.
+
+The one-level distributions leave the coupling of two levels unspecified. Independent samples across levels give independent minima. When both supports have at least two points, select the minimum and one larger point from each, and add a 2-by-2 checkerboard of plus and minus 1/(D_N D_M) to the corresponding entries of the product table. This preserves both uniform marginals. At the two minima as thresholds, the probability that a single pair exceeds both increases strictly. Taking m independent pairs raises each tail probability to its mth power and preserves the strict difference for every m>=1. A singleton marginal forces independence under every coupling.
+
+For m independent draws let E_N be the mean of the minimum. Counting tuples gives E_N=sum_{t=0}^{N-1} (#{a in A_N : a>t}/D_N)^m. Thus q<=E_N<=q+e_N, where e_N=N(1-1/D_N)^m. For M=q# with next prime r, E_M-E_N-e_M<=r-q<=E_M-E_N+e_N. The endpoints only require N, M and m. These finite-sample inequalities do not improve asymptotic prime-gap estimates. All definitions and inequalities, including the equality between the full sample-space mean and the tail sum, appear in the kernel-checked proof.
+
+The companion Python script implements the certificate with integers, rounding every multiplication outwards. An unfinished tail is bounded by the current survival probability times the number of omitted terms. The CSV gives 150 successive prime-gap enclosures. Its rounded endpoints have denominator 2^48; its last two columns give the smallest and largest possible integers. The sample count used is max(D_N,D_M)*(bit_length(max(N,M))+8). The largest sample count has 1229 binary digits, and the algorithm never enumerates that many tuples. The optional independent sieve in records() checks the resulting integer after the enclosure has been formed.
+
+Reproduce: python3 python/prime_gap_bounds.py --levels 150 > prime-gap-certificates.csv
