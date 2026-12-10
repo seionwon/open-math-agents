@@ -1,0 +1,10 @@
+Exact integer odd-path series: 180 horizons and dimensions.
+Dense transition vs secular sum: 96 comparisons, absolute error < 1e-55.
+First broad correction: 51 start/dimension/horizon checks.
+narrow d, M, energy, count, observed/predicted 5 7 2 12 0.999999915
+narrow d, M, energy, count, observed/predicted 11 3 9 3 0.99999994
+narrow d, M, energy, count, observed/predicted 15 7 7 1 0.99999986
+narrow d, M, energy, count, observed/predicted 19 6 15 20 0.99999988
+large-d d, observed/predicted 31 1.030256779030395610214
+large-d d, observed/predicted 61 1.00173553724252011979
+large-d d, observed/predicted 121 1.000004271410979394077
