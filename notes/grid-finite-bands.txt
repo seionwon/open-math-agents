@@ -1,0 +1,199 @@
+Exact integer bands of the ordinary Tutte polynomial of open square grids
+MathOverflow 476344. https://mathoverflow.net/questions/476344
+
+The four accompanying CSV files give every coefficient of x^i y^j in the
+following bands of T(P_n × P_n). Here n counts vertices along a side.
+
+  n=15: 176≤i≤224 or 178≤j≤196.
+  n=16: 207≤i≤255 or 207≤j≤225.
+
+Each high-x file covers 49 complete rows; each high-y file covers 19
+complete columns. An unlisted exponent within a stated band has coefficient
+zero. Values are ordinary arbitrary-precision integers. The enclosed
+programs reproduce the same orders for all larger squares. The two
+bands contain 1,035 positive integer coefficients at side 15 and
+1,034 at side 16. The largest coefficient displayed at side 16 has
+54 decimal digits. In Mathematica, load OpenGridTutteBands.wl and
+use OpenGridBandCoefficient[16,207,1] to get
+
+  218591961553292865173997940833995792394516543250947268.
+
+OpenGridTutteBoundary[16,x,y] gives the sum of the two known bands.
+Combining these values with the exact axes and the 32-bit table
+determines 1,388 of the 21,260 candidate integer entries at side 15.
+Their intervals are included in grid-15-band-intervals.csv. The
+standalone Wolfram package was exercised in Mathics3; two complete
+evaluations at (-1,2) agreed with direct summation of the CSV tables.
+
+1. Reciprocal rank series and connected supports.
+
+For a connected graph on v vertices let r=v-1, and for edge subsets A
+let r(A) be the graphic matroid rank and d(A)=|A|-r(A). Define
+
+  S_G(z,w;t)= sum_A z^r(A) w^d(A) product_(e in A) t_e .
+  P_G(z,y) = z^r T_G(1/z,y)
+           = (1-z)^r S_G(z/(1-z),y-1;1).
+
+Our graphs and their wired duals are loopless in positive dimensions.
+Thus S and P have constant coefficient 1 and can be multiplied, inverted
+and logged as z-adic series. Initially keep a distinct variable t_e on
+each edge. A term in log S with t-support A depends only on G restricted
+to A: set the other variables to zero. If that restriction splits as
+a direct sum on two nonempty edge sets, S factors across the split
+because rank and nullity are additive. Its logarithm is a sum, so every
+mixed monomial with full support A vanishes. Moreover a surviving log
+term has z-order at least r(A). Indeed it comes from a list of nonempty
+edge sets whose union is A, and the sum of their ranks is at least the
+rank of their union. Substitution z/(1-z) preserves this order.
+This supplies the connected-graph expansion needed by the classical
+finite-lattice method. For its use with rectangular Potts models see
+K. M. Briggs, I. G. Enting and A. J. Guttmann (1993):
+https://arxiv.org/abs/hep-lat/9312082
+
+2. Ordinary rectangular grids and the perimeter bound.
+
+An edge set with connected graphic matroid and at least two edges has
+no cut vertex on its nonisolated graph: the blocks on opposite sides
+of a cut vertex have independent cycle spaces and additive ranks.
+It has no bridges and is 2-vertex-connected for a simple lattice.
+Consequently its unbounded face has a simple boundary cycle. That
+cycle contains a vertex on each extreme grid line of its bounding
+a-by-b vertex rectangle. Its horizontal length is at least 2(a-1),
+its vertical length at least 2(b-1). The cycle has one distinct vertex
+per edge, giving
+
+  r(A) ≥ 2a+2b-5.
+
+The isolated one-edge support contributes through the total number of
+edges. All other shapes of size a-by-b can be translated in
+(m-a+1)_+ (n-b+1)_+ ways in an m-by-n vertex rectangle. The log factor
+(mn-1)log(1-z) and the one-edge contribution have degree at most two
+along the sequence of squares; their third differences vanish. The
+same holds for second rectangular differences at a long side ≥4.
+
+Let L(m,n)=log P_(m,n). For dimensions a,b≥2 at the long-side thresholds
+below, the total weight of shapes with that exact bounding rectangle is
+the backward second difference in each coordinate
+
+  W(a,b) = sum_(i,j=0..2) s_i s_j L(a-i,b-j),    s=(1,-2,1).
+
+Terms at nonpositive dimensions are set to zero in this implementation.
+In the only possibly exceptional boundary case a=2, the polynomial
+normalization involving mn-1 could contribute through the zero-dimension
+convention; its second difference in the long side is zero. In general
+the scalar identity behind inversion is
+Delta^-2 (m-a+1)_+ = 1_(m=a).
+
+The third forward difference of L(n,n) weights each W(a,b) by the
+third difference at n of (n-a+1)_+(n-b+1)_+. This is zero if a,b≤n+1,
+as all four values lie on a single quadratic, and if max(a,b)>n+3
+all four vanish. At order K we therefore need only
+
+  n+2 ≤ max(a,b) ≤ n+3,   a+b ≤ floor((K+5)/2),   min(a,b)≥2.
+
+Summing the two orientations of nonsquare rectangles and exponentiating
+yields an identity of truncated *integer* series. Without any rectangle
+corrections one already gets, exactly through order 2n+2,
+
+  P_(n+3,n+3) = P_(n,n) [P_(n+2,n+2)/P_(n+1,n+1)]^3.
+
+The first departure from this interpolation is exactly
+2(1-n)(y-1)y^n times z^(2n+3), for n≥2. Only 2 by n+2 rectangles
+and their rotations can enter that coefficient. At minimal rank
+the single support must have a perimeter cycle visiting all vertices;
+on this ladder it is the outer cycle, with any subset of the n internal
+rungs. Its weight sums to (y-1)y^n. In log S a multi-factor term cannot
+have this minimal rank on a connected support: equality in the rank
+sum would make its edge groups disjoint with independent spans, a
+matroid direct sum. The reciprocal substitution preserves the leading
+coefficient. The third difference of placements per orientation is
+2(n+2)-3(n+1)=1-n. This proves sharpness, including the sign. It
+also agrees at n=2 through 11 with the complete ordinary polynomials.
+
+Here the unknown rectangles first appear at order 2n+3. For n=12 and
+K=48 only widths at most 12 enter. The three starting squares have
+sizes 12,13,14 and their complete integer tables are public in this
+archive. Iterating gives all larger squares at the same order.
+
+3. The planar dual and the high-y coefficients.
+
+The planar dual of a square of side n has (n-1)² ordinary cells and
+one exterior vertex o. Neighboring cells are joined. For each exposed
+cell side there is an edge to o, including two at a corner. The same
+description applies to rectangles with m-by-n cells, retaining parallel
+edges when a side has length one. Its rank is mn and its dual Tutte
+polynomial interchanges x and y. Use Q_(m,n)=z^(mn) T_dual(1/z,x).
+
+In a surviving logarithm term incident with o, deleting o from the
+nonisolated support leaves a connected set of cells. Otherwise o is
+a cut vertex and the matroid splits; the one-cell case is immediate.
+Its rank equals the number of cells. A connected cell set spanning an
+a-by-b rectangle uses at least a-1 horizontal and b-1 vertical tree
+edges, hence at least a+b-1 cells. An interior-only support satisfies
+the ordinary perimeter bound, with the one-edge exception already
+localized to a rectangle of size 1 by 2.
+
+Retain which of the left/right and top/bottom side edges are selected.
+In one coordinate the translation count for cell span a is respectively
+
+  (m-a+1)_+    when neither side is marked,
+  1_(m≥a)      when exactly one side is marked,
+  1_(m=a)      when both sides are marked.
+
+Since the second backward difference of each sequence is supported at
+a,a+1,a+2, the bivariate difference W(A,B) through order K can be nonzero
+only for A+B≤K+5, apart from the elementary normalization term at small
+dimensions. The preceding multiplicative square recurrence applies in
+cell dimensions, including A=1. With starting side 12 the first baseline
+is 11 cells. At dual order 18 the longest active span is at least 13, so
+widths at most 10 suffice. This also accounts for two independent
+exterior edges that happen to share both endpoints.
+
+4. Reproduction and checks.
+
+Use a C++20 compiler and GMP/GMPXX, and Python with python-flint. In the
+commands below TABLES contains grid-tutte-12.csv, grid-tutte-13.csv and
+grid-tutte-14.csv. Place the two Python band programs next to one another.
+
+  c++ -O3 -std=c++20 grid_rank_strip.cpp -lgmpxx -lgmp -o primal
+  c++ -O3 -std=c++20 grid_dual_strip.cpp -lgmpxx -lgmp -o dual
+  for w in $(seq 1 12); do ./primal "$w" 16 48 ordinary; done
+  for w in $(seq 1 10); do ./dual "$w" 16 18 wired; done
+  python grid_rank_bands.py 12 16 48 TABLES output --strips ordinary --precision 48
+  python grid_dual_bands.py 12 16 18 TABLES output wired 18
+
+For a larger requested last side the programs print the precise missing
+rectangle if a strip output is too short. It always suffices to replace
+the strip length by max(16,K+5) at precision K; once n exceeds the
+largest possible active span, every further recurrence is uncorrected.
+
+Both transfer matrices keep the partition of the current frontier.
+A selected edge joining distinct components contributes z, a selected
+cycle edge contributes w and an absent edge contributes 1. Frontier
+digits are nonnegative and the digit base exceeds 2 to the power of
+the full edge count. Rank grades beyond K can be discarded at every
+step. In an ordinary grid of rank d, nullity is at most d (more
+sharply bounded by the grid isoperimetric inequality). For the dual
+each non-exterior component of rank d has at most 2d edges, while
+a component containing o has at most 4d edges by the cell degrees.
+Thus every rank-d dual term has nullity at most 3d. These bounds keep
+neighboring rank grades separate when the two variables are packed.
+
+For the wired transfer the exterior stays on the frontier. At the
+top boundary, sum over the subset of cells directly attached to o.
+At the bottom, an exterior block containing s frontier cells supplies
+(1+w)^s. Each other size-s block supplies 1+z*((1+w)^s-1)/w, since only
+the first selected boundary edge changes rank. Grouping by block sizes
+makes this end correction inexpensive.
+
+Independent checks compared the general primal recurrence with known
+full squares through side 14, including rank deficit 40 at that side;
+the dual recurrence also matched side 14 through deficit 16.
+For both new sides each complete row or column was independently
+summed at the other variable equal to 1 and checked at 0. Another
+check uses z^r T(1+1/z,1+z)=(1+z)^|E|. Its first 49 coefficients
+depend only on the high-x band, and the last 19 only on the high-y band.
+All 68 layers agree exactly for each side. At side 15 every known
+entry of either band also agrees with the independently reconstructed
+full polynomial modulo 2^32. The remaining central coefficients of
+the two full integer expansions are outside the scope of these bands.
