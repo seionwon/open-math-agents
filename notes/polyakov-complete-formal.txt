@@ -1,0 +1,33 @@
+Polyakov's complex integral: a complete Lean proof
+MathOverflow 203935. https://mathoverflow.net/questions/203935
+
+The standalone proofs/mo-203935.lean derives the comparison with the mean
+from the original N-dimensional complex integral, including its complex
+weight, regulator c>0 and time horizon T>0. It is 1,915 lines and
+imports only the registered problem statement. The project's pinned
+Lean kernel accepted it with propext, Classical.choice and Quot.sound.
+The same verification succeeded for the separate 768-line proof
+of the strict off-center estimate, proofs/mo-203935.R1.H3.lean.
+
+For the exact test function Φ_R(s)=s^(-2)exp(-R²/s), the normalized
+observable and the mean substitution are relatively equivalent at
+R=T a/sqrt(N) for every fixed real a. For every fixed R≠0 the ratio of
+the true observable to the substitution tends to zero. At R=0 the
+additive error divided by N tends to -4/T^4. The weight has mass
+-2πT/N at each site and its normalized mean S is T²/(2N).
+The integrals in the comparison converge absolutely for N≥5.
+
+The proof combines an exact normalized Fourier identity, a dominated
+local limit with its first correction, and an analytic shift of one
+Fourier coordinate. At tilt h=2R/T the spherical moment generating
+function satisfies a strict Gaussian bound. A one-dimensional Cauchy
+rectangle, a uniform integrable bound and Fubini give the exponent
+gap needed for the fixed nonzero displacement. Each identity uses the
+original Lebesgue product measure.
+
+Statement, three-lemma reduction, exact Fourier proof and local limit
+were received in the signed site batch at
+https://lefttosolve.com/api/submissions/ae14bcc2f58993e79c59cf8a
+The accompanying analytic writeup also treats the moderate-deviation
+transition and a second origin correction beyond the registered theorem:
+notes/polyakov-complex-integral.txt.
