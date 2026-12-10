@@ -63,7 +63,7 @@ noncomputable def incAt {n : ℕ} (σ : Equiv.Perm (Fin n)) (k c : ℕ) :=
 noncomputable def decAt {n : ℕ} (σ : Equiv.Perm (Fin n)) (k c : ℕ) :=
   rankIn (quadrant σ k c true false) (dec σ) + rankIn (quadrant σ k c false true) (dec σ)
 
-private theorem witnesses {n : ℕ} (σ : Equiv.Perm (Fin n)) (k c : ℕ) :
+theorem witnesses {n : ℕ} (σ : Equiv.Perm (Fin n)) (k c : ℕ) :
     ∃ I D : Finset (Fin n), Disjoint I D ∧ inc σ I ∧ dec σ D ∧ I.card=incAt σ k c ∧ D.card=decAt σ k c := by
   classical
   obtain ⟨a,ha,hIa,he₁⟩:=rank_attained (quadrant σ k c true true) (inc_empty σ)

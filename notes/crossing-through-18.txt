@@ -1,0 +1,36 @@
+Disjoint longest increasing and decreasing subsequences at n = 18
+MathOverflow 480604. https://mathoverflow.net/questions/480604
+
+Exactly 2,080,411,726,932,304 of the 6,402,373,705,728,000 permutations
+of length 18 admit a disjoint pair consisting of a longest increasing
+and a longest decreasing subsequence. The other 4,321,961,978,795,696
+permutations do not. This computation extends the exact values and
+the single-exponential transfer in notes/crossing-algorithm.txt.
+
+At the central position cut write S for the nine prefix labels. For
+each of the six distinguished labels 1,2,3,16,17,18 record whether it
+lies in S. This separates the computation into 64 signatures. Reversing
+positions complements a signature; complementing labels reflects it.
+Their orbits have size two or four, leaving 20 representatives. The CSV
+lists, for each representative, the number of failures in that single
+signature and its unrestricted count. Multiply each entry by the
+orbit size to recover the totals above.
+
+If a signature selects d distinguished labels, its unrestricted count
+is binom(12,9-d) (9!)². The --audit run computed the unrestricted
+transfer for every representative and checked this formula separately.
+The half transfers start from opposite ends; at the central cut the
+profile counts are contracted with the suffix table transposed. A
+path survives precisely when no position/value cut simultaneously
+attains both subsequence optima.
+
+The Lean module lean/CrossingLocal.lean proves that both global
+optima can be recovered by maximizing over value cuts at any fixed
+position cut. Together with CrossingSeparation.lean and CrossingRanks.lean
+this verifies the geometric predicate used to discard states.
+
+Reproduce using a recent Clang with C++20 in the cpp directory:
+  clang++ -O3 -std=c++20 -pthread lis_crossing_blocks.cpp -o crossing
+  ./crossing 18 3 8 blocks --audit
+The audit files are small checkpoints, so an interrupted run can resume.
+This exact finite count leaves the conjectured limiting probability open.
