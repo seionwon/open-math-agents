@@ -1,0 +1,151 @@
+Complete support and a boundary coefficient in every row of the open-grid Tutte polynomial
+MathOverflow 476344, James Propp. https://mathoverflow.net/questions/476344
+
+Let n≥2, G=P_n × P_n, r=n²-1, E=2n(n-1). Write
+T_G(x,y)=sum t(i,j)x^i y^j. Put k=r-i and
+
+  J(k)=k+2-ceil(2 sqrt(k+1)).
+
+Then t(i,j)>0 precisely for 0≤i≤r, 0≤j≤J(r-i), except (0,0).
+The number of positive coefficients is
+
+  (3n^4-8n^3+12n²-n-6)/6.
+
+There are 21,259 at n=15 and 27,815 at n=16. The two CSV files give
+the exact highest-y coefficient t(i,J(r-i)) for EVERY x degree. At
+side 16 there are 256 such integers, including the 226 maximal exponent
+pairs in the coordinatewise ordering. All of this applies at arbitrary
+side length, without bivariate interpolation. Sections 3 and 4 give
+a direct computation using ordinary four-coloured partitions.
+
+1. Activity support is downward closed away from zero.
+
+In a connected matroid on at least two elements, take any basis B and
+form the bipartite graph on the ground set. Join b in B to e outside B
+when B-b+e is another basis. This graph is connected: if it split, the
+fundamental circuit of each nonbasis element would lie in that element's
+component. The basis elements of each component would span it, giving
+a matroid direct sum. In a loopless grid, the elementary square cycles
+overlap along edges and together contain all the edges, so its cycle
+matroid is connected.
+
+For an order of the edges, the internally and externally active
+elements of B are the local minima of this bipartite graph, on their
+respective sides. Conversely any nonempty independent set of vertices
+can be made exactly the local minima: order by increasing graph distance
+from that set, breaking ties arbitrarily. Members have only higher
+neighbours, and every other vertex has a neighbour one level closer.
+The activity expansion of T is independent of the order. In particular,
+every nonempty subset of a realizable activity set gives a positive
+coefficient with the two corresponding cardinalities.
+
+More directly, for any edge set A, extend a basis of A to a basis B of
+the matroid. The vertices B minus A and A minus B form an independent
+set in the exchange graph: the fundamental circuits of the latter
+only use basis edges of A. This realizes any nonzero exponent pair
+dominated by (r-rank A, |A|-rank A). Conversely T(1+u,1+v) has exactly
+the rank/nullity counts as its coefficients. The nonnegative activity
+expansion therefore forbids positive coefficients outside the downward
+closure of these pairs. Constant coefficient zero follows since any
+finite total order has a least element. Related general results about
+the positivity of Tutte coefficients appear in J. W. Leo (1998).
+https://doi.org/10.1016/S0012-365X(96)00150-1
+
+2. Sharp rank/nullity boundary on the grid.
+
+For a connected nonisolated component on v vertices, spanning a rows
+and b columns, the number of edges is at most 2v-a-b. Equality requires
+that every occupied row and column is an interval and that every induced
+edge be present. Set B=a+b-2 and F(B)=floor((B+2)^2/4)-1
+=B+floor(B²/4). The rank of this component is at most F(B). If an
+edge set has several components, their ranks add and so do their edge
+counts. F is superadditive, so for total rank k and B equal to the sum
+of the component B's, k≤F(B). Thus B≥ceil(2sqrt(k+1))-2, and the total
+nullity is at most k-B≤J(k).
+
+This bound is attained at every k. For v=k+1 choose an a-by-b rectangle
+with minimal a+b and ab≥v. One can take a,b as balanced as possible,
+with both at most n; the minimum sum is ceil(2sqrt(v)). Remove ab-v
+consecutive vertices from the end of one boundary row, keeping all other
+induced edges. The resulting connected set has exactly 2v-a-b edges
+(the one-row case is a path). Section 1 now gives the claimed support.
+Summing J(k)+1 over k and subtracting the origin gives its size: for
+(k-1)²<v≤k² the sum of ceil(2sqrt(v)) equals (k-1)(2k-1)+2k².
+This proves the displayed quartic formula.
+
+3. Counting connected extremizers.
+
+Write c=ceil(2sqrt(v)) and p4(d)=[q^d] product_(j≥1)(1-q^j)^(-4).
+Count labelled placements on our fixed n-by-n grid, including both
+orientations of a nonsquare rectangle. The number of connected edge
+sets attaining J(k) when k≥1 is
+
+  A(v) = sum_(a+b=c, ab≥v, 1≤a,b≤n)
+            (n-a+1)(n-b+1) p4(ab-v).
+
+Indeed the bounding rectangle is forced to have semiperimeter c and
+all induced edges must be present. Its deficit d=ab-v satisfies
+d<min(a,b), since dropping either a row or a column would otherwise
+give a smaller semiperimeter. There is a full row and a full column.
+With all rows and columns intervals, the missing vertices in each
+quadrant relative to their intersection form a Ferrers corner diagram.
+Conversely choose four Ferrers diagrams of total size d. As d is less
+than either side length they cannot meet across the rectangle, and
+there is a full row and column; the remainder is connected and has
+the required interval rows and columns. The four independent partition
+generating functions give p4(d). This uses the classical minimum-perimeter
+polyomino structure. S. Kurz (2005) treats the enumeration up to symmetries;
+here placements and corners are distinguished. https://arxiv.org/abs/math/0506428
+
+4. The possible disconnected extremizers and translation to T.
+
+If the nullity is J(k), then the sum B of the component parameters must
+be the smallest integer with F(B)≥k. All components attain their
+edge bound in section 2. F is strictly superadditive on positive
+arguments. If one component has B_i=1 (a single edge), the other
+components have total rank at most F(B-1). For k≥3 there must be
+exactly one other component, and k=F(B-1)+1. Otherwise k≤F(B-1)
+or the strict superadditivity gives a contradiction. That component
+is the full balanced rectangle on k vertices with semiperimeter B+1.
+
+If all B_i≥2 and two or more components are present, use
+
+  F(b)+F(d) ≤ F(b+d-1)+1  (b,d≥2),
+
+with equality only at b=d=2. For example this follows by checking
+the four parities in F(t)=t+floor(t²/4); the case b=d=2 gives 6=6,
+and if either argument is at least 3 the inequality is strict.
+Combining components first by strict superadditivity rules out three
+or more. Thus the sole remaining possibility is k=6 with two
+vertex-disjoint full 2-by-2 squares. In all disconnected possibilities
+k=F(B-1)+1, meaning J(k)=J(k-1). For k≥3 every such plateau is isolated,
+because F(B)-F(B-1)≥2 for B≥2.
+
+At a strict increase, (r-k,J(k)) is coordinatewise maximal. Its
+ordinary Tutte coefficient equals the rank/nullity count A(k+1),
+since substitution (x,y)=(1+u,1+v) is triangular with diagonal one.
+At a plateau with k≥3, form R by adding to A(k+1) the following counts.
+
+* For each full balanced a-by-b rectangle on k vertices, pair it with
+  one grid edge vertex-disjoint from that rectangle. Over all placements
+  of this orientation the number of pairs is
+    (n-a+1)(n-b+1)(E-2ab-a-b)+2b(n-b+1)+2a(n-a+1).
+  Indeed disjoint edges equal all edges minus the sum of full-grid
+  degrees over the rectangle plus its internal edge count 2ab-a-b.
+  The last two terms count boundary degree deficits across placements.
+* Only at k=6, add binom((n-1)²,2)-2(n-1)(n-2)-2(n-2)².
+  This subtracts all side- or corner-touching pairs from all pairs
+  of distinct unit squares.
+
+The desired ordinary coefficient is R-(r-k+1)t(r-k+1,J(k)).
+Only that predecessor and the target can contribute to the corresponding
+coefficient of T(1+u,1+v). For the initial ranks 0,1,2 the answers are
+1, E-r, and binom(E-r+1,2); this follows by translating the forest
+counts 1,E,binom(E,2), since a simple square grid has girth four.
+
+The implementation in python/grid_tutte_frontier.py checks all the
+support positions and every boundary coefficient against complete
+integer polynomials for n=2 through 14; the 225 entries for n=15
+also agree with the independent full polynomial mod 2^32. The
+largest boundary coefficient at n=16 is 1,211,976. Reproduce with
+python3 grid_tutte_frontier.py 16 --output grid-16-top-boundary.csv.
