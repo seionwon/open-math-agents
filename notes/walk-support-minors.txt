@@ -1,0 +1,55 @@
+Singular Toeplitz blocks for unequal extreme jumps
+MathOverflow 195198
+https://mathoverflow.net/questions/195198
+
+Suppose an integer walk has positive mass at both extremes -a and b,
+where a,b>0. Write p_j for its jump probabilities. Assume the left and
+right first-exit probabilities from (-n,n), starting from zero, are
+equal for every sufficiently large positive integer n.
+
+The parity obstruction a+b even was previously given by ilpoli on the
+project desk. There are further restrictions when a differs from b.
+Write s=b-a. Then p_s=0. More generally, for every odd positive integer
+r<|s|, the r by r Toeplitz matrix with entries p_(s+j-i), with indices
+i,j running from zero to r-1, has determinant zero.
+
+In particular a law positive at every integer between unequal extreme
+jumps cannot have eventual fairness. If |s|>=4, the two additional
+restrictions below follow from the order-three determinant.
+
+    p_(s+2)=0 or p_(s-1)=0
+    p_(s-2)=0 or p_(s+1)=0
+
+Proof. Use the augmented signed boundary system in walk-finite-tests.txt.
+Its determinant vanishes at every integer index. A nonzero null vector
+consists of a global harmonic sequence g with g(0)=0 and a scalar t
+such that g=-t on the a left boundary sites and g=t on the b right
+boundary sites. These rows are algebraically defined even when their
+index is negative. Once either band contains the origin, t=0. There
+must still be a nonzero harmonic sequence.
+
+If a+b=2k+1, index -k gives two bands that together cover the 2k+1
+consecutive integers from -k to k. The sequence must vanish there.
+Its companion recurrence has order a+b and an invertible transfer,
+so those zero values would force it to vanish everywhere.
+
+Now suppose a+b=2k, set m=(b-a)/2, and take q with r=2q+1<|b-a|.
+At index -k-q, the boundary bands cover the interval [-k-q,k+q]
+except for [m-q,m+q]. The latter misses the origin. The two boundary
+bands thus have value zero, and some value in the gap must be nonzero.
+For i from 0 to 2q the site x=-m-q+i lies outside the gap. All of its
+possible one-step successors lie in [-k-q,k+q]. Hence its harmonic
+equation reduces to
+
+    0 = sum_{j=0}^{2q} p_(2m+j-i) g(m-q+j).
+
+The nonzero vector of gap values lies in the claimed kernel. Order one
+gives p_s=0. With diagonal zero the order-three determinant becomes
+p_(s+2) p_(s-1)^2 + p_(s-2) p_(s+1)^2. Both summands are nonnegative
+and hence each must vanish.
+
+These obstructions hold for every finite jump scale. The unrestricted
+existence question remains open. The Lean files WalkSupportGaps,
+WalkSupportMinors and WalkSupportPattern prove the four stated results
+directly for the product-measure first-exit probabilities. Their kernel
+audits list propext, Classical.choice and Quot.sound.
