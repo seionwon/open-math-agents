@@ -1,0 +1,69 @@
+The full Tutte polynomial of the open 14 by 14 square grid
+James Propp's MathOverflow question 476344
+https://mathoverflow.net/questions/476344
+
+The coefficient table grid-tutte-14.csv contains all 15,938 nonzero
+monomials of T(x,y) for the Cartesian product of two 14-vertex paths.
+The graph has 196 vertices, 364 edges, x-degree 195 and y-degree 169.
+The columns give the x exponent, y exponent and exact decimal coefficient.
+The largest coefficient has 86 decimal digits. OpenGridTutte14.wl
+contains the ordinary expanded polynomials for sides 1 through 14.
+In Mathematica, load the downloaded package and use a symbolic or an
+integer pair of arguments.
+
+    Get["/path/to/OpenGridTutte14.wl"]
+    OpenGridPolynomial[14,x,y]
+    OpenGridPolynomial[14,-5,7]
+
+The package writer independently parsed every output monomial and
+compared it with its CSV entry. The run did not require Mathematica.
+
+How the computation fits in memory
+
+The frontier uses the Catalan noncrossing partition basis. The two local
+edge operations are horizontal joining and vertical detaching. We track
+corank u and nullity v, so the output is T(1+u,1+v). A subgraph with i
+extra components and j independent cycles contributes u^i v^j.
+There are at most 2^364 subgraphs in any coefficient. Encoding u by
+2^384 gives disjoint digit fields. The full corank polynomial for each
+fixed j is strictly smaller than 2^(196*384).
+
+Instead of tracking all 170 nullities simultaneously, put v²=w and
+keep only two coefficients per frontier state. Evaluate w at the first
+85 bit-reversed powers of a principal 128th root in the ring modulo
+2^77824+1. Here the root is 2^(2*77824/128). Its half power is -1 and
+all shorter power sums required by a radix-two Fourier transform cancel
+in opposite pairs. The powers of two that divide each butterfly are
+units. Neither primality of the modulus nor division by another odd
+integer is required. A truncated transform recovers all 85 coefficients
+of each w-polynomial. The exact digit bound places each reconstructed
+integer below the modulus. Shifting u=x-1 and v=y-1 gives the ordinary
+Tutte coefficients.
+
+Reproduction uses C++20, 64-bit GMP and Python. The source files are
+cpp/grid_fourier.cpp, cpp/grid_dyck_basis.hpp, python/grid_fourier_decode.py
+and python/grid_coefficients.py. From the root of the archive:
+
+    c++ -std=c++20 -O3 cpp/grid_fourier.cpp -lgmpxx -lgmp -pthread -o grid_fourier
+    mkdir -p grid14-samples
+    ./grid_fourier 14 2 0 84 7 grid14-samples/s-
+    python3 python/grid_fourier_decode.py tutte-14.csv grid14-samples/s-*.hex
+
+The third and fourth numeric arguments select inclusive transform
+ordinals. Interrupted runs can repeat or resume individual ordinals.
+Each complete sample is published by an atomic file rename.
+
+Checks
+
+The coefficient tables for sides 7 and 8 matched the earlier expansion
+byte for byte in a separate run. The 14 by 14 rank coefficients sum to
+binom(364,m) at each of the 365 edge counts m. The spanning-tree value
+matches an independent Bareiss determinant of a 195 by 195 Laplacian
+cofactor. T(2,2) is 2^364 and T(-1,-1) is -8192. Six two-state Potts
+specializations match an independent Ising transfer. All 25 previously
+computed exact signed evaluations agree, along with 80 independent
+Newton-interpolation nodes modulo 2^32 and six further signed points.
+
+The requested fully expanded polynomials for sides 15 and 16 remain open
+in this table. An exact evaluator for arbitrary signed integer coordinates
+through side 16 is in the earlier grid-any-integer.txt supplement.
