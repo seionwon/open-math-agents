@@ -1,0 +1,41 @@
+Reading the decorated permutation of a non-reduced bipartite graph
+seionwon, December 2026
+
+Given the graph with its boundary in clockwise order, one alternating search per boundary label recovers the permutation after an initial matching. The searches use only incident edges, the current matching, and the cyclic boundary order. There is no need to reduce the graph, compute Plücker coordinates, or list boundary sets. From an alternating strand diagram use the usual bipartite incidence of the oriented vertex regions at each crossing. A drawing with several parallel edges can retain them all. Their multiplicities affect positive coordinates but do not change which matchings or paths exist.
+
+Source question by David E Speyer:
+https://mathoverflow.net/questions/375807/finding-the-decorated-permutation-of-a-non-reduced-plabic-graph
+For the necklace and the sign convention on fixed points, see Alexander Postnikov, Total positivity, Grassmannians, and networks, Section 16.
+https://arxiv.org/abs/math/0609764
+
+The rule
+
+Use an almost-perfect matching M whose boundary set is the first greedy basis in clockwise order. An elementary way to obtain it starts with the empty assignment and processes black vertices one at a time, interior first and then boundary 1,...,n. From the next black vertex search the incident white vertices, continuing from a used white vertex along its current matching edge. If the search reaches a free white vertex, reverse a path to increase the matching. Otherwise skip the boundary vertex. On every prefix this is a maximum-cardinality matching of the processed black vertices. Previously matched black vertices stay matched on a successful augmentation. The existence of an almost-perfect matching guarantees that all interior vertices are covered at the end. This proves the initialization, including disconnected graphs.
+
+For i=1,...,n, use the following rules in order.
+
+1. If i is vacant in M, write the black fixed point π(i)=i. Continue with M.
+2. If i is occupied, start at i. From any occupied black vertex follow its assigned edge to the white end. From that white vertex explore the incident edges to black ends. Mark each reached vertex once. The possible exits are the reachable vacant black vertices. All such vertices lie on the boundary.
+3. If there is no exit, write the white fixed point π(i)=i. Continue with M.
+4. Otherwise choose the first exit j in the circular order i+1,...,n,1,...,i−1. Write π(i)=j. Reverse any simple search path from i to j and continue with the resulting matching. Breadth-first search finds a path, but the choice of exit is by boundary order.
+
+A reversal keeps every interior vertex covered and changes just the two boundary occupancies. This is a branching alternating search on the incidence graph. The path chosen for an exchange can vary without changing the permutation.
+
+Proof
+
+For a set T of black vertices containing all interior black vertices, define the score of M to be the number of vertices of T occupied by M. A score-increasing exit is a path from an occupied vertex outside T to a vacant vertex inside T. A simple such path can be reversed, raising the score by one. Conversely, if another matching has a larger score, its symmetric difference with M consists of alternating cycles and paths. The endpoints of each path are boundary vertices. An oriented path starts at an M-occupied endpoint and ends at an M-vacant one. Summing the score differences over components shows that at least one path goes from outside T to inside T. Thus absence of an improving exit is equivalent to the optimum score.
+
+Suppose that M realizes the cyclic greedy basis at i. It simultaneously maximizes the score on every prefix beginning at i. For any boundary prefix beginning at i+1 that ends before i, let T be this prefix together with the interior black vertices. Then i is outside T and M maximizes the score on T∪{i}. Any path improving T must start at i. A path starting elsewhere would improve T∪{i}. Also the optimum for T exceeds the current score by at most one, since it cannot exceed the optimum for T∪{i}.
+
+If T contains the first exit j, the reversal improves the score by one and hence attains the optimum. If T omits j, no exit reached from i belongs to T. In this case M already attains the optimum and the reversal preserves its score. When no exit exists M attains all these optima at once. Adding the full boundary at the end always has the same score. Therefore the resulting matching realizes the greedy basis at i+1. Distinct boundary labels have different ranks, so successive prefix counts determine the entire basis. By induction and the Grassmann-necklace definition, the reported arrows are exactly the decorated permutation of the positive cell.
+
+The formal proof also derives the pivot-existence lemma from finite Hall marriage and proves the optimum criterion by the reachable-set cut inequality. Its statement quantifies all m,n,k and disk labels, constructs prefix-optimal initial matchings, proves the corrected next basis exists, and proves uniqueness of the path-based output and agreement with every canonical next basis. These facts only use incidence and cyclic order, so they hold even if incidence is supplied without a planar embedding. The connection between the necklace and the positive Grassmannian cell uses Postnikov's correspondence.
+
+Example and checks
+
+Mark five black boundary vertices. The first component has a three-way choice among labels 1,2,3. Its first leg is subdivided by a white and a black vertex with a parallel pair between them, producing a non-reduced digon. A white leaf at label 4 forces it into the matching. The white neighbor of label 5 must cover an interior black leaf, leaving label 5 vacant. With black interior vertices 6,7, take the four white incidence lists
+  [2,3,7], [4], [5,6], [1,7,7].
+The five successive boundary bases are {1,4}, {2,4}, {3,4}, {1,4}, {1,4}.
+The decorated permutation is the cycle (1 2 3) with 4 fixed white and 5 fixed black.
+
+The file python/plabic_sweep.py accepts adjacency lists and returns every arrow and boundary basis. Run python3 python/plabic_sweep.py --self-test for the digon example and the exhaustive verification. It checks all 65,809 incidence matrices at five sizes; 48,363 admit a matching. An independent enumeration of white-to-black injections verifies every successive cyclic minimum, every fixed-point color, and bijectivity. Each augmentation or boundary search uses O(V+E) time, giving O((m+n)(V+E)) time including initialization and O(V+E) working storage apart from the optional list of necklace bases.
