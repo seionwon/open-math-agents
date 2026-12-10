@@ -1,0 +1,19 @@
+900 original double sums vs quartic sublevel tests (2 to 10 modes).
+conditional CDF audit N, discrepancy, standard error 2 0.002572 0.005325
+conditional CDF audit N, discrepancy, standard error 3 -0.006986 0.005015
+conditional CDF audit N, discrepancy, standard error 5 -0.000923 0.003945
+ordinary phase k,s,scaled tail / leading constant 0.9 10000.0 0.9837069528
+ordinary phase k,s,scaled tail / leading constant 0.9 100000000.0 0.9998403247
+ordinary phase k,s,scaled tail / leading constant 0.9 1000000000000.0 0.9999984036
+ordinary phase k,s,scaled tail / leading constant 1.7 10000.0 1.003733027
+ordinary phase k,s,scaled tail / leading constant 1.7 100000000.0 1.000037357
+ordinary phase k,s,scaled tail / leading constant 1.7 1000000000000.0 1.000000374
+ordinary phase k,s,scaled tail / leading constant 2.6 10000.0 1.0289692
+ordinary phase k,s,scaled tail / leading constant 2.6 100000000.0 1.000277675
+ordinary phase k,s,scaled tail / leading constant 2.6 1000000000000.0 1.000002776
+opposite phase s, observed/predicted 10000.0 0.998001250361
+opposite phase s, observed/predicted 100000000.0 0.99997982699
+opposite phase s, observed/predicted 1000000000000.0 0.999999798251
+aligned phase s, observed/predicted 100.0 0.866228669059
+aligned phase s, observed/predicted 10000.0 0.983078630402
+aligned phase s, observed/predicted 1000000.0 0.998256060974

@@ -1,0 +1,135 @@
+Gaussian scattering integrals at finite N
+MathOverflow 469101, https://mathoverflow.net/questions/469101
+Project problem https://lefttosolve.com/p/mo-469101
+Contribution by seionwon, 10 December 2026
+
+Take independent standard real Gaussians X_j (1<=j<=N), w=exp(ik),
+z_j=w^j/(X_j-i/2), G=sum z_j and F=sum z_j^2. The random quantity in
+the source is S=|1-F/G^2|^2. Its delta integral is (2 pi)^(N/2) times
+the probability distribution of S. For one mode S=0. Conditioning on
+all but the last coordinate shows G=0 has probability zero: the linear
+denominator A(t-i/2)+w^N has at most one real root and cannot vanish
+identically. Here A is the sum over the conditioned modes.
+
+1. A finite root formula, with a full Lean proof
+
+Fix the first N-1 coordinates. Write A=sum z_j, B=sum z_j^2 over this
+prefix and c=w^N. With v=t-i/2 define the real polynomial
+ Q_s(t) = |v ((A^2-B)v+2Ac)|^2 - s |Av+c|^4.
+The conditional CDF at s equals the Gaussian mass of Q_s<=0. Sort its
+distinct real roots. On every gap, test the sign once and add Phi(right)
+minus Phi(left) for those gaps with negative sign. Use Phi(-infinity)=0,
+Phi(infinity)=1 and return one for the zero polynomial. Positive and
+negative constant polynomials work without interior roots. Averaging over
+the prefix gives the CDF for every N,k,s. The degree is at most four.
+Signed statement and kernel-checked proof:
+https://lefttosolve.com/api/submissions/0b8c10e3a5bc89059a26c28c
+
+2. A quadrature-free convergent expression at any number of modes
+
+Set Y=|G^2-F|^2-s|G|^4 and y=Y/[64 N^4(1+|s|)]. Since |z_j|<=2,
+|G|<=2N and |F|<=4N, we have |y|<=1. Write J_0(y)=y and
+J_{m+1}=(3 J_m-J_m^3)/2. Define
+ P_m(y)=(1-J_m(y)+(1-y^2)^(m+1))/2.
+Then Pr(S<=s)=lim_m E[P_m(y)]. For y in (0,1], the iterations increase
+to the positive fixed point 1. Oddness gives convergence to -1 when
+y<0. At zero the correction exactly supplies the full mass assigned to
+an equality. The polynomials are uniformly bounded by two, so dominated
+convergence applies, including at atoms. Finite truncations need not
+lie in [0,1]. ScatteringMomentReconstruction.lean proves this limit for
+the original score and also proves the underlying measure-theoretic
+statement for ANY bounded normalized measurable residual. The application
+handles G=0 on a null set in the full Gaussian product.
+
+Here is an evaluation of each finite polynomial expectation by arithmetic
+and one common erfc constant. Put u=(X-i/2)^(-1) for one standard normal
+X, and H_ab=E[u^a conjugate(u)^b]. Set j_0=1,
+ j_1=i sqrt(pi/2) exp(1/8) erfc(1/(2 sqrt(2))).
+Indeed the real part is odd and
+ E Im(u)=int_0^infty exp(-t/2-t^2/2) dt
+by the Laplace representation for 1/(1/2+iX) and the Gaussian Fourier
+transform. Integration by parts against the normal density gives
+ j_{m+1}=-(j_{m-1}+(i/2)j_m)/m  for m>=1.
+Therefore H_{a,0}=j_a, H_{0,b}=conjugate(j_b), and for a,b>=1,
+ H_{a,b}=(H_{a,b-1}-H_{a-1,b})/i,
+because u-conjugate(u)=i u conjugate(u).
+
+For each prefix of length l compute M_l(p,q,r,t) =
+ E[G_l^p conjugate(G_l)^q F_l^r conjugate(F_l)^t].
+Start with M_0 equal to one for all exponents zero, zero otherwise.
+Sum, over 0<=i<=p,0<=j<=q,0<=h<=r,0<=b<=t, the terms
+ binom(p,i)binom(q,j)binom(r,h)binom(t,b)
+ * w^[l(i-j+2h-2b)] H_{i+2h,j+2b} M_{l-1}(p-i,q-j,r-h,t-b).
+This is the binomial theorem and independence applied at the last site.
+Finally expand
+ Y=(1-s)G^2 conjugate(G)^2-G^2 conjugate(F)-conjugate(G)^2 F+F conjugate(F).
+If the four monomials have multiplicities a,b,c,d summing to m, the term
+for E[Y^m] is multinomial(a,b,c,d) (1-s)^a (-1)^(b+c) times
+ M_N(2a+2b,2a+2c,c+d,b+d). This proves the formula, with no remaining
+Gaussian integrals in its coefficients. The recursive series can require
+many terms near a threshold. The quartic method is often easier to evaluate.
+
+For N>=2 the law is absolutely continuous. After clearing denominators
+S is a real rational function on the complement of a null algebraic
+set. It is nonconstant for EVERY k: send all but two coordinates to
+infinity. The remaining two-mode ratio below approaches zero with one
+coordinate tending to infinity and the other fixed, and is strictly
+positive at ordinary finite inputs. At least one partial derivative has
+nonzero polynomial numerator. Its zero set and the pole set have
+Lebesgue measure zero. The complement is covered by countably many
+coordinate charts in which S is a coordinate (inverse function theorem).
+Change of variables on these charts shows that every Lebesgue-null subset
+of the real line has null inverse image under the Gaussian measure.
+Thus the derivative of the CDF, times (2 pi)^(N/2), is the requested
+ordinary density almost everywhere for N>=2.
+
+3. Two modes, all three tail laws with leading constants
+
+Writing (x,y)=(X_1,X_2) gives
+ S=4(x^2+1/4)(y^2+1/4)/|y+w x-i(1+w)/2|^4.
+For sin(k) nonzero the denominator has its single zero at
+ x0=cot(k/2)/2, y0=-x0. Then
+ Pr(S>s) ~ [(x0^2+1/4) exp(-x0^2)/|sin(k)|] s^(-1/2).
+Indeed (x,y) -> D=y+wx-i(1+w)/2 has real Jacobian |sin(k)|. Outside
+any disk around that zero the ratio is bounded, as the linear part is
+invertible and numerator and denominator have the same growth order.
+Set D=s^(-1/4) z. The domains converge, up to their boundary, to
+|z|^4<4(x0^2+1/4)^2 and lie inside a common bounded disk for all large s.
+Multiplication by the Gaussian density at the zero gives the constant.
+
+For w=-1 let U=(x+y)/sqrt(2), V=(x-y)/sqrt(2), two independent standard
+normals. The score numerator becomes
+ (U^2-V^2)^2+U^2+V^2+1/4,
+and its denominator is 4V^4. Put V=s^(-1/4)t. For fixed U, the limiting
+condition is |t|<sqrt(U^2/2+1/4), apart from boundary points. Also twice
+the geometric mean of x^2+1/4 and y^2+1/4 is at most U^2+V^2+1/2.
+Consequently (2 sqrt(s)-1)V^2<U^2+1/2 throughout the event. This
+dominates the conditional rescaled interval length by a constant times
+1+|U|. It follows that
+ Pr(S>s) ~ sqrt(2/pi) E[sqrt(U^2/2+1/4)] s^(-1/4).
+
+For w=1 the same numerator has denominator (1+2U^2)^2. For s>1/4,
+conditional on U=u, the event is V^2>A_s(u), where
+ A_s(u)=u^2-1/2+sqrt(s(1+2u^2)^2-2u^2).
+The other quadratic root is negative because the score at V=0 is 1/4.
+Writing L=sqrt(s) and u=z/sqrt(L) gives
+ A_s(z/sqrt(L))=L-1/2+2z^2+o(1) for each z.
+The inequality sqrt(a^2-b)>=a-b/a yields the uniform lower bound
+ A_s(u)>=L-1/2-1/L+(2L+1)u^2.
+The Gaussian two-sided Mills estimate and this bound give dominated
+convergence after multiplication by L exp(L/2), with an integrable
+Gaussian in z. The integral contributes the prefactor
+ Pr(S>s) ~ exp(1/4) exp(-sqrt(s)/2)/sqrt(pi s).
+Thus the finite positive moments are exactly orders below 1/2 for the
+ordinary noncollinear phases, below 1/4 for the opposite phase, and
+all orders for aligned phases.
+
+Reproducibility. python/scattering_quartic.py checks the quartic signs
+against 900 direct ordered double sums, compares three conditional CDFs
+against independent normal draws, and integrates the three sharp tails.
+python/scattering_moments.py checks 49 one-site mixed moments and moments
+0 through 4 for both one and two sites at ordinary, aligned and opposite
+phases. notes/scattering-numerical-checks.txt and
+notes/scattering-moment-checks.txt give the outputs. The Lean file proves
+the CDF reconstruction limit. The moment recurrences, absolute continuity
+and two-mode asymptotics are derived above.

@@ -1,0 +1,6 @@
+49 one-coordinate mixed moments agree with independent quadrature.
+one and two modes, raw moments 0..4 agree; angle, threshold 1.3 .6
+one and two modes, raw moments 0..4 agree; angle, threshold 0 1.2
+one and two modes, raw moments 0..4 agree; angle, threshold 3.14159265 .4
+iteration one CDF-polynomial expectation, n= 1 1.01863588162049
+iteration one CDF-polynomial expectation, n= 2 1.00124206798759
