@@ -1,0 +1,27 @@
+For mo-510614.R1.H1, the finite combinatorial hypothesis of the signed
+reduction is now proved in Lean. The source file lean/LISFinitePivot.lean
+imports the reduction reductions/mo-510614.R1.H1.R1.lean and declares
+OMA.solution with type OMA.R_mo_510614_R1_H1_R1.H1.
+
+For a uniform permutation of size n, let M be the minimum of the first
+values (in 1-based ranks) among all its longest increasing subsequences.
+Reflect in the antidiagonal to turn M>k into exclusion of the last k
+possible endpoints. The least ending value of a longest prefix chain
+specifies a unique pivot position. The pivot forces an empty rectangle.
+Removing the two strips leaves a core permutation and two rank sequences.
+One extension never adds to the first row. The transposed right extension
+adds to the first row on its first step and then avoids it.
+
+The proof constructs the correspondence between permutations and pairs
+of ballot words of equal shape, including inversion symmetry. Summation
+over each strip gives integer branching multiplicities. Summing the
+products over the core shapes and dividing by n! gives exactly the
+finite pivot formula. The proof also identifies the kernel average
+of the first-row transition probability with E[L_(m+1)]-E[L_m].
+All finite sizes, including empty cores and strips, are covered.
+
+The other hypothesis of the reduction is the one-step first-row mean
+sqrt(m+1)(E[L_(m+1)]-E[L_m]) -> 1. Together with the finite theorem,
+it gives P(M>t sqrt(n)) -> exp(-t)/(1+t) for every t>0, as shown in
+the parent reduction. Proposition 2.8 of Marciniak, Maślanka and Śniady,
+arXiv:2005.13824, gives the needed one-step limit for row zero.
