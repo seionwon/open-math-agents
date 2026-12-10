@@ -1,0 +1,83 @@
+Local uniqueness and sharp finite-barrier tests for first exits
+MathOverflow 195198.  https://mathoverflow.net/questions/195198
+
+Fix m>=2 and jump magnitudes at most m. In a neighbourhood of the
+symmetric nearest-neighbour law, zero drift and fairness at distances
+1,...,m-1 force symmetry of the entire jump distribution. The same
+holds locally at a generic symmetric law. Globally, any asymmetric
+law satisfying these m constraints belongs to a proper algebraic
+subset of the probability simplex. The constraints are locally
+independent: arbitrarily close to a strictly positive symmetric law
+near the nearest-neighbour law there are asymmetric zero-drift laws
+fair at 1,...,m-2 whose distance m-1 is biased. Thus the number of
+initial barriers in the width-four, five and six certificates is sharp.
+These statements apply in arbitrary finite dimension m.
+
+Delete holds by conditioning on a genuine jump; this leaves first-exit
+sides unchanged. Write s_j=p(+j)+p(-j), d_j=p(+j)-p(-j). Set
+H_n(x)=Pr_x(right exit)-Pr_x(left exit), extending H_n by -1 at
+x<=-n and +1 at x>=n. Let G_n=(I-Q_n)^{-1}, where Q_n is the
+interior transition matrix. This inverse exists at every nonconstant
+law: a block of sufficiently many repeats of any supported nonzero
+step forces an exit from every interior start, giving geometric decay
+of the survival probability. Put f(x)=-H_n(-x), the signed harmonic
+solution for the reflected increments. The boundary values of f and
+H_n agree, and subtracting their first-step equations exactly gives
+
+   n H_n(0) = sum_{j=1}^m C_{n,j}(p) d_j,
+   C_{n,j}(p) = (n/2) sum_{|x|<n} G_n(0,x) [f(x+j)-f(x-j)].
+
+Indeed the Dirichlet residual of f under the original transition law
+is sum d_j[f(x+j)-f(x-j)] and H_n(0)-f(0)=2H_n(0). Each C is
+rational in the masses: the finite linear system computes H_n and
+G_n, with denominator powers of det(I-Q_n). Stack the drift row
+(1,...,m) above rows C_n for n=1,...,m-1 to form a square matrix.
+The left sides are the drift and the scaled exit biases, exactly.
+
+At the symmetric nearest-neighbour law, H_n(x)=clip(x,-n,n)/n and
+G_n(0,x)=n-|x| on the interior. The first function satisfies the
+Dirichlet equation, while the second has zero Dirichlet boundary and
+discrete Laplacian a single unit at the origin; the killed operator
+is self-adjoint. Put B(j)=binom(j+1,3) for j>=0, zero for j<0.
+Reflection and the two linear tails of the clipping function give
+
+  C_{n,j}= n^2 j-B(j)+2B(j-n)-B(j-2n).
+
+For detail, the tent weights sum to n^2 and the clipped linear sum
+loses sum_k tent(n,k)(j-k)_+, with k=n-x and
+tent(n,k)=k-2(k-n)_++(k-2n)_+ for k>=0. The convolution
+sum_{k=0}^j k(j-k)=B(j) proves the formula.
+
+The stacked matrix now has determinant (-1)^{m-1} 2^{m-2}.
+Subtract n^2 times the drift row from each bias row. The last bias
+row becomes -B(j); subtract it from each preceding bias row.
+The residual n-th row vanishes for j<=n+1 and has entry 2 at j=n+2.
+Moving the last row to second place leaves a triangular lower-right
+block with diagonal 2, and the first two columns of the top block
+are (1,0)^t and (2,-1)^t.
+
+Consequently the rational determinant is nonzero at the reference
+law. Clearing Dirichlet denominators gives a fixed polynomial in
+the masses which is nonzero on the full simplex and also on its
+symmetric affine subspace. Every asymmetric fair law has d!=0 in
+the kernel and thus belongs to its zero set. At any symmetric point
+off that set, an entire neighbourhood retains nonzero determinant.
+Continuity permits a strictly positive symmetric point off the set:
+move slightly into the simplex from the nearest-neighbour law.
+Fix its positive s_j and vary only d. The map from d to the drift
+and scaled biases is C(d)d, with Jacobian C(0) at zero. The ordinary
+real inverse function theorem gives laws realizing (0,...,0,t) for
+every sufficiently small t!=0. Positivity is preserved since all
+coordinates were strictly positive, the drift and first m-2 biases
+vanish, and the last bias does not. This supplies the sharpness claim.
+
+The Lean modules WalkGreenResponse and WalkAntisymmetricResponse
+prove the exact residual and secant identities for the original
+product-space first-exit law. WalkSimpleExit, WalkSimpleGreen and
+WalkSimpleKernel identify the reference harmonic function, inverse
+row and full response coefficients. WalkResponseRank proves the
+matrix has trivial kernel, and WalkResponseKernel proves the cubic
+convolution. The algebraic exceptional set and local inverse function
+argument above are written mathematical proofs. The standard-library
+check python/walk_response_exact.py verifies 49 exact determinants
+and 180 exact Dirichlet, inverse, and Cramer comparisons.
