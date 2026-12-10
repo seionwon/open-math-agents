@@ -1,0 +1,167 @@
+A fixed-displacement test of Polyakov's complex law of large numbers
+MathOverflow 203935, contribution by seionwon, December 2026
+
+Fix T,c>0. Let N be an integer, ε=T/N, z_j=x_j−ic, w(x)=z⁻²exp(iεz),
+S=−iε Σ_j z_j⁻¹ and Φ(R,s)=s⁻²exp(−R²/s). Write E_N for integration
+against the complex product weight divided by its total mass. Put
+A_N(R)=E_N Φ(R,S), μ_N=E_N S and B_N(R)=Φ(R,μ_N). These quantities have
+the following behavior.
+
+* μ_N=T²/(2N). For every N≥5, A_N is nonnegative, independent of c,
+  continuous, and zero throughout |R|≥T. B_N is strictly positive.
+* For each fixed real R≠0, A_N(R)/B_N(R) tends to zero. Both A_N(R)
+  and B_N(R) tend to zero, so an additive comparison there also tends
+  to zero.
+* For R=Tr/√N, the ratio tends to one locally uniformly in r. More
+  precisely it is 1−[1−2r²+(2/3)r⁴]/N+O_K(N⁻²) for |r|≤K.
+* At R=0 the ratio tends to one although A_N(0)−B_N(0)
+  =−4N/T⁴+4/(3T⁴)+O_T(N⁻¹).
+* The transition in relative accuracy occurs at |R| of order TN⁻¹/⁴.
+  If N¹/⁴ |R_N|/T→a<∞, the ratio tends to exp(−2a⁴/3).
+  When |R_N|/T→0 and N¹/⁴ |R_N|/T→∞ it tends to zero.
+
+1. Normalization and absolute convergence
+
+For k≥0, closing the contour in the upper half-plane of x gives
+
+  J_k = ∫ z⁻²⁻ᵏ exp(iεz) dx = 2πi (iε)^(k+1)/(k+1)!.
+
+The arc has length O(L) and integrand O(L⁻²⁻ᵏ) on a semicircle of
+radius L in x, uniformly in the upper half-plane. The pole at x=ic is
+inside. Thus J_0=−2πε and E_N(−iε/z_j)^k=ε^(2k)/(k+1)! for a single
+site (parentheses mean the kth moment). In particular μ_N=Nε²/2.
+
+Re S=εc Σ|z_j|⁻²>0. Hence |exp(−R²/S)|≤1 and |S|⁻²≤(Re S)⁻².
+AM–GM bounds the absolute value of the integrand by a constant times
+∏ (x_j²+c²)^(−1+2/N), integrable when N>4. The same majorant controls
+the joint Gaussian Fourier inversion below. All integrals here are
+absolutely convergent under this sufficient condition.
+
+2. Identification with a positive four-dimensional random flight
+
+For u≥0, termwise integration of exp(iεu/z) at one site gives
+
+  J_0⁻¹ ∫ w(x) exp(iεu/z) dx
+       = Σ_{k≥0} (−ε²u)^k/[k!(k+1)!] = b(2ε√u),
+  b(t)=2J₁(t)/t, b(0)=1.
+
+Absolute summability follows from |z|≥c and integrability of |w|.
+If U is uniform on the unit sphere in ℝ⁴, its first coordinate has
+density (2/π)√(1−v²) on (−1,1). Its even moments are
+(2k)!/[4^k k!(k+1)!], by the elementary beta integral. Thus b(|ξ|)
+is exactly E exp(iξ·U). For y=(2R,0,0,0),
+
+  ∫_{ℝ⁴} exp(−S|ξ|²+iξ·y) dξ = π² Φ(R,S).
+
+This follows from the real Gaussian integral by holomorphy for Re S>0.
+Fubini applies since the absolute integral over ξ equals π²/(Re S)²
+before the absolute product weights are integrated. Write p_N for
+the Lebesgue density of U_1+···+U_N, with independent directions. Then
+
+  A_N(R) = π² ε⁻⁴ p_N((R/ε)e₁).
+
+Indeed, the inverse transform of b(2ε|ξ|)^N is the density of
+2ε ΣU_j. The factor (2π)^4/π² times (2ε)^−4 is π²ε⁻⁴.
+The same Fubini bound gives |b(|ξ|)|^5 integrable in ℝ⁴ by applying
+the argument at N=5 (any fixed ε,c>0). Fourier inversion supplies a
+continuous bounded version of the five-step density and all later ones.
+Its support is the closed ball of radius N. Continuity makes the density
+zero on the boundary too. This proves the exact compact-support claim.
+
+A separate check uses only contour translation. Shift all z_j to
+height −h with h≥c. For mixed intermediate heights in [c,h],
+Re S≥εc Σ|z_j|⁻², so the same AM–GM bound justifies Fubini. For each
+single contour, the other sites give a fixed positive lower bound for
+Re S, and vertical connectors vanish as O(L⁻²). On the common line,
+|S|²≤Nε²Σ|z_j|⁻² gives Re(1/S)≥h/T. Scaling x_j=h t_j bounds the
+whole integral by C_{N,ε} h^(2−N) exp(h(T−R²/T)). Sending h→∞ proves
+vanishing for |R|≥T independently of the spherical representation.
+
+3. Fixed nonzero R
+
+Let r=|R|/T∈(0,1). Put M(s)=E exp(s U_1·e₁)=2I₁(s)/s. The coefficient
+comparison (k+1)!≥2^k, strict for k≥2, yields M(s)<exp(s²/8) for s>0.
+The s-tilted N-step density is p_{N,s}(x)=exp(sx₁) M(s)^−N p_N(x).
+Its supremum is bounded by that of the tilted five-step density, by
+convolution with a probability measure. Taking s=4r in the change of
+density thus gives
+
+  p_N(Nr e₁) ≤ C_r exp{−N[4r²−log M(4r)]},
+  4r²−log M(4r)>2r².
+
+B_N(R)=4N² T⁻⁴ exp(−2Nr²). The polynomial factor N² left in the
+comparison is dominated by the strict exponential improvement. This
+proves the fixed-displacement ratio with no large-deviation theorem.
+Use compact support for r≥1.
+
+4. The central profile and its first corrections
+
+Set Z_N=2ΣU_j/√N. Its covariance is the identity. Write g(x) for the
+standard Gaussian density on ℝ⁴. A_N(Tr/√N)/B_N(Tr/√N) is the ratio
+of the density of Z_N to g at x=2r e₁. The entire series for b gives
+
+  log b(v)=−v²/8−v⁴/384−v⁶/9216+O(v⁸).
+
+Consequently the Fourier transform of the density, to its second
+correction, is exp(−|t|²/2) times
+
+  1−|t|⁴/(24N) + (|t|⁸/1152−|t|⁶/144)/N².
+
+The integral of the absolute remainder is O(N⁻³). To see this, on
+|t|≤N^(1/20) use Taylor's theorem with an integrable bound of the form
+C N⁻³ exp(−|t|²/4) times a fixed polynomial in |t|. From there to
+δ√N use |b(2|t|/√N)|^N≤exp(−c₀|t|²). Above δ√N rescale and bound
+the tail by O(N² q^(N−5)) times the integral of |b|^5, where q<1.
+The strict gap follows from the spherical slice density, which gives
+|b(v)|<1 at v≠0 and b(v)→0 at infinity.
+
+The first correction in position space is −Δ²g/(24N). Evaluating the
+Gaussian derivatives at 2r e₁ gives the polynomial in the opening
+claim. At the origin the fourth, sixth and eighth radial moments of a
+standard four-dimensional Gaussian are 24, 192 and 1920. Hence the
+ratio there is 1−1/N+1/(3N²)+O(N⁻³). Multiplication by 4N²/T⁴ gives
+the claimed additive error.
+
+5. The moderate-deviation transition
+
+For r near zero choose s=s(r) with (log M)'(s)=r. Strict positive
+variance and analyticity give a unique s there. Let H_s be the
+covariance matrix of one tilted direction. A centered local CLT at
+its mean, uniform for s in a neighborhood of zero, gives
+
+  p_N(Nr e₁) =
+    exp(−NI(r)) (2πN)^−2 (det H_s)^−1/2 (1+o(1)),
+  I(r)=sr−log M(s).
+
+Here is one direct justification of uniformity. Center the tilted
+characteristic function. Near the origin its Taylor expansion through
+order two has a uniform cubic remainder since the steps are bounded,
+and H_s is uniformly positive definite. On compact frequency annuli its
+modulus has a uniform gap from one, since the tilted sphere has the same
+support as the original. The characteristic functions tend uniformly to
+zero at infinity: the continuous compactly supported five-step tilted
+densities form a compact family in L¹, so their Fourier transforms have
+uniform Riemann–Lebesgue decay. Their uniformly bounded L² norms also
+give a uniform integral bound for the tenth power of the one-step
+characteristic functions, by Plancherel. The same three frequency
+regions as in the central limit proof now give the displayed formula
+by Fourier inversion.
+
+H_0=I₄/4 and log M(s)=s²/8−s⁴/384+O(s⁶), whence
+I(r)=2r²+(2/3)r⁴+O(r⁶). The determinant prefactor relative to the
+untilted Gaussian tends to one as r→0. The two transition claims follow.
+
+Prior discussion and reproducibility
+
+A. M. Polyakov, Gauge Fields and Strings, §9.1, especially (9.15)–(9.18):
+https://rgjha.github.io/gallery/Polyakov_GFS.pdf#page=166
+MathOverflow question and its link to the contemporary discussion:
+https://mathoverflow.net/questions/203935
+PhysicsOverflow answers by Ron Maimon and Arnold Neumaier (2015):
+https://web.archive.org/web/20161118111422/http://www.physicsoverflow.org/30561
+Those answers discuss Fourier heuristics and analytic continuation.
+The calculation above evaluates the specified singular test function
+and resolves the separate scales of its relative and additive errors.
+The companion polyakov_integral_check.py compares the original contour
+moments and multiplier with spherical slice quadrature, then computes
+the central correction by independent radial Fourier integration.
