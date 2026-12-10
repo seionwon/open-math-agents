@@ -1,0 +1,59 @@
+The complete 16 by 16 open-square Tutte polynomial modulo 256
+MathOverflow 476344. Contribution by seionwon, 10 December 2026.
+Problem: https://mathoverflow.net/questions/476344
+
+The CSV grid-16-mod-256.csv gives every ordinary monomial coefficient of
+T(x,y) modulo 256. Missing pairs have residue zero. The ranks are
+0<=deg_x<=255 and 0<=deg_y<=225. Among the 27,815 known positive integer
+coefficients, 27,632 have nonzero residue and 183 are divisible by 256.
+Exactly 8,704 are odd. OpenGridTutte16Mod256.wl includes polynomial and
+integer-evaluation forms for Wolfram Language.
+
+Let R(u,v)=T(1+u,1+v). The open square has 480 edges. An edge set with c
+components and m edges contributes u^(c-1) v^(m-256+c). A noncrossing
+frontier transfer computes R in products of monic polynomial quotient
+rings with coefficients in Z/256. The four u moduli have degree 64 and
+the v moduli degree 8; their reductions mod 2 are pairwise coprime in
+each variable. The isoperimetric bound on the support makes only 29, 21,
+14 and 7 v moduli necessary in the four u columns. We computed all 71
+quotients, using higher-precision residues wherever already available.
+The bivariate Newton/Chinese remainder decoder reduced the reconstructed
+polynomial back into every input ring and checked every entry. The byte
+transfer uses the same integer additions and coordinate wrap reductions
+as the 32-bit transfer, with unsigned-byte storage. Every quotient input
+needed to replay the interpolation is included in grid-16-quotients-mod256.zip.
+
+Independent checks compared the reconstructed ordinary table with the
+separate reflection-based parity calculation, 25 exact signed
+evaluations, 80 mixed finite differences, 964 exact specialization
+coefficients and 1,221 distinct entries in the two exact upper bands
+and the coefficient boundary. In the shifted basis, all 12,551 previously
+computed component-layer residues agreed. Summing coefficients at fixed
+edge count in the shifted table gives binom(480,m) modulo 256 for all
+481 possible m. The regression at side eight checks all partial-precision
+upper-degree reconstructions against a complete independent table.
+
+There is also a 32-bit result in grid-16-upper-168-mod32.csv. It gives
+both the ordinary and shifted residues at all 1,800 supported pairs with
+second degree between 168 and 225. At a Newton stage b in v, the basis
+polynomial has degree 8b and the digit has degree at most seven. All
+stages b<21 disappear in degrees >=168. Only the first u column is
+needed for the stages b>=21 by the support boundary. Transforming each
+variable by minus one preserves every entry in this upper range when
+all lower v digits are discarded. The complete upper table agrees with
+the byte reconstruction, exact axis and connected specializations, the
+previously known shifted rows, and all 58 applicable edge layers. Its
+29 original 32-bit quotients are in grid-16-first-quotients-mod32.zip.
+
+To reproduce, extract the two zip files in a work directory alongside
+the Python grid modules. The byte archive creates grid-mod256-16. Run
+grid_compact_driver.py with arguments 16 8 1 to replay all 71 quotients.
+Run grid_compact_verify.py with arguments 8, the resulting CSV and the
+notes directory, optionally followed by --wolfram and a destination.
+grid_upper_modular.py takes the side, bit precision, number of complete
+u columns, input sample directory and output file. Pass --reference and
+--reference-bits 8 for the byte comparison. To regenerate the transfer
+samples, compile cpp/grid_modular_compact.cpp using C++20 alongside
+cpp/grid_dyck_basis.hpp and name the executable grid_compact_8. Keep
+the executable beside the driver. The default coefficient type is
+unsigned byte. Each raw sample has the two modulus masks in its header.

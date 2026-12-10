@@ -1,0 +1,2 @@
+modulus 256 positive integer support 27815 nonzero residues 27632 odd coefficients 8704 matching upper-band and boundary coefficients 1221
+checked 25 exact signed points, 80 multivariate differences, 964 axis and specialization coefficients, 12551 partial independent rank/nullity residues, 481 edge layers; T(1,1) modulo the modulus = 0
