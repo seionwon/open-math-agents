@@ -1,0 +1,65 @@
+Exact uniform sampling of symmetric plane partitions with a binary height bound
+seionwon, December 2026
+https://mathoverflow.net/questions/206630
+
+The sampler ranks and unranks every transpose-symmetric plane partition in an a by a by c box. A single uniform integer in the rank interval generates a uniform array. The running time is polynomial in a and log(c+a+2). In particular, the dependence on c is polylogarithmic for every fixed a. The algorithm reads the binary height directly and stores the heights of the cells.
+
+    python3 symmetric_plane.py count 3 4
+    python3 symmetric_plane.py unrank 3 4 37
+    python3 symmetric_plane.py sample 3 4
+    python3 symmetric_plane.py rank 4 '[[4,3,2],[3,2,1],[2,1,0]]'
+    python3 symmetric_plane_check.py
+
+The program uses only the Python standard library. A box with a=0 or c=0 has one filling. Pass a uniform integer generator to sample(a,c,random_below) to supply your own randomness.
+
+Diagonal slices
+
+Write each successive diagonal in increasing order and add 0,1,... to its entries. A row x then consists of r strictly increasing particles. The main diagonal satisfies 0 <= x_0 < ... < x_(a-1) < H, where H=a+c. The next row y satisfies x_i <= y_i < x_(i+1). Reading the diagonals in reverse order and subtracting the offsets reconstructs the upper triangle. Transposition fills the lower triangle. Thus the array is equivalent to an interlacing chain ending in the empty row.
+
+For a row z of length r let W(z) be the determinant of the matrix with entries binom(z_i,j), with 0-based indices. Equivalently W(z)=Delta(z)/prod_(j<r) j!, where Delta(z)=prod_(i<j)(z_j-z_i). It counts every continuation below that row. Indeed, restrict each particle y_i of the next row to any subinterval [l_i,h_i] of [x_i,x_(i+1)-1]. By multilinearity in the rows, the sum of W(y) is the determinant with entries
+
+    binom(h_i+1,j+1) - binom(l_i,j+1).
+
+For the unrestricted intervals this determinant is W(x). Subtract consecutive rows of the binomial matrix for x, working from bottom to top, then expand its first column, whose first entry is one and all other entries are zero. Together with the empty determinant this proves the continuation count by induction. A singleton interval fixes a previously selected particle.
+
+The free row
+
+Suppose z_0,...,z_(k-1) are already chosen on the main diagonal. There remain r=a-k particles in [L,H). Set P(t)=prod_(j<k)(t-z_j), and phi_i(t)=P(t)(t-L)^i for i<r. The total continuation count with all remaining particles at least L is
+
+    Delta(z) / prod_(j<a) j!  times Pf(A).
+
+For i<j<r put A_ij=sum_(L<=s<t<H)(phi_i(s)phi_j(t)-phi_j(s)phi_i(t)). If r is odd append a final column A_i,r=sum_(L<=s<H)phi_i(s). Make the matrix skew-symmetric. For r=0 use Pf(empty)=1. This is the discrete de Bruijn identity: write the skew matrix as V J V^T with J all ones strictly above the diagonal, then apply the Pfaffian minor-summation formula. Each even principal minor of J has Pfaffian one, by expansion along the first row. In odd order append one final dummy column and its unit vector. The surviving determinants are precisely the ordered Vandermonde products times the P weights. The orientation is fixed by the increasing particles.
+
+References for the Pfaffian identity are N. G. de Bruijn, On some multiple integrals involving determinants, and M. Ishikawa and M. Wakayama, Minor summation formula of Pfaffians.
+https://pure.tue.nl/ws/files/1920642/597510.pdf
+https://tus.elsevierpure.com/en/publications/minor-summation-formula-of-pfaffians/
+
+Large heights and random access
+
+For fixed L and prefix, each entry of A is a polynomial in h=H-L of degree at most 2a. Discrete summation of a polynomial raises its degree by at most one. Compute the entries at h=0,...,2a using prefix moments, then evaluate at the desired h by integer Lagrange interpolation. In the range h>2a the coefficient of the value at j is (-1)^(2a-j) binom(h,j) binom(h-j-1,2a-j). Smaller h uses the direct prefix computation. A fraction-free skew elimination evaluates the Pfaffian with exact divisions.
+
+To choose the next free-row particle <=t, subtract the tail count with lower endpoint t+1 from the entire remaining mass. In the lower rows the determinant directly gives the mass for the current interval ending at t. Binary search partitions the rank interval into contiguous blocks of these sizes. Subtract the mass of earlier blocks and continue until one array remains. Ranking adds the same earlier blocks in reverse. The bijection gives exact uniformity with no stratification bias.
+
+There are a(a+1)/2 choices and O(log(c+a+2)) cumulative-count queries per choice. Each query costs O(a^3) integer arithmetic operations, including polynomial summation or binomial determinants. Bareiss and Pfaffian elimination store minors of matrices of order O(a). The moment and binomial bounds give O(a^2 log(c+a+2)) bits per intermediate integer, including elimination products. These bounds give polynomial bit complexity. With one cube-orbit change per chain per update, monotone coupling from the empty and full fillings must close an initial rank gap c*a(a+1)/2. Each update can close it by at most two. Thus for fixed positive a the direct sampler improves the height dependence of this local coupling.
+
+Recovering the boxed product
+
+The same free-row formula gives a short algebraic proof of the classical count. Let F(H) be the sum of W(z) over all a particles in [0,H). Use the basis v_i(t)=binom(t,i), so F(H) is itself the de Bruijn Pfaffian. Its entries are rational polynomials in H. A two-index entry has degree at most i+j+2, and the appended one-index entry has degree at most i+1. Every Pfaffian term has degree at most d=a(a+1)/2.
+
+For an integer 0 <= s < a, every ordinary index i >= s gives a zero row and column at H=s, since v_i vanishes at the s evaluation sites. In each perfect matching these a-s indices use at least ceil((a-s)/2) separate entries. Hence (H-s)^ceil((a-s)/2) divides F.
+
+At H=-s use v_i(t)=binom(t+s,i) instead. This translation is a unit triangular change in the binomial basis and preserves every ordered determinant, so it gives the same polynomial F. Polynomial continuation of a single sum to -s is the negative of the sum over -s,...,-1. For the alternating double sum use its first difference (sum_(u<t) v(u)) wedge v(t). Summing backwards yields the negative alternating sum over ordered pairs in [-s,0), with diagonal terms zero. Thus each i >= s again gives a zero row and column at H=-s. This proves the same multiplicity there.
+
+The roots, counting zero once, are exactly the multiset a-1-i-j for 0 <= i <= j < a. For s>=0 their multiplicities follow by counting pairs i+j=a-1-s. Reflecting i,j to a-1-j,a-1-i gives the negative roots. These multiplicities exhaust the degree bound d. At H=a there is one row, 0,1,...,a-1, whose binomial determinant is one. Normalization gives
+
+    F(a+c) = prod_(0<=i<=j<a) (c+i+j+1)/(i+j+1).
+
+This derivation uses polynomial and Pfaffian identities. The ranking algorithm provides a constructive sampling bijection. The local hook-content-style bijective proof sought in the question is a separate enumerative objective. For context see C. Krattenthaler, Plane partitions in the work of Richard Stanley and his school, and the perfect Schur-process sampler of Betea et al.
+https://www.mat.univie.ac.at/~kratt/akkomb/stanplan.pdf
+https://arxiv.org/abs/1407.3764
+
+Verification
+
+PlaneRows.lean proves the bijection between symmetric square arrays and diagonal interlacing heights. PlaneDet.lean proves the restricted-interval determinant, branching, equality of the binomial determinant with the enumerated chain count, and its Vandermonde form. Each was checked with the project's pinned Mathlib and the standard three kernel axioms. The Pfaffian reconstruction, total product and polynomial runtime are justified in the argument above. The formal project statement asks for a polynomial-time multitape machine that unpacks a uniform rank. A full Turing-machine proof remains open here.
+
+The separate checker enumerated every plane partition in 38 small boxes (3,198 fillings), checked all ranks and inverse images, compared 8,331 free-row prefix thresholds with direct sums, and checked 400 lower-row subinterval determinants and 125 signed Pfaffian matrices. The largest height round trip used 10^300. Exact checks and the reproducible matrix digests are in symmetric-plane-validation.txt.

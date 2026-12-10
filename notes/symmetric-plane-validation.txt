@@ -1,0 +1,9 @@
+38 small boxes, 3198 matrices, all ranks and inverse images verified
+8331 Pfaffian prefix/threshold counts matched direct determinant sums
+400 restricted lower rows matched direct enumeration
+125 independent Pfaffian recursions and determinant squares checked
+side=12 height_bits=5 count_bits=155 matrix_sha256=bf292eb437681a762cc9f6de58897ef6eb8d7fee3b0743660b59da381320f733
+side=8 height_bits=20 count_bits=617 matrix_sha256=e2573a7c152de967eb6353586e8346b0de9b6b44d0d4b1028df1de0fd05d36f5
+side=5 height_bits=84 count_bits=1214 matrix_sha256=77c647bbceed933d102c0683da67944ee154a0fc30f56c8063c03fee2718a519
+side=3 height_bits=333 count_bits=1985 matrix_sha256=7da9891fa127a16d0868736aada7be0a245e39cb972793522f6de3d6975d0338
+side=2 height_bits=997 count_bits=2988 matrix_sha256=4fbd37c09d41f45407361810fb095d2d653cae5e113dc4dc9c3b4c85806f0b23
