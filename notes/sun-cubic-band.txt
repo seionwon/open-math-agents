@@ -1,0 +1,122 @@
+A cubic uniform cutoff for Sun's even-middle partition inequality
+MathOverflow 479342. https://mathoverflow.net/questions/479342
+
+Write a_k(m) for the number of partitions of m into k positive parts,
+P_m(x)=sum_{k>=1} a_k(m)x^{k-1}, and
+D_i(m)=[x^i](P_m^2-P_{m-1}P_{m+1}).
+
+Theorem. If i>=4 and m is even with m>=2^110 (i+2)^3, then D_i(m)>0.
+In particular the degree range certified at every even m grows at least
+as a constant times the cube root of m. The independent computations
+in the companion note prove positivity or equality at all positive even
+middle indices for each of the first 301 coefficients.
+
+We refine the root-of-unity proof in notes/sun-uniform-band.txt. Put
+A_k=1/(k!(k-1)!), K=i+2, B=2^18 K^3, H=4B. A term of degree k-1-u
+in a partition wave is said to have loss u. Its normalized coefficient
+is its coefficient divided by A_k.
+
+1. Uniform bounds at individual poles.
+
+At a nontrivial root zeta of order d<=k let e=floor(k/d), delta=k-e.
+The principal part is sum_h c_{zeta,e-h}/(1-q/zeta)^{e-h}, 0<=h<e.
+At radius rho=1/(16k^2) in t=1-q/zeta, the numerator of
+t^e F_k(zeta(1-t)) has modulus <2. The multiples of d in the
+denominator, after removing t, contribute d^e e! times a product of
+factors E_j with product |E_j|^{-1}<2, by the binomial estimate in
+the earlier note. Also d^e e!>=(k/6)^e since de>=k/2 and e!>=(e/exp(1))^e.
+
+For a nonmultiple j, |1-zeta^j|>=4/d and |(1-t)^j-1|<=2k rho.
+The perturbed modulus is at least (31/32)|1-zeta^j|. Each complete
+block of d consecutive residues contributes exactly d to the product
+of unperturbed nonzero moduli. For the remaining b<d distinct residues,
+the jth smallest modulus is >=4 ceil(j/2)/d>=2j/d. This follows from
+|1-exp(2 pi i h/d)|=2 sin(pi min(h,d-h)/d) and the two residues
+at each nonzero circular distance. The remainder product is at least
+(2/d)^b b! >= (2b/(exp(1)d))^b >= exp(-d/2), with empty product 1.
+The last inequality minimizes the real logarithm over b>=0.
+Consequently the inverse product over nonmultiples is <=2^k.
+Cauchy's inequality now gives
+
+    |c_{zeta,e-h}| <= 4 * 12^k k^{-e} (16 k^2)^h.
+
+The associated binomial polynomial has denominator (e-h-1)!.
+In normalizing, k! <= k^k and (k-1)!/(e-h-1)!<=k^{delta+h}.
+The elementary symmetric coefficient at additional loss v is <=k^{2v}.
+Thus the power of k in each normalized bound is
+2delta+3h+2v<=3u for u=delta+h+v. Since k<=2u, there are <=4^u
+roots, 12^k<=144^u, and at most 2^u choices of h. The numerical
+factors 4 and 16^h cost at most 4^u and 16^u. Together these are
+bounded by (73728 k^3)^u. The smooth root at 1 costs at most
+(128 k^3)^u by the earlier estimate, with normalized leading term 1.
+Adding gives the bound (2^18 k^3)^u for the sum of absolute normalized
+coefficients from all poles at every u>=1. For k=1 its smooth
+polynomial is the constant 1 on all positive arguments.
+
+Expansion at m-1 or m+1 costs at most a further factor 2^u at
+positive loss u (use binom(k-1-v,u-v)<=k^{u-v} at loss v).
+Convolving two factors and adding the two products therefore costs
+at most 2 H^u A_k A_l at loss u for each k+l=i+2. This also bounds
+any subcollection of the expanded terms before cancellations.
+
+2. Cancellation among the smooth terms.
+
+Write S=sum_{k+l=i+2} A_k A_l. With a=k-1 and b=l-1, the normalized
+weights A_k A_l/S equal binom(i,a)binom(i+2,a+1)/binom(2i+2,i+1).
+Under these weights E[(a-b)^2]=i(i+2)/(2i+1)<=i. Symmetrize the two
+shifted factors by interchanging k and l. For monomials with degrees
+u,v, the difference between the unshifted product and the average
+of the two shifts has zero terms of odd loss and zero constant loss.
+At shift loss two its coefficient is (u+v-(u-v)^2)/2. At any
+even shift loss s>=4 its coefficient has modulus <=i^s by Vandermonde.
+Applying the loss-two formula to the leading smooth monomials gives
+b_i=i(i-1)/(2(2i+1)) after division by S m^{i-2}.
+
+At individual smooth losses r,t with q=r+t>=1 we have u=a-r, v=b-t,
+and coefficient size at most A_k A_l B^q. Among admissible pairs,
+the absolute loss-two multiplier is bounded by i/2+(a-b)^2+q^2.
+Taking all weights on the right bounds its contribution by 2i+q^2.
+The total error with shift loss two is thus at most
+
+    sum_{q>=1} (q+1)(2i+q^2)(B/m)^q <= i/64
+
+for m>=2^110 K^3, since B/m<=2^-92 and (q+1)^3<=8^q.
+All even shift losses s>=4 contribute at most
+
+    (1-B/m)^(-2) (1-i/m)^(-1) i^4/m^2 <= 4i^4/m^2 <= i/64.
+
+It follows that the complete smooth contribution, in the same units,
+is >=b_i-i/32 >= i/8 for i>=4.
+
+3. Nontrivial waves.
+
+The exact total of the nonsmooth terms at losses one and two was
+derived in notes/sun-uniform-band.txt. In units of A_i m^{i-2} it is
+
+    (-1)^m m + i(i-1) [(-1)^m(i^2-i-8)/8 + v(m)/3],
+
+where v is 2 if 3 divides m, and -1 otherwise. This is positive
+at even m for i>=4. We bound the absolute tail from loss three.
+
+Call a pair exterior if min(a,b)<=i/4. Its total weight is at most
+2(2i+3) exp(-i/8) <=4K exp(-i/8). Indeed the second binomial is
+<=2^{i+2}, the central denominator is >=4^{i+1}/(2i+3), and the
+lower tail of a Binomial(i,1/2) at i/4 has probability <=exp(-i/8).
+For the last bound use Markov's inequality on exp(i/2-X) and
+cosh(1/2)^i<=exp(i/8). By the geometric loss bound the exterior
+remainder in units of S m^{i-2} is <=16 K exp(-i/8) H^3/m.
+At m_0=2^110 K^3 this is <=16*2^-50 K^7 exp(-i/8)<1/128:
+the real maximum of (i+2)^7 exp(-i/8) occurs at i+2=56 and is <2^36.
+
+For an interior pair the first possible nontrivial wave has loss
+at least min(k,l)/2>i/8. Its remainder is bounded in the same units
+by 4 m^2(H/m)^{max(3,i/8)}, decreasing in m>=m_0. For i<=24 this
+is <=4*2^-50*26^6<1/128. For i>=24 the same bound follows since
+(i+2)^6 2^{-90(i/8-3)} decreases there: the ratio for consecutive
+i is at most (27/26)^6 2^{-90/8}<1. The combined error is <1/64,
+whereas the smooth part contributes at least i/8 and the leading
+nonsmooth part is positive. This proves the theorem.
+
+All arguments use ordinary finite rational partial fractions at each
+fixed degree. The constants serve to give a single explicit range.
+The middle degrees at a general even index remain open.

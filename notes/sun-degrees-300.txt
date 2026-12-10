@@ -1,0 +1,63 @@
+The first 301 coefficients of Sun's partition inequality at all even middle indices
+MathOverflow 479342. https://mathoverflow.net/questions/479342
+
+For all n>=1 and 0<=i<=300, the coefficient of x^i in
+P_{2n}(x)^2-P_{2n-1}(x)P_{2n+1}(x) is nonnegative. The coefficient of
+x^{k-1} in P_m is the count of partitions of m into k positive parts.
+Degree zero is identically zero. The exact certificates here extend the
+all-n result through degree 80. They use one polynomial per degree to
+bound all residues simultaneously. The largest tail origin n in the
+three blocks of 100 degrees is respectively 61, 146 and 256.
+
+Write a_k for the restricted partition count. As in the 80-degree
+certificate, its generating function is F_k=q^k/prod_{j<=k}(1-q^j).
+The coefficient sequence splits into rational polynomial waves grouped
+by the order d of the poles. Denote the polynomial for residue r by
+W_{k,d,r}(m). For k=1 use the constant 1, valid for positive m.
+For s=-1,0,1 set
+
+    A_{k,s}(n) = sum_{d=1,2} W_{k,d,s mod d}(2n+s),
+
+omitting unavailable d. These two waves are independent of n modulo d.
+For each remaining d and coefficient of n^t, take the largest absolute
+coefficient of W_{k,d,r}(2n+s) across residues r congruent to s modulo
+gcd(2,d). Sum these nonnegative bounds over d>=3 to form E_{k,s}.
+For n>=1 the exact error about A_{k,s}(n) then has absolute value
+at most E_{k,s}(n). Write |A|_* for the polynomial of absolute
+coefficients. An ordered product at shifts s,t and k+l=i+2 has error
+at most |A_{k,s}|_* E_{l,t}+E_{k,s}|A_{l,t}|_*+E_{k,s}E_{l,t}.
+Subtract these bounds for both products from the exact products of the
+two main waves, with signs + for (0,0) and - for (-1,+1). Summing over
+k gives the certified lower polynomial L_i(n) for the target.
+
+At q=+1,-1 the principal coefficients are computed by power-series
+division in t=1-q/zeta through the exact pole order, with a checked
+product identity modulo t^e. At every other primitive order d they
+are recovered modulo Phi_d^e: cancel precisely one Phi_d in each
+denominator factor divisible by it and invert the complementary
+product modulo Phi_d^e. The code checks the inverse identity before
+lifting to coefficients using the binomial polynomial in the earlier
+note. A proper rational function is determined by its principal parts.
+Through k=45 an independent full rational-function decomposition
+reproduced every polynomial of every wave on every residue. Through
+i=107 both methods generated identical lower-polynomial records.
+
+The archived records give L_i exactly in rational power-basis form.
+Every coefficient of L_i(N_i+X) is nonnegative. On the finite head
+the counts are recomputed independently from the partition recurrence
+a_k(m)=a_{k-1}(m-1)+a_k(m-k), with a_0(0)=1. The checker verifies the
+actual coefficient is nonnegative and satisfies the lower bound
+through n=max(2i+8,N_i-1). This proves each entire infinite tail and
+its finite complement by exact arithmetic.
+
+Run with python-flint and the files in the python directory:
+
+    python sun_local_series.py envelope 1 300 sun-envelopes
+    python sun_package_envelope.py 1 100 sun-envelopes sun-envelope-1-100
+    python sun_package_envelope.py 101 200 sun-envelopes sun-envelope-101-200
+    python sun_package_envelope.py 201 300 sun-envelopes sun-envelope-201-300
+
+The three CSV files give thresholds and independent check ranges.
+Their matching bz2 files contain exact JSON records. The separate
+analytic proof in notes/sun-cubic-band.txt gives a uniform degree
+range growing as the cube root of the even middle index.
