@@ -1,0 +1,151 @@
+Counting the smallest LIS start by a pivot value
+MathOverflow 510614, pointwise survival step mo-510614.R1.H1
+
+For pi uniform in S_n, let M be the smallest possible first value of a
+longest increasing subsequence. Here values and positions start at one.
+The following is an exact integer formula, valid for n>=1 and 0<=k<=n.
+
+  n! P(M>k) = sum_{j=1}^{n-k} sum_{lambda partitions of n-k-j}
+                     U_k(lambda) U_{j-1}(lambda+e_1).                 (1)
+
+Write d(lambda) for the number of standard tableaux. U_0(lambda)=d(lambda).
+For h>0, sum U_{h-1}(mu) over all one-cell extensions mu of lambda in
+rows strictly below the first. Equivalently, U_h counts a final tableau
+and a path of h shapes from lambda with no first-row addition. For the
+empty partition, lambda+e_1 is the one-cell partition. Formula (1) needs
+only integer addition, multiplication, and the tableau dimensions.
+
+The pivot and the two strips
+
+Reflect the permutation diagram across its antidiagonal. This is a
+bijection of permutations. It reverses increasing chains and sends the
+first value v to the final position n+1-v. Thus M>k iff no longest chain
+ends in the last k positions of the reflected diagram. If k=n the event
+is empty. Otherwise consider the prefix of n-k positions. Its length-L
+longest chains have a smallest possible ending value y. Set j=n-y+1.
+
+Suppose the event occurs. The prefix then has the full LIS length L. A
+suffix value above y would extend a prefix chain ending at y, which is
+impossible. Hence the upper-right k-by-j rectangle is empty. The middle
+permutation in the first n-k positions and bottom n-j values has size
+m=n-k-j and width L-1. Indeed, revealing prefix values in increasing
+order first brings its width to L at y, and each value adds at most one.
+The remaining j-1 higher values cause no further growth. Revealing the k
+suffix positions, confined to low values, also gives no width growth from
+the middle permutation. A low suffix endpoint of a chain lies in the
+low-value region along with every earlier member of the chain.
+
+Conversely, impose an empty upper-right rectangle, one first-row growth
+at the first high value followed by no width growth on the high side,
+and no width growth on the suffix side. The prefix then has width one
+more than the full low-value region. All suffix endpoints lie in that
+region, so all longest chains end in the prefix. The first high value is
+exactly the pivot. The summands for different j are disjoint.
+
+For fixed j the probability of the empty rectangle is
+ W(n,k,j) = binom(n-j,k)/binom(n,k) = (m+k)!(m+j)!/(m! n!).
+Given emptiness, the standardized middle permutation is uniform in S_m.
+Given that permutation, the extensions on the two sides are independent.
+One chooses the k low suffix ranks and their order. Independently one
+chooses the j high prefix positions and their order. These choices
+reconstruct the whole permutation.
+
+Let lambda be the middle RSK shape. Given lambda, its insertion tableau
+P and recording tableau Q are independent, each uniform among d(lambda)
+standard tableaux. The low suffix extension depends only on P and its
+new ranks. The high extension, read in order of value in the inverse
+permutation, depends only on Q and its new position ranks. Here the
+ordinary symmetry of RSK interchanges P and Q under inversion. The two
+shape paths are consequently independent given lambda.
+
+In Plancherel growth from a shape lambda of size m, the probability of
+moving to mu on the next insertion is d(mu)/((m+1)d(lambda)). This follows
+by fixing the old recording tableau and extending it by the new cell;
+the final insertion tableau is arbitrary. Thus the probability of no
+first-row birth in k steps is
+
+ q_k(lambda) = m! U_k(lambda) / ((m+k)! d(lambda)).
+
+Write p_m(lambda) = d(lambda+e_1)/((m+1)d(lambda)). The high branch has
+probability p_m(lambda) q_{j-1}(lambda+e_1). Multiply the two branch
+probabilities by W(n,k,j) and by d(lambda)^2/m!. All factorial and
+dimension factors cancel except 1/n!. This proves (1).
+
+Passage to the survival law
+
+The only asymptotic input about diagrams needed below is the one-step
+mean sqrt(m+1) E p_m -> 1 under Plancherel measure. This is Okounkov's
+first-row growth asymptotic, also Proposition 2.8 of Marciniak, Maslanka
+and Sniady. Earlier project arguments obtain the same limiting law by
+local Poisson point processes or stationary Hammersley Busemann functions.
+The finite pivot sum permits a proof using only this scalar input.
+
+For the reverse probability r_{m+1}(nu), use d(nu-e_1)/d(nu) when the tip
+of row one is removable and zero otherwise. This is the conditional
+probability that the last step grew row one. Plancherel dimensions give
+
+ E p_m^2 <= 1/(m+1),     E r_{m+1}^2 = 1/(m+1),     E r_{m+1}=E p_m.
+
+For the first bound, summing d(lambda+e_1)^2 over lambda picks a subset
+of the shapes of size m+1. For the second, summing d(lambda)^2 runs over
+all shapes of size m. The one-step mean and the two bounds imply that both
+sqrt(m+1)p_m and sqrt(m+1)r_{m+1} converge in L2 to one. This is the
+dimension-vector Cauchy–Schwarz argument underlying conditional shape
+estimates in the cited paper.
+
+Fix t>0, k=floor(t sqrt(n)), d=1/sqrt(n), and c=1-d. On m=n-O(sqrt(n))
+the two L1 errors E|p_m-d| and E|r_{m+1}-d| are o(d), uniformly on any
+fixed compact range of the implied constant. A useful finite inequality is
+
+ E_{Pl_m} |q_h(lambda)-c^h|
+                <= sum_{i=0}^{h-1} E_{Pl_{m+i}} |p_{m+i}-d|.          (2)
+
+Apply the one-step recursion for q, split off the constant c^{h-1},
+and enlarge the substochastic no-birth transition to the full Plancherel
+transition for the nonnegative absolute error. Induction proves (2). In
+particular its left side is o(1) for h=O(sqrt(n)) in the above window.
+
+For j<=R sqrt(n) with R fixed, put m=n-k-j. With expectation over Pl_m,
+
+ E[q_k(lambda) p_m(lambda) q_{j-1}(lambda+e_1)]
+                       = d c^{k+j-1} + o(d),                          (3)
+
+uniformly over those j. To replace q_k by c^k, the cost is at most
+d E|q_k-c^k| + E|p_m-d|. To replace q_{j-1} after the forced first birth,
+change measure via E[p_m F(lambda+e_1)]=E[r_{m+1} F(nu)]. This costs at
+most d E|q_{j-1}-c^{j-1}|+E|r_{m+1}-d|. Replacing E p_m by d adds o(d).
+All the q values are in [0,1]. This proves (3) without conditioning a
+rare event on a particular tableau.
+
+For j/sqrt(n)=s in a fixed compact interval,
+ W(n,k,j)=product_{i<j}(1-k/(n-i)) -> exp(-t s) uniformly in s.
+Taking logarithms gives a uniform error O_R(n^{-1/2}), using
+k=t sqrt(n)+O(1). Also c^{k+j-1}=exp(-t-s)+o(1) uniformly.
+By (3) the partial sum tends to the integral from 0 to R of
+exp(-t)exp(-(1+t)s) ds.
+
+The tail past R sqrt(n) is uniformly small as R grows. For j<=n/2 use
+W<=exp(-k j/n) and the branch product <= E p_m <= 1/sqrt(m+1)
+<= 2/sqrt(n) for large n. Sum the geometric tail. For j>n/2 bound the
+total by n exp(-k/2), which tends to zero. Thus for every t>0,
+
+ P(M>t sqrt(n)) -> exp(-t)/(1+t).
+
+The signed standalone proof of integrable domination is at
+https://lefttosolve.com/api/submissions/1fa6b4fc8a31bbf39b8d1b20 .
+Together with that bound this gives E[M]/sqrt(n) -> integral_0^infty
+exp(-t)/(1+t) dt = 0.5963473623... . Formula (1) and the limiting
+argument above are mathematical proofs in prose. The linked signed
+Lean proof certifies the independent domination step.
+
+Checks and references
+
+The companion lis_pivot.py compares every individual (n,k,j) count,
+then separately checks the distribution of the minimum first value,
+over all 409,113 permutations of sizes 1 through 9. It verifies
+normalization and monotonicity through size 24. For n=8 the survival
+counts from k=0 to k=8 are 40320,17280,7096,2599,760,136,1,0,0.
+
+https://mathoverflow.net/questions/510614
+https://arxiv.org/abs/2005.13824
+https://wiki.lefttosolve.com/api/problem/mo-510614.R1.H1
