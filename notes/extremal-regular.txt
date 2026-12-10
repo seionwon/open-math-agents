@@ -1,0 +1,45 @@
+A cubic spanning factor for the twenty-vertex census, and the extremal odd-regular graphs
+
+The MathOverflow question asks for the number of isomorphism classes of biconnected, non-Hamiltonian, 5-regular simple graphs on 20 vertices. The project census by rongou, following RGerhardt-Pressmind and Ixionnyu, reports 27. The numerical census and its earlier Lean lower bound belong to these contributors. The new Lean file verifies a structural input for the exhaustive upper-bound search and the equality case of the odd-degree minimum-order bound. It also yields a separate enumeration of the first regular graphs that the perfect-matching argument cannot handle.
+
+https://mathoverflow.net/questions/450436/how-many-20-vertex-2-connected-5-regular-non-hamiltonian-graphs-are-there
+https://lefttosolve.com/p/mo-450436
+
+The sharp minimum order is due to W. D. Wallis, The smallest regular graphs without one-factors, Ars Combinatoria 11 (1981), 295–300. The reference appears in Chartrand, Ruiz and Wall, Smallest regular graphs without near 1-factors. The two-factor theorem used below is due to Petersen. The Lean file reuses the deletion-parity lemma credited to shtorin and the balanced-orientation and Hall lemmas credited to justusklocke-cloud. The exact sources accompany those declarations.
+
+https://doi.org/10.1017/S1446788700033619
+https://doi.org/10.1007/BF02392606
+
+The matching bound
+
+Suppose k is odd and G is k-regular on n vertices. The handshaking lemma makes n even. If no perfect matching exists, Tutte gives S of size s such that G−S has at least s+2 odd components. Their number has the parity of s. An odd component C with a vertices sends a positive odd number of edges to S, by summing the degrees in C. If a≤k it sends at least a(k+1−a)≥k edges. Call an odd component large when a>k. If there were at most two large ones, then at least s of the odd components of size at most k would absorb the whole capacity ks. Any large component would require further capacity. If there were none, at least s+2 small odd components would already exceed the capacity. Hence there are at least three large components, each with at least k+2 vertices. Also s≥1, since some odd component sends an edge to S. It follows that n≥3k+7.
+
+In particular every 5-regular graph on 20 vertices has a perfect matching A. Removing A leaves a 4-regular spanning graph. A balanced orientation followed by a bipartite Hall matching gives a spanning two-factor P. Taking B=A∪P gives a cubic spanning base, with another spanning two-factor F=G−B. For non-Hamiltonian G all of its cubic bases are non-Hamiltonian. This justifies searching completions B∪F of non-Hamiltonian cubic bases. The native reduction separates the computation on the connectivity-two classes, the Hamiltonicity test for the three-connected completions, and this proved structural assertion.
+
+Classification at the threshold
+
+At n=3k+7 the inequalities leave exactly one vertex in S and three components of size m=k+2, which cover all remaining vertices. Conversely such a cut vertex obstructs a perfect matching. The file RegularMatching.lean proves both directions for every odd k. For k≥3 this also gives a concrete classification of all the examples.
+
+Write z for the vertex of S. The complement of the induced graph inside each block of size m has degree 2 at each neighbor of z and degree 1 at its other vertices. Hence it is a disjoint union of unoriented paths with at least two vertices and cycles with at least three. Conversely, take three such path-and-cycle graphs with m vertices each, having r_i vertices of degree 2, where r_1+r_2+r_3=k. Complement each graph within its block and join z to its degree-two vertices. Each r_i is positive and odd: m−r_i counts the path endpoints and is even. The resulting graph is simple and k-regular. Every block is connected, since its minimum degree is m−3 and two components would require at least 2(m−2)>m vertices. Deletion of z gives three odd components. The hub is unique with this equal-size deletion property. After deleting a vertex in one block, the other two blocks and z still form a connected set of size 2m+1. Consequently isomorphism classes correspond exactly to unordered triples of the indicated path-and-cycle types. Parallel or oriented path/cycle types do not enter this classification.
+
+For each odd k≥3 existence at the threshold follows by taking port counts 1,1,k−2. With r ports, use one path on r+2 vertices and pair up the remaining vertices as isolated edges in the deleted graph.
+
+Counting classes and labelled graphs
+
+With m fixed and r ports, there are h=(m−r)/2 paths. Distributing degree-two internal vertices across h unordered paths gives partitions into at most h parts. The cycles contribute independent parts of sizes 3 or more. Thus the number of block types is
+
+  b(m,r) = [t^r] product_{j=1}^h 1/(1−t^j) times product_{j≥3} 1/(1−t^j).
+
+Let B(x)=sum b(m,r)x^r over odd 1≤r≤k−2. The ordinary isomorphism-class count is
+
+  [x^k] ( B(x)^3 + 3 B(x) B(x²) + 2 B(x³) ) / 6.
+
+Over odd degrees 3,5,7,9,11,13 the counts at the first possible orders are 1,3,17,71,269,1025. In particular the three quintic graphs without a perfect matching on 22 vertices are distinct from the 20-vertex census. All three use port numbers 1,1,3. In the seven-vertex block with three ports, the deleted graph is P5+P2, P4+P3 or C3+P2+P2. Each one-port block deletes P3+P2+P2.
+
+For a labelled calculation independently of the multiset formula, an undirected path on a prescribed set of j≥2 labels has j!/2 forms and an undirected cycle on j≥3 labels has (j−1)!/2 forms. A single block with r ports therefore has total reciprocal automorphism weight
+
+  [t^r] ((1−t)^(−h) / (2^h h!)) exp(sum_{j≥3} t^j/(2j)).
+
+Put these coefficients into L(x) with the same x powers as B. The number on a fixed labelled vertex set is (3k+7)![x^k]L(x)^3/6. A separate direct enumeration constructs the block triples, verifies the attached graphs and Tutte cut, and adds the orbit sizes computed from path reversals, dihedral groups of cycles, and permutations of equal components and blocks. This check agrees with both series through degree 17. The complete table through degree 31 is in notes/extremal-regular.csv.
+
+Run python3 python/extremal_regular.py --max-degree 31 --verify-through 17 to reproduce the CSV. The project-pinned Lean toolchain checks lean/RegularMatching.lean, which audits the perfect-matching theorem, the equality-case characterization and the cubic/two-factor decomposition. The path-and-cycle counting formulas above are proved combinatorially and evaluated by the independent Python methods.
