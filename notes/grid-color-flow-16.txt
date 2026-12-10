@@ -1,0 +1,52 @@
+Chromatic and flow polynomials for the open 16 by 16 grid
+James Propp's MathOverflow problem 476344
+https://mathoverflow.net/questions/476344
+
+For the open square grid on 256 vertices and 480 edges, the file
+grid-16-chromatic-flow.csv gives the ordinary monomial coefficients of
+the chromatic and nowhere-zero flow polynomials. Their degrees are
+256 and 225. The chromatic polynomial of the geometric dual,
+including the outer face, is q times the flow polynomial of the grid.
+
+    Get["/path/to/OpenGridColorFlow16.wl"]
+    OpenGridChromatic[16,q]
+    OpenGridFlow[16,q]
+    OpenGridTutteXZero[16,x]
+    OpenGridTutteZeroY[16,y]
+
+The grid has 935769714691157683602523569853296296639974044532200 proper three-colorings.
+Its planar dual has 346123625704080920135127524656056 proper three-colorings.
+At two colors the primal has two colorings and the dual has none.
+
+The two original specializations are T(x,0) in grid-16-x-fixed-0.csv
+and T(0,y) in grid-16-y-fixed-0.csv. Each file gives both the ordinary
+Tutte coefficients and the coefficients in the variable shifted by one.
+The identity chi_G(q)=(-1)^(255) q T(1-q,0) gives the primal
+chromatic polynomial. The flow polynomial is (-1)^(225) T(0,1-q).
+The underlying simple dual graph has 476 edges and 56 triangles.
+These counts, the short-cycle coefficients of the primal and the exact
+values in grid-16-zero-points.csv independently check the results.
+
+The transfer uses the Catalan frontier with signed fixed-coordinate
+weights. Subgraph coefficients of the packed variable are bounded by
+2^480. A base of 2^512 permits balanced reconstruction. Cyclic
+limb sums were made modulo 2^(64 L)-1 for L = 199,197,193,191,181,179,173,167,163,157,151,149 (x variable)
+and L = 199,197,193,191,181,179,173,167,163,157,151 (y variable). After removing the common factor
+2^64-1, the coprime product exceeds twice the packed bound.
+The reconstructed signed integer agrees at every full modulus.
+A second transfer supplied the four independent exact points.
+For the 8 by 8 grid every coefficient agreed with the complete
+bivariate polynomial for both axes and each of the four fixed
+coordinates -5,0,1,3.
+
+The standalone transfer and decoder are cpp/grid_general_slice.cpp
+and python/grid_general_decode.py. Put grid_dyck_basis.hpp next to the
+C++ source and grid_coefficients.py next to the decoder. For example:
+
+    c++ -std=c++20 -O3 grid_general_slice.cpp -lgmpxx -lgmp -pthread -o grid_general_slice
+    ./grid_general_slice 16 x 0 7 x- 199 197 193 191 181 179 173 167 163 157 151 149
+    python3 grid_general_decode.py grid-16-x-fixed-0.csv x-*.hex
+
+To reproduce the color and flow table with its four external checks,
+place both fixed-coordinate CSVs and grid-16-zero-points.csv together
+and run python/grid_color_flow.py 16 DIRECTORY.
