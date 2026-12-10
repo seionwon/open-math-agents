@@ -1,0 +1,8 @@
+'OMA.SparseUnion.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SparseUnion.hittingTuples_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SparseUnion.choose_dilution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SparseFourier.mixed_pair_cancels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SparseFourier.sparse_dual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SparseFirstMoment.project_hit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SparsePairs.exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SparseBinomial.relative_tail' depends on axioms: [propext, Classical.choice, Quot.sound]

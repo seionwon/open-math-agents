@@ -1,0 +1,53 @@
+Finite Lean components for the bounded-minimizer argument
+MathOverflow 243757. Contribution by seionwon, 10 December 2026.
+
+The five Lean modules formalize the finite combinatorics and Fourier
+estimates in the growing-radius lower bound. The final inequality is
+stated for the exact zero-inclusive probability in the upstream problem.
+The argument for bounded minimizers, including the XORSAT result in the
+opposite direction, is at
+https://github.com/seionwon/open-math-agents/blob/7abe639052/notes/sparse-bounded-minimizers.txt
+
+SparseUnion.lean proves that a binary span hit always has a nonempty
+subset J whose row sum is the target unit. All occupied coordinates
+apart from the target have even incidence. The integer upper bound on
+the union size is floor((k |J|+1)/2) when every row has weight at most k.
+For prescribed row weights l_i <= k and any larger superset size h<=n,
+the exact number of ordered tuples summing to the unit is at most
+binom(n,h) product_i binom(h,l_i). Incidence matrices live on arbitrary
+finite coordinate types. The reusable dilution bound
+binom(h,l) n^l <= binom(n,l) h^l holds also when l exceeds h or n.
+
+SparseFourier.lean works with any finite abelian group G and a uniform
+row alphabet A. Write h_j(t) for the number of ordered j-tuples summing
+to t. Fourier inversion is an exact equality of finite complex sums:
+  |G| h_j(t) = sum_psi psi(-t) (sum_{a in A} psi(v(a)))^j.
+If the absolute normalized character bias is at most delta outside a
+specified exceptional set E, the probability of that sum is at most
+|E|/|G|+delta^j. Conditional on a configuration of disjoint pairs,
+one pair with opposite character values annihilates the entire sum
+over the independent endpoint coins. This cancellation is proved over
+the finite Boolean product.
+
+SparseFirstMoment.lean counts the samples at fixed selected row positions
+by splitting the finite function space into the selected rows and their
+complement. Taking the union over all binary subset witnesses gives
+  1 - failure(n,k,m) <=
+      sum_{j=0}^m binom(m,j) h_j(target) |B|^(m-j) / |B|^m,
+where h_j uses the exact uniform row alphabet B=B(n,k). This inequality
+converts the two preceding finite tuple estimates to the actual project
+failure probability.
+
+SparsePairExposure.lean formalizes the two-color sampling recurrence:
+the first monochrome ordered pair has either a(a-1) or b(b-1) choices
+from colors of sizes a and b. If a+b<=N and both initially contain
+s+2j or more positions, the survival probability through j pairs is
+at most (1-2s^2/N^2)^j and hence at most exp(-2j s^2/N^2).
+SparseBinomialTail.lean bounds the actual binomial mass of row weights
+at most k-s in a Hamming ball by q^s/(1-q), q=k/(n-k+1)<1. This gives
+the finite estimate needed before conditioning the row weights.
+
+The modules compile in the project toolchain; the audit file records
+the logical axioms of all eight main declarations. Remaining inputs to
+a full Lean refutation include assembling the finite estimates into the
+asymptotic probabilities and formalizing the XORSAT freezing theorem.
