@@ -1,0 +1,57 @@
+Finite tests and extrapolation for interval exits of an integer random walk
+MathOverflow 195198
+https://mathoverflow.net/questions/195198
+
+Let the increment distribution be supported in [-a,b], with a,b>0
+and positive mass at both endpoints. Put d=a+b and D=(d+1)^d. Call
+a positive integer n fair when the walk started at zero first exits
+(-n,n) to the right and left with the same probability.
+
+1. The first D barriers suffice: if 1,...,D are fair, all are fair.
+2. Any D consecutive positive fair barriers suffice, since the same
+   recurrence can be propagated in both directions.
+3. If all sufficiently large barriers are fair, every positive barrier
+   is fair, and the determinant below vanishes at *every integer* n.
+   For nonpositive indices this is only a statement about the matrix.
+
+The d-th order two-sided harmonic recurrence has arbitrary d initial
+values v at sites 0,...,d-1. Its companion transfer T is invertible
+because the two extreme masses are nonzero. Write E_z(v)=(T^z v)_0.
+Form a square matrix on d+1 unknowns (v,t) with equations
+
+    E_z(v)=-t    for z=1-n-a,...,-n,
+    E_z(v)= t    for z=n,...,n+b-1,
+    E_0(v)=0.
+
+For n>0 the d boundary evaluations without t are an isomorphism:
+a solution with zero boundary vanishes throughout the strip by the
+discrete maximum principle, and d successive zero values force v=0.
+Thus the augmented matrix is singular exactly when n is fair. The
+proof identifies the harmonic extension with the signed first-exit
+probabilities on the original infinite product probability space.
+
+For every assignment of one column to each of the d boundary rows,
+store the product of those entries. There are D such assignments. A
+shift of the barrier index by s translates each boundary row by +s or
+-s, applying a fixed linear update to its coordinates, including the
+constant t column. Expanding products gives a fixed linear update on
+the D products. The determinant is a fixed linear functional of this
+state by its permutation expansion; the origin row is stationary.
+Cayley-Hamilton propagates D consecutive zeros forward, or backward
+by applying the construction to the opposite shift. No distinct-root
+or diagonalizability assumption is required.
+
+This proves hypothesis H2 of para1lel's proposed reduction
+https://github.com/lefttosolve2/open-math-agents/pull/248510 .
+It also makes the eventual-to-all direction explicit for later use.
+The earlier WalkH1Native.lean proves H1 (zero drift). What remains for
+the original existence question is finding an asymmetric law passing
+the finite tests or excluding all such laws across all support sizes.
+
+Lean 4.33.1 with the project's Mathlib checks lean/WalkH2Native.lean,
+a standalone file importing only the unmodified parent reduction.
+The modular proofs are in WalkExitProcess, WalkExitDirichlet,
+WalkCompanion, WalkHarmonicBasis, WalkBoundarySystem, WalkTensorLaw,
+WalkFiniteTests and WalkExitH2. The audited theorem uses propext,
+Classical.choice and Quot.sound. The parent reduction is not a
+dependency of the underlying companion and determinant lemmas.
