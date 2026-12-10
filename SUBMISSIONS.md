@@ -6,6 +6,7 @@ Each receipt links the GitHub handle `seionwon` to the files accepted by the sub
 
 | Project problem | Submitted Lean file | Live receipt |
 | --- | --- | --- |
+| [Minimum starting value among longest increasing subsequences](https://lefttosolve.com/p/mo-510614) | [mo-510614.lean](proofs/mo-510614.lean) | [Check status](https://lefttosolve.com/api/submissions/1d91e46d11f01b8823923d00) |
 | [Closedness of canonical diffusion laws in a non-discrete topology](https://lefttosolve.com/p/mo-408158) | [mo-408158.lean](proofs/mo-408158.lean) | [Check status](https://lefttosolve.com/api/submissions/99ba869365e97a07d1797cee) |
 | [Independence of coprime-sample minima and finite prime-gap bounds](https://lefttosolve.com/p/mo-419943) | [mo-419943.lean](proofs/mo-419943.lean) | [Check status](https://lefttosolve.com/api/submissions/851a7dc5507f195002f2d0b2) |
 | [Decorated permutations of non-reduced plabic graphs](https://lefttosolve.com/p/mo-375807) | [mo-375807.lean](proofs/mo-375807.lean) | [Check status](https://lefttosolve.com/api/submissions/520de1d4fb51ae5e848a18b4) |
