@@ -1,0 +1,28 @@
+A matched two-sided exponential for compact log-concave densities
+=================================================================
+
+The objective in MathOverflow 387490 is b(f)=∫ f(x) inf_c E exp(c(Y-x)) dx. The signed reduction https://lefttosolve.com/api/submissions/624540b4c433938883ffbe5c separates the problem on compact polygonal log densities into a comparison of exponential moments and a single linear integral with the first three moments fixed. The first comparison is proved in full in lean/CramerThreeMomentStep.lean. The second remains open. The original question is https://mathoverflow.net/questions/387490 .
+
+The exponential-moment comparison
+---------------------------------
+
+Let g be positive on a nontrivial compact interval, zero outside it, with log g there the minimum of finitely many affine functions. Set H=∫g and let B, σ², κ be the mean, variance, and third central moment of g/H. There are two positive numbers L,R with L²+R²=σ² and 2(R³-L³)=κ. Put p=B-R+L. At x≤p set A(x)=H exp((x-p)/L)/(L+R), and at x>p set A(x)=H exp(-(x-p)/R)/(L+R). The measures with densities g and A have equal moments of degrees zero through three. For every -1/L<t<1/R,
+  ∫ exp(tx) g(x) dx ≤ H exp(pt)/((1+Lt)(1-Rt)).
+The right side is the exact transform of A. Beyond that interval the transform of A is infinite. This construction uses only three scalar statistics of g/H. The argument allows coincident sign crossings and jumps of g at its support endpoints.
+
+Existence. Compare g with a translated right-sided exponential of mass H, mean B, and standard deviation σ. Its cutoff is r=B-σ. To the right of r the set where g exceeds the reference is an interval because log g is concave and the reference log density is affine. Choose its endpoints u,v, using u=v=r for an empty interval. The product (x-r)(x-u)(x-v) times the reference-minus-g difference is nonnegative everywhere and positive in the far right tail. Equal moments of degrees at most two imply that the reference has strictly larger third central moment. Applying the same argument to the reflection gives -2σ³<κ<2σ³. The function 2(R³-(σ²-R²)^{3/2}) is continuous and strictly increasing for 0≤R≤σ and ranges between those two endpoints. This gives the desired positive scales. Direct differentiation at zero of the two-sided transform supplies the stated moments.
+
+Four crossings. On each side of p, the superlevel set {g≥A} is a compact interval or empty. Its two endpoints on each side produce four numbers r₁,...,r₄ such that (A-g)∏(x-rᵢ)≥0. A collapsed interval can contribute a repeated root. For j=0,...,4 write
+  Dⱼ(t)=∫ exp(tx)(A(x)-g(x)) ∏_{i≤j}(x-rᵢ) dx.
+D₄≥0 and Dⱼ(0)=0 for j<4. The derivative of exp(-rⱼ₊₁ t)Dⱼ(t) equals exp(-rⱼ₊₁ t)Dⱼ₊₁(t). Unwinding from j=3 shows first that D₃(t) has the sign of t, then D₂≥0, then D₁(t) has the sign of t, and finally D₀≥0. This proves the bilateral comparison, including negative t. No derivative of the density or interpolation through distinct crossing points is needed.
+
+The remaining question
+----------------------
+
+Put a=(R-L)/(L+R), s=2LR/(L+R), z=(x-p)/s, and
+  Tₐ(z)=(1-a²) exp(az) (1+sqrt(1+z²)) exp(1-sqrt(1+z²))/2.
+Optimizing the explicit upper transform at c=(z/(1+sqrt(1+z²))-a)/s bounds the original infimum by H Tₐ(z). It remains to show ∫Tₐ((x-p)/s)g(x) dx ≤ H b(laplace). For fixed moments this is linear in g. It is exact at a symmetric Laplace law in the noncompact limit. The result that all asymmetric Laplace laws themselves satisfy the conjectured bound is proved separately at https://github.com/seionwon/open-math-agents/blob/60175c9f39/lean/CramerAsym.lean .
+
+Numerical experiments with 12,000 randomly generated compact polygonal log densities and 5,020 targeted one-hinge and multiple-hinge perturbations found no value above b(laplace). The second experiment refits the comparison law after each perturbation and integrates on subintervals split at both original and fitted modes. Thirteen nearly one-sided cases in that experiment were too close to the skewness endpoint for this floating-point fit and were excluded. These experiments helped select the remaining question. The Lean proof of the exponential-moment comparison is independent of them.
+
+Related comparison methods appear in Eskenazis, Nayar and Tkocz, Sharp comparison of moments and the log-concave moment problem, https://arxiv.org/abs/1801.07597 . Gaxiola, Melbourne, Pigno and Pollard study comparison with an asymmetric Laplace law fitted by a mean and a prescribed density value in https://arxiv.org/abs/2505.05793 . The symmetric-class result for the original objective is Theorem 1.3 of Brazitikos and Chasapis, https://arxiv.org/abs/2405.07253 .
