@@ -1,0 +1,140 @@
+Disjoint winning steps, and the law seen from the winning branch
+MathOverflow 392723 — https://mathoverflow.net/questions/392723
+Project problem — https://lefttosolve.com/p/mo-392723
+
+Given independent isotropic steps X_i of lengths a_i>0 in the plane,
+there is a rejection-free algorithm returning a single label i with
+probability Pr(|sum_{j≠i} X_j|<a_i). It never needs those probabilities
+as inputs. A balanced tree requires one forward pass through the lengths
+and at most ceil(log_2 m) backward decisions for m leaves. The winning
+branch comes with a sample of the outside resultant radius conditional
+on the step's dominance. A group identity and weighted version extend
+this construction to the sphere in each dimension d>=2.
+
+The classical planar identity is Weyl, Mean Motion (1938). The posted
+MathOverflow proof uses the winding of a single variable. Earlier project
+note 1030701 by brownjasonlee reports a disjoint-output sampler and a
+higher-dimensional weighted identity. We focus on arbitrary grouping,
+the joint conditional law and the rejection-free planar tree.
+
+1. A finitely additive group probability
+
+Write R_I=|sum_{i in I} X_i| and R_empty=0. For nonempty I define
+ m(I) = E[R_I^(2-d) 1_{R_I>R_complement}].
+Put m(empty)=0. At a tie give each side one half. For three or more
+positive lengths, two complementary nonempty radii tie with probability
+zero: either a group contains two or more steps and its radius is
+atomless, or both groups are singletons. For atomlessness, condition on
+all but one independent direction. Its vector sum has nonzero preceding
+resultant almost surely, and the dot product with any nonzero vector
+has an atomless law on a sphere of dimension at least one. The sum of
+a nonempty group itself equals zero with probability zero.
+
+For all disjoint I,J one has m(I union J)=m(I)+m(J). In particular
+ sum_i a_i^(2-d) Pr(|sum_{j≠i}X_j|<a_i) = E |sum_i X_i|^(2-d).     (1)
+For two equal lengths interpret the inequalities with half weight.
+In d=2 the right side is one. In d=3 with three unit steps the right
+side is 3/4, explaining the failure of the unweighted planar formula.
+
+Here is a proof using only spherical averages of harmonic functions.
+Let H(r)=log r for d=2 and H(r)=r^(2-d) for d>=3. Newton's shell
+identity E_U H(|v+aU|)=H(max(|v|,a)) holds for |v|≠a by the radial
+harmonic mean-value formula inside and outside a uniform shell, with
+normalization at zero or infinity. It also holds at equality: the
+logarithmic and Newton singularities on the cap are integrable
+(the angular measure is proportional to theta^(d-2) dtheta).
+For three nonzero radii a,b,c define w_a=Pr(|bU+cV|<a), cyclically.
+Differentiating the shell identity for F=E H(|aU+bV+cW|) first in a
+gives F_a=H'(a) w_a. The derivative is justified by the locally uniform
+Lipschitz bound on H(max(a,r)) away from a=0 and the atomless law of r.
+Differentiate also in b,c. Scaling all three lengths and using the
+homogeneity of H, or log(lambda r)=log(lambda)+log(r), proves (1) for
+three radii. The two-radius case follows from the shell identity or
+direct comparison. Finite expectations in these calculations follow by
+conditioning on any one fixed positive radius. In the logarithmic case
+the sum is bounded above and its conditional mean is bounded below.
+
+Now condition on the lengths a,b,c of the independent resultants from
+I,J, and their complement. The joint distribution has independent
+uniform relative directions. The three-radius identity and the shell
+average over the last direction give, for d>=3,
+ E[|aU+bV|^(2-d) 1_{|aU+bV|>c}]
+        = a^(2-d) w_a + b^(2-d) w_b.                               (2)
+Indeed c^(2-d) Pr(|aU+bV|<c) is precisely the term subtracted from the
+both-step shell average. In d=2 the adjoining equality is
+Pr(|aU+bV|>c)=w_a+w_b. When c=0, compare a and b directly; the whole
+expectation in d>=3 is max(a,b)^(2-d). Averaging gives finite additivity.
+
+2. A planar winner on the original product of circles
+
+Fix any binary tree on the labels. Using the original independent
+directions, store each subtree's resultant length. At the root compare
+the two child lengths; take the larger and remember the other length s
+as the outside radius. For a tie at two equal singleton leaves toss a
+fair coin. With m>=3 this tie has probability zero.
+
+At each selected non-leaf with child lengths a,b and outside length s>0,
+write
+ A = arccos(clip((b*b+s*s-a*a)/(2*b*s),-1,1)),
+ B = arccos(clip((a*a+s*s-b*b)/(2*a*s),-1,1)).
+Choose the a-child with probability A/(A+B), otherwise the b-child.
+If the a-child wins, generate theta uniformly on [-A,A] and replace s
+by sqrt((b-s)^2+2*b*s*(1-cos(theta))). This is the radius |bU+sV|
+conditional on being <a. Use the exchanged prescription for the other
+child. The new state uses the already stored internal lengths of the
+winning subtree. Stop at a singleton. A=B=0 has zero probability on
+a selected branch. Only elementary functions and uniforms are used.
+
+The unnormalized law of a selected subtree G and its exterior radius is
+the free joint law of the internal configuration and an independent
+outside radius s, restricted to R_G>s. This is true at the root split.
+For the induction, condition on a,b,s and any internal data of the
+two children invariant under their separate rotations. The relative
+direction of the child resultants is still uniform. The restricted
+parent density has factor (A+B)/pi by (2). Routing it to the a-child
+multiplies by A/(A+B); sampling the new outside radius on its cap
+divides by A/pi. The remaining measure is exactly the free law of
+the a-child's internal configuration and the new outside radius,
+restricted to their prescribed inequality. This identity holds with
+any bounded test of those data. It proves the invariant through all
+levels. At each leaf the resulting mass is the requested W. A group of
+labels can occupy any prescribed subtree and has total winning mass m(I).
+
+The randomization fits on the original probability space. All stored
+lengths are invariant under simultaneous rotation. If the first input
+angle is T, then T is uniform and independent of all relative angles by
+Haar invariance of the product torus. A single such uniform supplies
+the finitely many independent choices by interleaving its binary digits
+(ignore the null set of ambiguous expansions). Thus the inverse images
+of the winning labels really are disjoint exhaustive events on the
+original product of circles. In a simulation fresh uniforms are simpler.
+
+3. Dimensions d>=3
+
+Normalize the masses by m(all)=E|sum_i X_i|^(2-d). Make the root's
+first child a fixed singleton of length a_0. Sample the two child
+subtrees independently in the ordinary way. Accept this root draw
+with probability (max(a,b)/a_0)^(2-d), which lies in [0,1]. By the
+shell identity its acceptance probability is m(all)/a_0^(2-d)>0.
+Select the larger radius and set the other one aside. From this point
+there are no rejections. Conditional on a,b,s compute the usual
+spherical cap probabilities w_a,w_b and choose the a-child with
+probability a^(2-d)w_a/[a^(2-d)w_a+b^(2-d)w_b].
+Generate the new outside radius |bU+sV| conditional on being <a.
+The cosine measured from opposition has density proportional to
+(1-t^2)^((d-3)/2) on [-1,1]. Truncate that density to the cap.
+The invariant is the same with the additional weight R_G^(2-d).
+Equation (2) cancels the parent weight after angular averaging.
+The algorithm therefore samples both the leaf and its outside radius
+in the weighted extension of Weyl's identity. The d=2 case requires
+no initial weighting or rejection.
+
+The Lean file lean/WeylTreeRouting.lean verifies the saturated
+three-radius arccos identity for all positive side lengths (including
+degenerate triangles), and verifies the splitting identity against an
+arbitrary test function and measure, including zero-mass branches.
+The conditioning and shell-theorem argument is given above.
+python/weyl_tree_winner.py implements dimensions 2 and 3 and compares
+the chosen labels with independent direct dominance samples; the audit
+uses 70,000 draws per configuration. With three unit legs the direct
+3D frequencies are normalized by the empirically measured Newton mean.
