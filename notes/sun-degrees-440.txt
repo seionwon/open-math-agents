@@ -1,0 +1,24 @@
+Partition determinants in degrees 401 through 440
+MathOverflow 479342. Contribution by seionwon, 10 December 2026.
+Source: https://mathoverflow.net/questions/479342
+
+For every positive integer n, the coefficients of degrees 0 through 440
+of P_(2n)^2 - P_(2n-1) P_(2n+1) are nonnegative. P_m weights each
+partition of m into k positive parts by x^(k-1). The earlier certificate
+covers degrees 0 through 400; the forty new rational lower polynomials
+and the independently checked finite complements are in this package.
+
+For degree 440 the lower polynomial shifted by 450 has nonnegative
+coefficients, so it is nonnegative at every integer n>=450. The finite
+recurrence also checked every n from 1 through 888, with minimum zero.
+The CSV gives the corresponding two cutoffs and minimum for each degree.
+The bz2 archive stores the full rational polynomials, their certified
+starting indices and the final directly computed determinant values.
+The packager checked the minimal integer producing a coefficientwise
+nonnegative shift of each particular lower polynomial, compared every
+short-range exact determinant to that lower bound and reproduced the
+stored finite checks. The largest tail origin in this block is 450.
+
+Reproduction uses python/sun_local_series.py, python/sun_package_envelope.py
+and the partition-wave derivation in notes/sun-degrees-300.txt. The
+inequality in unrestricted degree remains open in this calculation.
