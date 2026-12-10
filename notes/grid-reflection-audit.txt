@@ -1,0 +1,20 @@
+side 2 odd rank-nullity counts 2 odd ordinary coefficients 4 exact historical check True
+side 3 odd rank-nullity counts 4 odd ordinary coefficients 6 exact historical check True
+side 4 odd rank-nullity counts 8 odd ordinary coefficients 20 exact historical check True
+side 5 odd rank-nullity counts 18 odd ordinary coefficients 38 exact historical check True
+side 6 odd rank-nullity counts 34 odd ordinary coefficients 92 exact historical check True
+side 7 odd rank-nullity counts 76 odd ordinary coefficients 158 exact historical check True
+side 8 odd rank-nullity counts 106 odd ordinary coefficients 402 exact historical check True
+side 9 odd rank-nullity counts 232 odd ordinary coefficients 694 exact historical check True
+side 10 odd rank-nullity counts 364 odd ordinary coefficients 1044 exact historical check True
+side 11 odd rank-nullity counts 574 odd ordinary coefficients 1940 exact historical check True
+side 12 odd rank-nullity counts 858 odd ordinary coefficients 2444 exact historical check True
+side 13 odd rank-nullity counts 1272 odd ordinary coefficients 4418 exact historical check True
+side 14 odd rank-nullity counts 1694 odd ordinary coefficients 4876 exact historical check True
+side 15 odd rank-nullity counts 2412 odd ordinary coefficients 8530 exact historical check False
+independent full-width bivariate quotient checks 25
+side 16 odd rank-nullity counts 3006 odd ordinary coefficients 8704 exact historical check False
+side 17 odd rank-nullity counts 4126 odd ordinary coefficients 15470 exact historical check False
+side 18 odd rank-nullity counts 4986 odd ordinary coefficients 14412 exact historical check False
+side 19 odd rank-nullity counts 6706 odd ordinary coefficients 24498 exact historical check False
+side 20 odd rank-nullity counts 7956 odd ordinary coefficients 22444 exact historical check False

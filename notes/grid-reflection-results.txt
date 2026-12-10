@@ -1,0 +1,85 @@
+Open-square Tutte parity through side 20 and 64 component layers modulo 2^32
+MathOverflow 476344, https://mathoverflow.net/questions/476344
+Contribution by seionwon, 10 December 2026
+
+Let R(u,v)=T(1+u,1+v). An edge subset A contributes u^(c(A)-1) v^h,
+where h=|A|-n^2+c(A). Reflect across the vertical midpoint of the square.
+Each two-element orbit contributes zero in characteristic two, degree by
+degree. This leaves precisely the reflection-invariant edge sets.
+
+One may specify an invariant set by choosing each ordinary edge of the
+left half together with its mirror. For even n, each central seam edge is
+a separate choice. For odd n, include the center column in the half; its
+vertical edges are single choices. Each active half-strip block carries a
+bit recording whether the corresponding full component meets its mirror.
+An unmarked block represents two exchanged components and a marked block
+represents one. Marks persist after the connection leaves the frontier.
+The two copies of a half graph are glued only at seam edges or common
+vertices, each of which identifies a block with its own mirror. Hence no
+edge operation creates an unrecorded cross-connection between distinct
+half blocks.
+
+When two distinct neighboring blocks are joined along an ordinary edge
+pair, join their labels and take the disjunction of their marks. The
+second edge creates one cycle exactly when both blocks were marked.
+If the labels already coincide, the two edges each create one cycle.
+Taking a seam edge marks its block and creates one cycle if it was
+already marked. A vertical edge to a new row preserves its label, while
+omitting it starts a fresh label. Retirement of the last representative
+of a block contributes one component if marked and two otherwise. In odd
+width the new center vertex is always marked. At the last row retire all
+blocks, then subtract one from the component exponent.
+
+These operations are addition and monomial shifts in F_2[u,v]. The C++20
+program packs all cycle exponents of a component layer into machine words.
+To pass from R to T, translate both variables by one. Lucas' theorem says
+exactly those binomial coefficients with bit-subset lower index survive.
+The same translation inverts the process.
+
+  side       odd R coefficients      odd T coefficients
+    15                  2412                    8530
+    16                  3006                    8704
+    17                  4126                   15470
+    18                  4986                   14412
+    19                  6706                   24498
+    20                  7956                   22444
+
+The 16-by-16 square has 27,815 positive ordinary coefficients over the
+integers, 8,704 of them odd. The five ordinary sparse CSVs for n=16..20
+list every odd coefficient. Omitted entries are even. The companion
+rank table for n=16 uses the exponents c(A)-1 and h.
+
+Independent checks include every integer coefficient for n=2..14,
+the entire independent 15-by-15 polynomial modulo 2^32 reduced mod 2,
+the integral upper boundary for every n, and 49 leading x rows and 19
+leading y columns at every side from 15 to 20. The edge-count marginal
+for each size e is binomial(2n(n-1),e) modulo two. At n=16 the forest,
+connected, and both zero-axis tables agree over all degrees, and the
+full-width transfer independently agrees modulo its bivariate factors.
+
+There is also a stronger result for n=16 in the shifted basis. All
+12,551 supported entries of the first 64 component layers are tabulated
+modulo 4,294,967,296. They count edge sets with one to 64 components and
+specified cycle rank. This is an entire rectangular-width portion of the
+rank-nullity polynomial, including all connected subgraphs. Entries outside
+the isoperimetric bound are zero. To recover a row, the full-width transfer
+works modulo u^64 and irreducible degree-eight factors of v modulo two,
+lifted as monic integer polynomials. First subtract the known 19 high v
+columns (binomial transforms of the exact Tutte columns). The remaining
+row has degree at most 206. Use the requisite degree-eight residues and
+the independently known values at v=0 and v=-1. Each chosen factor has
+odd constant term and odd value at -1, and all are relatively prime
+modulo two, so the interpolation is unique over Z/(2^32). Twenty-six
+degree-eight residues suffice even at the highest degree. The decoder
+checks both specializations, the sharp boundary, all supplied residues,
+and every entry of the independently enumerated connected row. All 12,551
+residues agree with the half-strip parity computation. The same decoder
+reproduces all 21,260 supported rank entries at n=15 against the full
+independently interpolated, translated ordinary table.
+
+Files in this research branch include cpp/grid_mirror_parity.cpp,
+python/grid_mirror_decode.py, python/grid_low_components.py and the
+sparse data under notes/. The C++ program needs a side length and a rank
+CSV destination. Python's shift function converts this CSV polynomial to
+ordinary variables. The larger verification routine also expects the
+historical exact tables, bands, and full-width quotient samples.

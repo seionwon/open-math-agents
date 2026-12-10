@@ -1,0 +1,2 @@
+15 by 15: every low-component test entry agrees with the full independently decoded ordinary table: 21260
+16 by 16: all 12551 computed residues agree in parity with the reflection transfer
