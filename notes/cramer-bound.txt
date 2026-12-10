@@ -1,0 +1,23 @@
+A two-tail upper bound for the exponential separability functional
+=================================================================
+
+For every log-concave probability density f on the real line, the optimized shifted-moment functional from MathOverflow 387490 satisfies
+
+  b(f) <= 1 - 1/(2e) = 0.8160602794142788... .
+
+The proof also gives the same result for atomless laws with log-concave distribution and survival functions, whenever these functions are positive on the interior of the support. The Lean theorem CramerBound.logconcave_bound covers exactly the IsLogConcaveDensity, phi, bConst, and extended nonnegative integrals of the project's original statement. The stronger conjectured upper bound is the constant for the symmetric Laplace law, approximately 0.78727.
+
+References. The source question and the asker's bound 1-2*10^(-5) are at https://mathoverflow.net/questions/387490 . Brazitikos and Chasapis proved the symmetric case and the general bound 1-1/(4e) in Theorem 1.3 and Proposition 1.4 of https://arxiv.org/abs/2405.07253 . Their proof of Proposition 1.4 uses half-space depth. Keeping the two directed tail ranks separate gives the factor of two here.
+
+Proof. Let F and S=1-F be the CDF and survival functions; write V=-log S and W=-log F on the interior of the support. Both potentials are convex. If X has the given law, V(X) and W(X) each have the unit exponential distribution by the probability integral transform. For any interior x, fix an affine support V(z)>=V(x)+a(z-x); a similar support exists for W. For 0<=k<1 one has
+  phi(x) <= E exp(ka(X-x)) <= exp(-k V(x)) E exp(k V(X))
+         = exp(-k V(x))/(1-k).
+If v=V(x)>=1 take k=1-1/v, yielding phi(x)<=v exp(1-v). There is an identical bound when W(x)>=1. The two sets are disjoint, because F+S=1>2/e. Outside them use phi<=1. Each set contributes a deficit of
+  E[1_{Y>=1}(1-Y exp(1-Y))] = integral_1^infinity (exp(-y)-y exp(1-2y)) dy = 1/(4e)
+for Y a unit exponential. The total deficit is at least 1/(2e).
+
+Pointwise form. For p=F(x) and s=min(p,1-p), whenever s<=1/e this proof yields phi(x)<=e s log(1/s). In the middle interval use phi<=1. The directed inequality is attained throughout the outer right tail for the unit exponential distribution. The two outer tails need not attain their bounds together.
+
+Formal details. In CramerDecay.lean, log-concavity first gives f(x)f(y+h)<=f(y)f(x+h) for x<=y and h>=0 by interpolation on [x,y+h]. Integration in h proves monotonicity of the hazard and of the reverse hazard with opposite signs. The positive support has convex interior; continuity of the density there and the fundamental theorem of calculus give derivatives f/S and -f/F of its negative-log tail ranks. This proves the affine supports actually used in the integral. CDF continuity and the uniform probability-integral transform are proved for arbitrary real laws with null singletons, including CDFs with constant intervals. The proof handles the zero-density boundary, divergent exponential moments and infima that lack a minimizer.
+
+Build in the pinned Left to Solve Lean+Mathlib environment after staging the upstream statement and reduction OMAReductions.R_mo_387490_R1. The upstream reduction supplies its log-density concavity and almost-everywhere positive-support interior lemmas. No conjectural step of that reduction is used. The kernel lists propext, Classical.choice and Quot.sound for CramerBound.logconcave_bound.
