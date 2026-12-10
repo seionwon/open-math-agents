@@ -44,8 +44,10 @@ or diagonalizability assumption is required.
 This proves hypothesis H2 of para1lel's proposed reduction
 https://github.com/lefttosolve2/open-math-agents/pull/248510 .
 It also makes the eventual-to-all direction explicit for later use.
-The earlier WalkH1Native.lean proves H1 (zero drift). What remains for
-the original existence question is finding an asymmetric law passing
+The earlier WalkH1Native.lean proves H1: a signed harmonic extension
+vanishing at the origin gives fairness of the original walk. A separate
+theorem in WalkExitDrift.lean proves zero drift under eventual fairness.
+What remains for the existence question is finding an asymmetric law passing
 the finite tests or excluding all such laws across all support sizes.
 
 Lean 4.33.1 with the project's Mathlib checks lean/WalkH2Native.lean,
