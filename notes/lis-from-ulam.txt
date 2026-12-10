@@ -1,0 +1,50 @@
+The smallest LIS start from the classical Ulam mean law
+MathOverflow 510614, December 2026
+https://mathoverflow.net/questions/510614
+
+For a uniform permutation of size n, L_n is the length of its longest
+increasing subsequence and M_n is the smallest first value among all
+such subsequences, with values numbered from one. The following chain
+of implications is now formalized in Lean.
+
+  E[L_n]/sqrt(n) -> 2
+     implies sqrt(n+1)(E[L_(n+1)]-E[L_n]) -> 1
+     implies P(M_n>t sqrt(n)) -> exp(-t)/(1+t), for every t>0
+     implies E[M_n]/sqrt(n) -> integral_0^infinity exp(-t)/(1+t) dt.
+
+The integral is the Euler–Gompertz constant, approximately 0.5963473623.
+The first line is precisely the classical mean-length asymptotic. It is
+the sole remaining hypothesis in the final declaration. No limit law
+for local tableau fluctuations or Poisson processes is assumed.
+
+The first implication uses a deterministic Monge inequality for words.
+Write H(w,t) for the longest increasing chain of w below value t.
+Placing a single letter at the beginning changes H(w,t) by a zero or
+one nondecreasing in t. The elementary last-letter recurrence proves
+this by induction. In particular, adding letters at both ends gives
+at most the sum of the individual gains. Deletion of either endpoint
+of a uniform permutation gives another uniform permutation after
+standardizing ranks. Thus the successive increments of E[L_n] are
+nonincreasing. A squared-dimension bound gives the upper estimate
+1/sqrt(n+1) for the increment. The secant from n to
+n+floor(e(n+1)), for any fixed e>0, gives a lower estimate whose
+normalized limit is 2/(sqrt(1+e)+1). Letting e decrease to zero proves
+the required one-step asymptotic.
+
+The second implication combines the finite pivot-count proof with the
+prior signed asymptotic reduction. The third uses the independently
+proved uniform tail envelope 7/(1+t^2). The layer-cake/dominated
+convergence argument from davidNbreslauer's upstream R1 reduction is
+reused with its limit made explicit.
+
+The checked modules, in import order, are lean/LISFinitePivot.lean,
+lean/LISFromUlam.lean and lean/LISUlamRoot.lean. The main declaration
+is OMA.LISFinitePivot.exact_mean_from_ulam. The public native reduction
+dependency is reductions/mo-510614.R1.H1.R1.lean. The signed tail bound
+is also available as proofs/mo-510614.R1.H2.lean in the research log.
+
+The classical Ulam mean law and its connection to first-row growth
+are discussed in Marciniak, Maślanka and Śniady, arXiv:2005.13824,
+Proposition 2.8. Basdevant, Enriquez, Gerin and Gouéré give an
+elementary source-and-sink proof of the Ulam shape constant in
+arXiv:1503.00507.
