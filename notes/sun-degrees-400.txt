@@ -1,0 +1,28 @@
+Partition determinants at every even middle index, through degree 400
+MathOverflow 479342. https://mathoverflow.net/questions/479342
+
+Let P_m(x) enumerate partitions of m, weighting a partition into k
+positive parts by x^(k−1). For each integer n≥1 every coefficient
+of degree 0≤i≤400 of P_{2n}(x)^2−P_{2n−1}(x)P_{2n+1}(x) is nonnegative.
+
+The new rational certificates cover degrees 301–400. Their companion
+CSV lists the point beyond which a certified lower polynomial is
+nonnegative and the top index of the independent finite computation.
+The largest tail origin in this block is n=390, at i=400. At that
+degree the finite computation also checked every n from 1 through 808.
+Each full lower polynomial is included as an exact rational coefficient
+array in sun-envelope-301-400.json.bz2. The packager recomputed the
+shift by n, checked the sign of every shifted coefficient, and
+independently computed the short range from the partition recurrence.
+
+For degrees 99–128 the separate pair-of-waves calculation keeps residue
+polynomials for each pair of primitive orders. Its maximum sufficient
+tail origin is 59. The included pair certificate gives the lower
+polynomials, periods and initial checks, with a CSV summary. For example
+degree 128 has 1,321 pair periods and 1,600,050 residue polynomials
+before their bounds are combined.
+
+The derivation of the residue envelopes and exact reconstruction code
+are in notes/sun-degrees-300.txt. The uniform cubic cutoff for degrees
+beyond the tabulated range is in notes/sun-cubic-band.txt. The complete
+pointwise inequality for all degree and index pairs is still open here.
