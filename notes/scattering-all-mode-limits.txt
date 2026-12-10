@@ -1,0 +1,155 @@
+Scattering-ratio tails and phase resonances at arbitrary mode count
+MathOverflow 469101, https://mathoverflow.net/questions/469101
+Contribution by seionwon, 10 December 2026
+Notation and finite-N CDF: notes/scattering-cdf-and-tails.txt
+
+1. Ordinary finite-N phases: a coarea tail formula
+
+Let u_j=(X_j-i/2)^(-1), w=exp(ik), G=sum w^j u_j and F=sum w^(2j)u_j^2.
+Set t_j=2 arctan(2X_j), and write u_j=i(1+exp(-it_j)). The angular
+density is the product of
+ g(t)=exp(-tan(t/2)^2/8)/(4 sqrt(2 pi) cos(t/2)^2), -pi<t<pi.
+It extends smoothly to the circle by zero at its omitted endpoint.
+Suppose |sum_{j=1}^N w^j| differs from every |N-2m|, 0<=m<=N.
+Then zero is a regular value of G on the angle torus. Its differential
+loses rank only when all w^j exp(-it_j) are collinear. In that case
+the modulus of their sum is one of the excluded integers.
+
+For N>=2 under this condition one has
+ lim_{s->infinity} sqrt(s) Pr(S>s) =
+ pi int_{G=0} |F| product_j g(t_j) / J_G(t) dH^(N-2)(t),
+where J_G=sqrt(det(DG DG^T)) in the flat angle coordinates. To see this,
+the event implies |G|^2 <= (|G|^2+|F|)/sqrt(s) <= (4N)/(sqrt(s)-1)
+for s>1. Thus it lies in a fixed tubular neighborhood of the regular
+level. Use finitely many submersion charts and a smooth partition of
+unity there. Take G=s^(-1/4)z as the two normal coordinates. The event
+converges for almost every z to |z|^4<|F(0,tangent)|^2, a disk of area
+pi|F|, and z stays in a common bounded disk. Dominated convergence in
+each chart and the ordinary coarea identity yield the stated integral.
+Outside that neighborhood |G| is bounded below.
+
+For every sin(k) nonzero, the constant is strictly positive whenever
+the regular-value condition holds. Set all but two adjacent modes to
+zero at their compactified infinity points. The two-mode solution
+x1=cot(k/2)/2, x2=-x1 has G=0, nonsingular differential in these two
+coordinates and F nonzero. Perturb all omitted modes to large finite
+coordinates and continue the first two by the implicit function theorem.
+This gives an open patch in the zero fiber with positive angular density
+and |F|>0. Thus all positive moments below 1/2 are finite, and all orders
+at least 1/2 are infinite at these phases.
+
+2. Exactly aligned phases: a sharp rate for EVERY N>=2
+
+For w=1 there is no finite pole: Im G=(1/2) sum |u_j|^2>0 and
+|F|<=sum |u_j|^2<=2|G|. Thus sqrt(S)<=1+2/|G|. The logarithmic tail is
+ lim_{s->infinity} log Pr(S>s)/sqrt(s) = -C_N,
+ C_N = N^2/8                         when N is even,
+ C_N = N^2(N^2+3)/(8(N^2-1))        when N is odd.
+In particular every positive moment exists. At N=2 the finer prefactor
+in the companion note recovers C_2=1/2.
+
+Put t=s^(1/4) and y_j=X_j/t. In the event S>t^4 one must have
+|G|<=2/(t^2-1). On every compact set of y, any subsequential limit of
+event points therefore has all coordinates nonzero: t^2 Im G equals
+one half the sum of (y_j^2+1/(4t^2))^(-1). The limiting sums satisfy
+ sum 1/y_j=0,  sum 1/y_j^2<=4.
+The first follows by taking the real part of tG. The Gaussian density of
+the vector y is (t/sqrt(2pi))^N exp(-t^2 sum y_j^2/2). On a fixed large
+ball compactness gives the corresponding upper large-deviation bound
+using the infimum cost over the displayed constraints. The complement
+of that ball has arbitrarily large exponential cost as its radius grows.
+
+For the converse take any constraint vector with sum 1/y_j^2=A<4
+and exact signed balance. Restrict each X_j to
+[t y_j-1/t,t y_j+1/t]. Uniformly on these boxes
+ G=i A/(2t^2)+O(t^-3),  F=A/t^2+O(t^-3),
+so sqrt(S)/t^2 tends to 4/A>1. The Gaussian probability of the box
+has log divided by t^2 tending to -sum y_j^2/2. Scaling an optimizer
+slightly outward reaches the strict constraint with arbitrarily small
+cost increase.
+
+To evaluate the infimum, let p of the inverses 1/y_j be positive and
+q=N-p be negative. Let T be the sum of positive inverse coordinates,
+also the sum of absolute negative ones. Cauchy-Schwarz gives
+ A>=T^2(1/p+1/q). Convexity of x -> 1/x^2 on positive arguments gives
+ sum y_j^2 >= (p^3+q^3)/T^2.
+Combining yields cost >=N(p^3+q^3)/(8pq). Equality occurs with positive
+inverses T/p and negative inverses -T/q, T=2 sqrt(pq/N). Since
+p^3+q^3=N^3-3Npq, the best split maximizes pq, hence p=floor(N/2).
+This proves both constants.
+
+3. Many independent modes: all fixed phases
+
+Use the one-coordinate moments j_m and H_ab of the companion note:
+ mu=j_1, nu=j_2, v=H_11-|mu|^2, b=H_22-|nu|^2,
+ k1=j_2-mu^2, k12=j_3-mu nu, k2=j_4-nu^2.
+Numerically mu=0.8763644564536923 i, nu=-0.5618177717731538,
+v=0.9847142523720090 and b=4.313454160680926.
+
+Suppose w^2 differs from 1. Center G and F and divide by sqrt(N).
+Their uncentered means are bounded geometric sums. The real multivariate
+Lindeberg central limit theorem gives a centered complex Gaussian pair Z,W:
+each triangular-array summand is bounded by a fixed constant/sqrt(N);
+the covariances follow by Cesaro averaging powers of w. One obtains
+ E|Z|^2=v, E|W|^2=b, EZ^2=E[Z conjugate(W)]=0,
+ E[ZW]=k12 if w^3=1 and zero otherwise,
+ EW^2=k2 if w^4=1 and zero otherwise.
+The real and imaginary parts of Z are nondegenerate, so division by Z^2
+is valid in the continuous mapping theorem. In particular
+ S -> 1 in probability,   sqrt(N)(S-1) => L=-2 Re(W/Z^2).
+
+For w^j !=1 at all j=1,2,3,4 the two limiting Gaussians are independent
+and circular. With A standard real normal, E rate-one exponential, both
+independent, L has law (sqrt(2b)/v) A/E. Writing sigma=sqrt(2b)/v gives
+ Pr(|L|>x) = 1-exp(sigma^2/(2x^2)) erfc(sigma/(sqrt(2)x)), x>0,
+by conditioning on |A|. In particular the two-sided tail is asymptotic
+to sqrt(2/pi) sigma/x. The formula includes all roots of unity of order
+at least five.
+
+For a primitive cube root Z=sqrt(vE) exp(i theta), with theta uniform
+and independent. Conditional Gaussian regression gives
+ W=(k12/v) conjugate(Z) + W_0, with W_0 circular independent of Z and
+variance b0=b-|k12|^2/v. Thus
+ L = -2 Re(k12 exp(-3i theta))/(v sqrt(v E)) + sqrt(2b0) A/(v E).
+For order four W is independent of Z and may be elliptical, giving
+ L = sqrt(2[b+Re(k2 exp(-4i theta))]) A/(v E).
+In both formulas A, E and theta are independent.
+
+At w=1 the ordinary law of large numbers gives
+ N(S-1) -> -2 Re(nu/mu^2) almost surely,
+with finite-N random variables coupled by the same infinite i.i.d. sequence.
+After centering this expression and multiplying by sqrt(N), the real
+delta method gives a normal with the variance of
+ -2 Re((u^2-nu)/mu^2 - 2nu(u-mu)/mu^3).
+At w=-1, F/N -> nu almost surely and G/sqrt(N) converges to Z with
+independent real and imaginary parts of variances (v+Re(k1))/2 and
+(v-Re(k1))/2. They are both positive since the real and imaginary
+coordinate functions of a single resolvent are nonconstant and have zero
+cross covariance by parity. Here S => |1-nu/Z^2|^2. Its upper tail has
+constant |nu|/(2ab') times s^(-1/2), where a,b' are the two marginal
+standard deviations. Indeed the limiting Gaussian density is continuous
+at zero and the rescaled event is a disk of area pi|nu|.
+
+4. Phase windows near zero
+
+Let k_N=c/N and D_l(c)=int_0^1 exp(i l c t) dt with the continuous value
+at c=0. Riemann sums and L^2 concentration give G/N->mu D_1(c) and
+F/N->nu D_2(c). If D_1(c) is nonzero, then
+ N(S-1) -> -2 Re[(nu/mu^2) (c/2)cot(c/2)]
+in probability, with continuous value at zero. At a nonzero integer
+multiple c0=2 pi m, take k_N=(c0+d/sqrt(N))/N for fixed real d.
+For l=1,2 the sums sum_j exp(i l j k_N)/sqrt(N) tend to d/c0,
+since D_l(c0)=0 and D_l'(c0)=1/c0; Riemann-sum errors are O(1/N).
+All nonconstant covariance harmonics average to zero and the same
+bounded-array CLT applies. With independent circular Z,W of variances
+v,b, the resulting limit is
+ sqrt(N)(S-1) => -2 Re[(W+nu d/c0)/(Z+mu d/c0)^2].
+This gives a family of transitions between coherent means and the
+ordinary centered fluctuation law.
+
+python/scattering_limits.py checks the explicit absolute-tail formula,
+six finite-N phase regimes at two dimensions, and aligned finite-N
+minimizing configurations against the original complex score. At
+N=2304 all six comparisons have maximum empirical CDF gaps below 0.035
+at five interior quantiles. The Monte Carlo checks illustrate the
+limits; the proofs above establish the asymptotic claims.

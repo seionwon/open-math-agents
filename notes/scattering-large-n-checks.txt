@@ -1,0 +1,15 @@
+mu,nu,v1,v2 0.8763644564536923j (-0.5618177717731538+0j) 0.984714252372009 4.313454160680926
+universal absolute-tail erfcx formula, largest MC discrepancy 0.001468
+ordinary N 288 maximum CDF gap at five interior quantiles 0.07017
+ordinary N 2304 maximum CDF gap at five interior quantiles 0.03450
+cube N 288 maximum CDF gap at five interior quantiles 0.06417
+cube N 2304 maximum CDF gap at five interior quantiles 0.02717
+quarter N 288 maximum CDF gap at five interior quantiles 0.06950
+quarter N 2304 maximum CDF gap at five interior quantiles 0.03067
+opposite N 288 maximum CDF gap at five interior quantiles 0.00767
+opposite N 2304 maximum CDF gap at five interior quantiles 0.00600
+aligned N 288 maximum CDF gap at five interior quantiles 0.02283
+aligned N 2304 maximum CDF gap at five interior quantiles 0.01000
+near_zero N 288 maximum CDF gap at five interior quantiles 0.05117
+near_zero N 2304 maximum CDF gap at five interior quantiles 0.02667
+optimal aligned sign splits and near-minimum event witnesses verified for N=2..14.
