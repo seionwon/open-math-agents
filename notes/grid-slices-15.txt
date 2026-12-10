@@ -1,0 +1,49 @@
+Two exact specializations of the 15 by 15 open square grid
+James Propp's MathOverflow problem 476344
+https://mathoverflow.net/questions/476344
+
+The graph has 225 vertices and 420 edges. The 225 coefficients of
+T(x,1) and the 197 coefficients of T(1,y) are in grid-15-forests.csv
+and grid-15-connected.csv. The final CSV column is the coefficient of
+the ordinary Tutte polynomial at the degree in the first column.
+There is also a standalone package for Mathematica.
+
+    Get["/path/to/OpenGridTutteSlices15.wl"]
+    OpenGridForestPolynomial[15,x]
+    OpenGridConnectedPolynomial[15,y]
+
+The subgraph_count column in the forest file counts spanning forests
+with i+1 components, including isolated vertices, where i is the degree.
+The same column in the connected file counts connected spanning subgraphs
+with 224+i edges. These are the exact coefficients in x-1 or y-1.
+Summing the respective columns gives the number of spanning forests
+and connected spanning subgraphs, or T(2,1) and T(1,2).
+
+For each specialization, pack the counts in a nonnegative integer
+with base 2^448. Each count is at most 2^420, so the digits never
+overlap. Local frontier joins and detachments on the Catalan basis
+need addition and multiplication by a power of two. A cyclic limb
+array therefore evaluates the packed integer modulo 2^(64 L)-1
+by addition with end-around carry and whole-limb rotation. We use
+L=449,443,439,433. Removing the common divisor 2^64-1 gives four
+pairwise coprime moduli whose product exceeds the entire packed
+integer. The full modular samples check the reconstruction again.
+
+Every reconstructed count fits its binomial edge layer. The tree
+cofactor, first deletion layers, and the number of four-edge cycles
+give independent checks. Translating the coefficients to the ordinary
+variable produces nonnegative integers. Each polynomial has been
+checked at arguments -1 and 2 with the general fixed-point solver
+cpp/grid_points.cpp. Both specializations agreed coefficient by
+coefficient with the complete 8 by 8 polynomial on a smaller test.
+
+The programs live in cpp/grid_slices.cpp and python/grid_slices_decode.py.
+Place grid_dyck_basis.hpp beside the C++ file and grid_coefficients.py
+beside the decoder. The following commands reproduce the forest table.
+
+    c++ -std=c++20 -O3 grid_slices.cpp -lgmpxx -lgmp -pthread -o grid_slices
+    ./grid_slices 15 forests 7 forest- 449 443 439 433
+    python3 grid_slices_decode.py forest.csv forest-*.hex
+
+For the connected table use connected in place of forests. Both tables
+resolve one-variable slices of the requested bivariate expansion.
