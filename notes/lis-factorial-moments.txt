@@ -1,0 +1,64 @@
+Largest and smallest starts of a longest increasing subsequence
+MathOverflow 510614, integrable domination step mo-510614.R1.H2
+
+Let a permutation of 1,...,n be uniform, with n >= 1. Write L for
+its longest increasing subsequence length, M for the smallest starting
+value of an LIS and A for the largest starting value. For every k >= 1,
+
+  E[A(A+1)...(A+k-1)] = k!/n! sum_{lambda partition of n} f^lambda f^(lambda+k e_1)
+                      <= k! sqrt((n+1)...(n+k)).
+
+Here f^lambda counts standard Young tableaux of shape lambda and
+lambda+k e_1 adds k cells to its first row. This is a finite identity
+and gives integrability estimates without any local limit theorem.
+
+First standardize the last n letters of a permutation of size n+k.
+Fix that standardized word and denote its largest possible LIS start
+by A. The full length can increase by k only by using all k prefix
+letters in increasing order followed by an old LIS. For a subset of
+k prefix ranks, the ordering of those letters is therefore forced.
+Such an extension exists exactly when its last prefix letter is below
+the old letter of rank A. In the merged ordered alphabet, all k prefix
+ranks must occur among the first A+k-1 places. This gives precisely
+binom(A+k-1,k) extensions of the fixed word.
+
+Now reverse the whole word and complement every rank. This preserves
+increasing subsequence lengths and turns the prefix deletion into a
+suffix deletion. Robinson–Schensted row insertion increases the first
+row length by one precisely when the longest increasing subsequence
+grows. The length must increase at each of the last k insertions. In
+the recording tableau the entries n+1,...,n+k are thus the successive
+new first-row cells. Every standard recording tableau of size n and
+shape lambda has exactly one such extension. The insertion tableau is
+an arbitrary standard tableau of shape lambda+k e_1. The bijection
+counts the same permutations in a second way, proving the equality.
+
+Cauchy–Schwarz bounds the shape sum by sqrt(n!(n+k)!). Indeed the
+sum of (f^lambda)^2 over all shapes of size n is n!, and the extension
+lambda -> lambda+k e_1 is injective among the shapes of size n+k.
+
+Taking k=2 and using M <= A gives E[M^2] <= 2 sqrt((n+1)(n+2)) <= 6n.
+For the target survival function T_n(t) on the positive half-line,
+T_n(t) <= 1 and t^2 T_n(t) <= 6. Hence 7/(1+t^2) dominates the
+zero-extended survival function on the entire line, including n=0
+under the project's convention. This establishes the mathematical
+domination premise used in the parent reduction.
+
+The higher factorial moments also yield a common exponential tail.
+For 0 < t <= sqrt(n), put k=floor(t/(2 sqrt(2))). If k >= 1, then
+k <= n and Markov's inequality gives
+  P(M > t sqrt(n)) <= (sqrt(2) k/t)^k <= 2^(-k)
+                    <= 2 exp(-(log 2)t/(2 sqrt(2))).
+For k=0 the right side is at least one. For t >= sqrt(n) the strict
+survival probability is zero. Every fixed positive power of M/sqrt(n)
+is uniformly integrable. The limiting survival law for M is a
+separate premise of mo-510614.R1.
+
+The companion lis_factorial.py independently compares the formula to
+all 409,113 permutations of sizes 1 through 9 for k=1,...,6. It also
+checks both dimension sums and the squared bound through n=30.
+
+Problem and standard references
+https://mathoverflow.net/questions/510614
+https://arxiv.org/abs/2005.13824
+https://mathematics.distributed.systems/problems/open-combinatorial-hopf-symmetric-schur-rsk.html
