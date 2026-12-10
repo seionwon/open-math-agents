@@ -1,0 +1,87 @@
+Binomial bounds for finite first-exit tests
+MathOverflow 195198
+https://mathoverflow.net/questions/195198
+
+Let -a,b be the two actual extreme jumps, a,b>0, and d=a+b.
+Equal chances of left and right exit from 1,...,K, or from any K
+successive positive symmetric intervals, force fairness at every
+positive integer barrier. One can take
+
+    K = binom(d,a)+(d-1) binom(d-2,a-1).
+
+If the increment mean is known to be zero and d>=3, one can take
+
+    K0 = binom(d,a)+(d-3) binom(d-2,a-1).
+
+For d=2 a zero-drift law is already symmetric. For jumps from -5
+to +5 the general and zero-drift bounds are 882 and 742, compared
+with the earlier tensor bound 11^10. These are uniform upper bounds.
+
+Use the augmented matrix of walk-finite-tests.txt. Its columns are
+the d two-sided harmonic solutions and one boundary-sign column. The
+last row evaluates at zero and the sign column is zero there. At a
+left site the location is -n+c, with c=1-a,...,0. At a right site it
+is n+c, with c=0,...,b-1. The sign column is +1 on the left and -1
+on the right. The actual increment law enters through its harmonic
+characteristic polynomial
+
+    F(z) = sum_{j=-a}^b p_j z^(a+j) - z^a.
+
+The extreme coefficients are nonzero and F(1)=0. First suppose the
+remaining d-1 roots lambda are distinct and different from 1. Use
+the constant solution and the exponential columns lambda^x. Take
+half the sum and difference of the constant column and sign column.
+The resulting columns are the two boundary-block indicators, both
+equal to 1/2 on the last row. In a determinant term, any exponential
+column used on the left contributes (1/lambda)^n times a constant.
+A column on the right contributes lambda^n. A column used in the
+last row contributes neither.
+
+If the last row uses an indicator, the set of exponentials on the
+left has size a-1 or a. This gives at most binom(d,a) rates. If it
+uses an exponential, one indicator must be assigned to each block,
+giving (d-1) binom(d-2,a-1) further rates. Thus the determinant is
+a sum of K geometric sequences. The product of X-rho over all the
+listed labelled assignments (repetitions allowed) annihilates it as
+a polynomial in the unit forward shift. Both its leading and constant
+coefficients are nonzero, so K zeros propagate in either direction.
+
+With zero drift the root 1 is double. Its multiplicity is exactly
+two for a nonconstant law, since the second derivative of the moment
+generating function at zero is the positive second moment. Use 1,x
+and the d-2 residual exponentials as harmonic columns. Add n times
+the sign column to x. The new column is c on each boundary block and
+zero on the last row, so all powers of n have disappeared. When the
+last row takes an indicator, the set of left exponentials has size
+a-2, a-1 or a. For size a-1 both possible indicator choices give the
+same rates indexed by the same subsets. When the last row takes a
+residual exponential, left subset sizes are a-2 and a-1. The number
+of assignments to list is
+
+    C(d-2,a-2)+C(d-2,a-1)+C(d-2,a)
+      +(d-2) [C(d-3,a-2)+C(d-3,a-1)] = K0.
+
+Use zero for binomial coefficients outside their allowed range.
+
+Repeated residual roots and any further coalescences in the general
+bound are allowed. For each integer n, express the determinant in the
+fixed companion basis of d consecutive initial values. It varies
+continuously with the coefficients of the monic F as long as F(0)
+is nonzero, including for negative n because the transfer is invertible.
+In the distinct-root case this changes the determinant by a fixed
+nonzero scalar independent of n. The monic annihilator just described
+is a product of explicit Laurent monomials in the labelled nonzero roots
+subtracted from X. Move the residual roots to distinct nearby complex
+numbers keeping the designated unit root or roots fixed. The companion
+determinants and all annihilator coefficients converge. Each shifted
+recurrence identity passes to the limit and the constant coefficient
+stays nonzero. Positivity of the approximating polynomial coefficients
+is unnecessary for this algebraic identity. For the original law, the
+Dirichlet maximum principle identifies the determinant zeros at positive
+n with fair exit as in WalkBoundarySystem.lean.
+
+python/walk_spectral_recurrence.py computes the recurrence independently
+of the exit calculation and tests it against finite-field determinants
+in the companion basis. The cases include repeated nonunit roots and
+a unit root collision. The two bounds above follow from the argument
+for arbitrary support sizes.
