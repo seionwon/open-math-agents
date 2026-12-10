@@ -1,0 +1,253 @@
+Sparse binary recovery has bounded optimal sparsity
+MathOverflow 243757. Contribution by seionwon, 10 December 2026.
+Original question and model: https://mathoverflow.net/questions/243757
+Project statement: https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-243757.lean
+
+Let B(n,k) be all binary vectors of weight at most k, including zero. Draw
+independently and uniformly with replacement. Let T_k be the first time
+the span contains a specified coordinate vector e. For 1 <= k <= n:
+
+(1) Along every sequence n -> infinity and k -> infinity,
+    liminf E[T_k]/n >= 1.
+(2) For fixed k=3, limsup E[T_3]/n < 0.954. A single block density
+    already gives the simpler bound 36251/36750 < 0.987.
+(3) There is an absolute K such that every minimizer, in every dimension,
+    has k <= K. The optimal expected time has order n.
+
+The numerical constant in (2) is a convenient upper bound. These
+results do not identify the best fixed sparsity for all large n. They
+give a negative answer to the logarithmic-minimizer assertion H2 of
+mo-243757.R1. The separate assertion H1, linear time at logarithmic
+sparsity, has a complete signed Lean proof, receipt bb8e70cd6536e236e3d57bcb.
+This note gives the probability argument for (1)-(3). The accompanying
+Lean file checks the finite tail inequality, the uniform conclusion on
+all minimizers and the implications for the upstream H2 and root.
+
+1. Growing row weight
+
+Fix 0 < eps < 1, m=floor((1-eps)n). We prove that with probability 1-o(1)
+no subset of the first m rows sums to e. This gives E[T_k] >= m(1-o(1)).
+Taking eps down to zero establishes (1). It suffices, by passing to
+subsequences of k/n, to handle k=o(n) and k/n -> a>0.
+
+Suppose first that k=o(n) and k -> infinity. With probability 1-o(1)
+every row has weight at least 0.95k. For example, the ratio of adjacent
+binomial coefficients going down from k is at most q=k/(n-k+1).
+The probability of a weight below 0.95k is at most q^(0.05k)/(1-q).
+Multiplication by n still gives o(1): for k <= sqrt(n) use
+log(1/q) >= (1/2-o(1))log n; for k > sqrt(n), use k/log n -> infinity
+and q -> 0. Condition on the intersection of these independent
+row-wise events. The conditional rows are still iid.
+
+If j selected rows sum to e, all occupied coordinates except one
+are used at least twice. Their union has at most h=floor((kj+1)/2)
+positions. For x=kj/n <= delta=exp(-5), a union bound over the rows and
+the occupied positions gives
+  binom(m,j) binom(n,h) (h/n)^(0.95kj).
+Indeed a uniform row of any allowed weight l lies in a given h-set
+with probability at most (h/n)^l. For k large, h <= 0.51kj, so the
+last display is at most
+  [(euler*k/x) exp(0.51k) x^(0.43k)]^j ,
+where euler=exp(1). Uniformly for 0<x<=delta the bracket is bounded
+by euler*k*exp(0.51k)*delta^(0.43k-1) = o(1). Summing the geometric
+bound controls all these small subsets.
+
+For larger subsets use the characters of the binary cube. For fixed
+0<eta<1/2 and any dual vector y with eta*n <= |y| <= (1-eta)n,
+the one-row parity bias satisfies
+  |E[(-1)^(y·V)]| <= exp(-c_eta k)                         (4)
+for some c_eta>0. To generate a uniform set of size l=o(n), choose l
+disjoint uniform unordered coordinate pairs and then choose one
+endpoint of each pair by independent fair coins. Given the pairs,
+one mixed pair kills the parity bias. At every draw at least eta*n/2
+coordinates of each color remain for n large. Thus the conditional
+chance of a mixed pair is bounded below by a positive constant. This
+proves (4), uniformly over the permitted weights l >= 0.95k.
+
+Fourier inversion bounds the point mass of the sum of j independent
+rows at e by
+  2^(1-n) sum_{t<=eta*n} binom(n,t) + exp(-c_eta k j).       (5)
+The outer layers in the Fourier sum use only the bound 1. For
+delta*n/k <= j <= b*n first take eta=1/4. Both terms in (5) are
+exponentially small in n with a fixed exponent independent of b.
+Choose b>0 sufficiently small that sum_{j<=bn} binom(m,j) is smaller
+than the reciprocal exponential, with a strict margin. For j>=b*n,
+choose eta sufficiently small that its binary entropy H_2(eta)<eps/2.
+The first term now beats 2^m; so does the second since k -> infinity.
+This proves the assertion for sublinear k.
+
+For k/n -> a>0 choose 0<t<min(a/4,1/8). With probability 1-o(1)
+all m row weights l lie in [t*n,(1-t)*n]. For the lower tail compare
+sum_{i<tn} binom(n,i) with binom(n,floor(2tn)); their ratio is
+exponentially small by the strict increase of binary entropy below 1/2.
+If the upper tail is possible, B(n,k) contains at least half the cube,
+and the upper binomial tail is exponentially small as well. Condition
+on all row-wise weight events. Each row is again uniform on the same
+allowed set, whose size is exp(Omega(n)). Every convolution power for
+j>=1 has maximum point mass bounded by the maximum for one row;
+thus summing over 1<=j<=b*n succeeds for b>0 small enough.
+
+For the remaining j use the same Fourier argument. Generate a weight-l
+set with L=min(l,n-l,floor(eta*n/4)) disjoint random pairs. Choose one
+endpoint per pair and l-L further positions uniformly among the n-2L
+unpaired positions. This is uniform by permutation invariance. At least
+eta*n/2 positions of each color remain while selecting pairs. Hence
+the bias bound is exp(-c_(eta,t)*n), since L is of order n. For j>=bn
+the nonexceptional contribution is exp(-Omega(n^2)); the two outer
+Fourier layers beat 2^m as before. This completes (1).
+
+2. Recovering many coordinates from triples
+
+A coordinate is called frozen here when its unit vector belongs to the
+row span. This is equivalent to that coordinate vanishing on the whole
+right kernel. Start with a matrix of floor(0.925n) iid uniform rows of
+weight exactly three. Its 2-core deletes degree-zero or degree-one
+columns, deleting the incident row in the latter case. Core rows have
+zero entries in deleted columns, so a unit recovered using core rows
+is also recovered in the original matrix.
+
+We use the random XORSAT core theorem of Amin Coja-Oghlan and Maurice
+Rolvien, arXiv:2610.26300v1, Theorem 1.1, Proposition 2.10 and equation
+(2.14). In their notation d=3c for m/n -> c and alpha is the largest
+solution of alpha=1-exp(-3c*alpha^2). The core vertex and edge fractions
+are nu=1-(1+x)exp(-x) and mu=c*alpha^3, with x=3c*alpha^2, by their
+equation (1.4). Above the satisfiability threshold, (2.14) identifies
+the core nullity for odd row weight with the number of degree-two cycles,
+with probability tending to one. These cycles are disjoint, have maximum
+length O(log n), and their number is tight. Each cycle supplies an
+independent kernel vector supported on its own core columns. They form
+a basis on the stated event. Hence all but o(n) core columns are frozen.
+Primary source: https://arxiv.org/html/2610.26300v1
+
+Here 0.925 is strictly above threshold. Already at c=0.924, the largest
+fixed point lies between 0.887 and 0.888; the map has derivative less
+than one and decreasing on that interval and to its right. The excess
+mu-nu=3c*alpha^2-2c*alpha^3-alpha exceeds 0.0038. A positive excess
+gives linearly many rank deficiencies among rows, so the threshold is
+at most 0.924 (equivalently use equations (1.4)-(1.6) in the source).
+At c=0.925 the largest root exceeds 0.887 and nu>0.63. The companion
+Python code certifies each numerical inequality with rational Taylor
+bounds. In particular the fixed sample has at least 0.63n frozen
+coordinates with probability 1-o(1).
+
+We next expose the local neighborhoods of any fixed number s of
+independent uniform roots in the Poisson triple hypergraph of mean
+0.930n edges. Each of the binom(n,3) possible triples has an independent
+Poisson count of mean 0.930n/binom(n,3). Explore through eight generations
+of parent hyperedges, revealing all edges incident to each internal
+vertex and leaving the last generation unexpanded. For fixed s and
+depth, with probability tending to one these are disjoint hypertrees
+converging in law to independent Poisson branching trees. A vertex
+has Poisson(2.790) forward edges, each with two new children. Indeed,
+after a bounded number of exposures, potential edges with fresh endpoint
+pairs are independent Poisson with total mean 2.790+o(1). Collisions and
+edges to other previously exposed vertices have probability o(1). The
+exposed vertex count is tight by this fixed-depth exploration; truncating
+it at a fixed large bound justifies these estimates.
+
+Remove the explored internal vertices, retaining the leaves. Conditional
+on the exploration, triples wholly on the remaining n'=n-O_p(1) vertices
+have independent, unrevealed Poisson counts. Their total has mean
+(0.930+o_p(1))n'. In a uniform random ordering, the residual graph
+therefore contains floor(0.925n') iid uniform triples with probability
+1-o(1). Given a total count the ordered triples are iid uniform, and
+the event that enough exist depends only on the count. With probability
+1-o(1) the fixed sample freezes at least floor(0.63n') coordinates.
+Choose that many uniformly from its frozen set. Conditional on success,
+exchangeability makes this marked subset uniform on the remaining
+vertices. Thus the leaf marks converge jointly to independent
+Bernoulli(0.63) variables, also conditionally on any bounded explored
+tree. Every mark is a valid unit-row-span certificate in the full graph.
+
+A vertex is certified if it has one incident forward edge whose two
+children are certified. Summing that triple with the two child units
+recovers its unit. Starting at p_0=0.63 the limiting certification
+probability at generation j+1 is p_(j+1)=1-exp(-2.790*p_j^2).
+Eight iterations give p_8>0.87886>gamma=7/8. Write F for the frozen
+fraction in the whole graph. Conditional on the graph, all s independent
+uniform roots are unfrozen with probability (1-F)^s. The joint tree
+construction bounds E[(1-F)^s] from above by (1-p_8)^s+o(1).
+Consequently limsup P(F<gamma) <= ((1-p_8)/(1-gamma))^s for each fixed
+s. Letting s grow gives F>=gamma with probability tending to one.
+
+Return to iid uniform draws from the full ball B(n,3). In a block of
+m=ceil(0.932n) draws the number of pure triples is binomial, with triple
+probability binom(n,3)/|B(n,3)| -> 1. With probability 1-o(1) their
+number exceeds an independent Poisson(0.930n) count. In order these
+triples are iid uniform and independent of that count and of the row
+weights. Monotonicity therefore implies that the block by itself
+freezes at least gamma*n coordinates with probability q_n -> 1.
+
+Independently repeat blocks until the first one with this property.
+The expected number of draws through that block is m/q_n. By coordinate
+exchangeability the target is missing from the span of that successful
+block with probability at most 1-gamma. If missing, any later draw
+consisting of the target and two distinct frozen coordinates recovers
+it immediately. Independent subsequent draws give expected additional
+wait at most |B(n,3)|/binom(floor(gamma*n),2). Ignoring the information
+in earlier blocks only increases this upper bound. Dividing by n yields
+  limsup E[T_3]/n <= 0.932 + (1-gamma)/(3gamma^2)
+                    = 36251/36750.
+Repeating blocks controls the expectation on rare bad block events
+without any assumption on how fast their probabilities vanish.
+
+2a. Integrating the triple bound
+
+The same exploration at multiple densities sharpens the one-block result.
+Fix c > c0=0.925; pick c0<c'<c for the Poisson graph and retain c0 for
+the independent core seed. Use an arbitrary fixed depth l. At the seed
+s=0.63 the function f(x)=1-exp(-3c'x^2) exceeds x. On [s,1] the function
+is strictly concave since 6c's^2>1. As f(1)<1, iteration from s increases
+to the unique fixed point in (s,1), namely alpha(c'). For every
+gamma<alpha(c') use a sufficiently large fixed depth, then the same
+s-root argument and thinning into floor(cn) ball draws. The fraction
+frozen by time floor(cn) is at least gamma with probability 1-o(1).
+The largest fixed point is continuous for c>=c0 (strict concavity gives
+slope below one there). Send c' up to c. Exchangeability therefore gives
+limsup P(T_3>cn) <= 1-alpha(c).
+
+These bounds may be integrated. For large n a block of ceil(0.932n)
+draws recovers the specific target with probability at least 0.8 by
+the preceding result. Independent disjoint blocks give an integrable
+geometric upper envelope on P(T_3/n>t), uniformly in such n. Applying
+reverse Fatou to the tails, and bounding the part below c0 by one, gives
+  limsup E[T_3]/n <= c0 + integral_{c0}^infty (1-alpha(c)) dc.
+With a=alpha(c0), make the substitution c=-log(1-x)/(3x^2);
+integration by parts gives c0*a*(2-a) - (log a)/3. In detail the
+antiderivative of -log(1-x)/x^2 is (1/x-1)log(1-x)+log x, tending to
+zero at x=1. Also (1-alpha(c))*c tends to zero. At c0, 0.887<a<0.888,
+and -log(a) <= (1-a)+(1-a)^2/(2a) by the positive logarithm series.
+The resulting rational upper bound is 1057151827/1108750000 < 0.954.
+This is an upper bound on the actual mean; equality is not needed.
+
+3. Minimizers and the optimum
+
+If minimizing pairs had unbounded k, a subsequence would have both
+n and k tending to infinity. Its normalized means have liminf at least
+one by (1); comparison with sparsity three contradicts (2). The finite
+remaining dimensions can be absorbed into K. Furthermore symmetry and
+dimension give E[T_k]>=(n+1)/2 for every k, and (2) gives a linear upper
+bound. These settle (3). The entire probabilistic comparison applies to
+the zero-inclusive distribution specified by the project.
+
+Companions: python/sparse_freezing_constants.py verifies every decimal
+margin in the triple argument. lean/SparseMinimizer.lean checks tail
+monotonicity, the geometric direct-hit bound, a lower bound on the mean,
+the uniform bound on all minimizers conditional on the growth estimates,
+and the comparison with the precise upstream H2. The XORSAT theorem and the two probabilistic
+estimates have not been formalized in Lean here.
+
+
+Reproducible finite experiments
+
+The C++ trial program samples a uniform Hamming weight with exact integer
+binomial counts and unbiased rejection from 128 random bits (64 when
+sufficient). Conditional on weight, it selects a uniform subset of
+distinct coordinates. Largest-pivot binary elimination reaches pivot
+zero exactly when e_0 first enters the span. The 38 configuration rows
+report 448,600 independent pseudorandom trials with separate seeds;
+all 14 radii at n=14 agreed with exact means within seven Monte Carlo
+standard errors. At n=1024 the observed mean/n was 0.95124 at k=3
+(2,200 trials), 0.98765 at k=4, and 0.99989 at k=10. The CSV gives
+unscaled sample standard errors and the raw counts at three time
+thresholds. The limit estimates in the proof use no simulations.

@@ -1,0 +1,4 @@
+'OMA.SparseTime.compare_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SparseTime.bounded_all_minimizers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SparseTime.root_of_no_minimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SparseTime.no_direct_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
