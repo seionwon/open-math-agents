@@ -1,0 +1,55 @@
+Seven-step random walks and six first-exit tests
+MathOverflow 195198.  https://mathoverflow.net/questions/195198
+
+Let a walk on the integers have independent identically distributed
+increments of absolute value at most seven. If both sides have equal
+probability of first exit from (-n,n) for every sufficiently large n,
+its increment distribution is symmetric. More sharply, zero drift
+and equality at the first six barriers suffice. The all-width local
+rank theorem in notes/walk-local-rigidity.txt shows that five initial
+barriers with zero drift cannot replace six, even at strictly positive
+laws near a symmetric one. The unrestricted existence question remains
+open beyond this finite-width result.
+
+The drift and propagation theorems reduce the eventual condition to
+zero drift and unbiased exits at every n. Remove holding probability
+and put d_i=p_i-q_i for the probabilities of jumps +i and -i.
+The all-holding case is already symmetric. Fairness at one implies
+sum d_i=0, and zero drift gives sum i d_i=0. Reflect the law, if
+necessary, so d_1>=0. The distance-two identity in the width-four
+proof then gives d_2<=-4d_1. In the five successive second-difference
+coordinates d=sum u_i(e_i-2e_{i+1}+e_{i+2}) this leaves u_1>=0,
+u_2<=-2u_1. The independent signs of the three remaining coordinates
+give eight simplicial cones, including all their boundary faces.
+
+We cover these sectors by successive two-ray subdivisions exactly as
+in notes/walk-six-steps.txt. In each final cone all generators have
+a common weak sign in each coordinate. A law inside that cone is
+therefore obtained by setting p_i=t_i+sum max(R_ji,0)x_j and
+q_i=t_i+sum max(-R_ji,0)x_j, with t_i>=0 and x_j>=0.
+For each leaf the certificate lists integers c_2,...,c_h, h<=6.
+Write M=sum(p_i+q_i), and D_n for the signed central Dirichlet
+determinant at barrier n, homogeneous of degree 2n-1. The polynomial
+
+    sum_{n=2}^h c_n M^{2(h-n)} D_n
+
+has strictly positive coefficients at every monomial in its support,
+including each x_j^{2h-1}. Thus its vanishing forces all x_j=0.
+If all six exits are unbiased the determinants vanish and p_i=q_i.
+
+The replay checked 2,036 nodes and 1,022 leaves. Of the leaves,
+339 use h=3, 170 use h=4, 245 use h=5 and 268 use h=6. Their
+integer polynomials contain 232,105,369 nonzero coefficients in
+total. Each one was positive. At three independently seeded integer
+specializations per leaf the replay also compared the polynomial
+with fraction-free Bareiss determinants computed directly from the
+original transition matrices. All 3,066 evaluations agreed.
+
+Install python-flint and copy python/walk_verify_flint.py,
+python/walk_flint_cones.py, python/walk_verify_linear.py,
+python/walk_cone_det.py and notes/walk-linear-7.json together. Run
+
+    python walk_verify_flint.py walk-linear-7.json
+
+The certificate contains all splitting rays and integer combinations.
+Replaying the proof does not require the search optimizer.
