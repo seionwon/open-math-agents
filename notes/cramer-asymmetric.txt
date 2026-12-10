@@ -1,0 +1,27 @@
+The asymmetric Laplace family and a certified sharp symmetric constant
+===================================================================
+
+For the functional b(f)=E[inf_t E exp(t(Y-X))] in MathOverflow 387490, the symmetric Laplace law has strictly larger b than every two-sided Laplace law with unequal tail rates. The functional is invariant under translation and nonzero common rescaling. For the symmetric *log-concave* class the corresponding extremal theorem is already due to Brazitikos–Chasapis, Theorem 1.3, https://arxiv.org/abs/2405.07253 . The comparison here varies the relative slopes of the two exponential tails.
+
+Standardize the mode to zero and the average of the two rates to one. With |a|<1 the density is f_a(x)=(1-a^2)e^{ax}f_0(x), where f_0(x)=e^{-|x|}/2. Its rates are 1-a on the right and 1+a on the left. These cover all positive slope pairs up to a common scale. More generally, if f_a=e^{ax}f/M(a), then substitution c'=c+a in the optimizing infimum gives
+  phi_{f_a}(x)=e^{ax}phi_f(x)/M(a).
+For the Laplace base M(c)=1/(1-c^2) for |c|<1 and infinity outside. The minimizing tilt is c=x/(1+sqrt(1+x^2)), with
+  P(x)=phi_{f_0}(x)=(1+sqrt(1+x^2)) exp(1-sqrt(1+x^2))/2.
+This follows without differentiating the infimum: for s=x/(1+sqrt(1+x^2)), (1-s^2)x=2s. The inequality 1-c^2 <= (1-s^2)(1+(s-c)x) <= (1-s^2) exp((s-c)x) proves optimality globally.
+
+On x>=0 define w(x)=(1+2x)e^{-2x} and R(x)=e^x P(x)/(1+2x). The density w integrates to one; it is also the magnitude density of the average of two independent standard Laplace variables. For K_a(x)=cosh(2ax), direct half-line integration gives
+  E_w K_a=(1-a^2)^{-2},     b(f_a)=E_w[R K_a]/E_w K_a.
+The logarithmic derivative of R is 1-s-2/(1+2x), with s the minimizing tilt above. Its sign is strictly negative since
+  ((1-s)(1+2x)-2)(1+s)=-(1-s)^2.
+Thus R strictly decreases, while K_a strictly increases for x>0 if a is nonzero. Integrating (R(x)-R(y))(K_a(x)-K_a(y)) against two independent copies of w gives strictly negative covariance and b(f_a)<b(f_0). The equality case a=0 follows directly. The Lean theorem asymmetric_laplace_bound verifies the weak inequality including a=0 on the original bConst functional; the strictness follows from the displayed identity and the positive density w. More generally b(f_a) strictly decreases with |a|, since K_b/K_a strictly increases on x>0 for 0<=a<b<1: its log derivative is 2b tanh(2bx)-2a tanh(2ax)>0, and the same covariance test applies to K_a w/E_w K_a.
+
+At the symmetric endpoint put z=x+sqrt(1+x^2). Then
+  b(f_0)=e/8 integral_1^infinity e^{-z}(z+2+2/z+2/z^2+1/z^3) dz
+        =3/4+e E_1(1)/16,
+where E_1(1)=integral_1^infinity e^{-z}/z dz. Integration by parts yields the equality by using E_2(1)=e^{-1}-E_1(1) and E_3(1)=E_1(1)/2. The result is between 0.78727171014519 and 0.78727171014521. For one exponential tail only, b=e/4. The same value is the limit as |a| tends to 1. To see this, the positive and negative sign contributions under z=x+sqrt(1+x^2) have combined form
+  (1-a^2)^2 e/16 sum_{s in {a,-a}} integral_1^infinity (z+2+2/z+2/z^2+1/z^3) exp(-(1-s)z-s/z) dz,
+where the two signs are counted separately even at a=0. For a tending to 1 the negative-sign integral stays bounded and the positive-sign integral multiplied by (1-a)^2 tends to 1 after the substitution t=(1-a)z and dominated convergence.
+
+A rational certificate. Write J=e E_1(1)=integral_0^infinity e^{-t}/(1+t) dt and choose the degree-n Laguerre polynomial L(t)=sum_j (-1)^j binom(n,j)t^j/j!. Then Q(t)=[1-(L(t)/L(-1))^2]/(1+t) is a polynomial. For any n the integral of e^{-t}Q(t) is an exact rational lower bound on J, with error at most integral e^{-t}L(t)^2 dt / L(-1)^2. Both polynomial integrals are computed exactly from integral e^{-t}t^k dt=k!. At n=85 the standard-library Python implementation verifies the numerator is 1 and obtains the interval stated above by outward rounding. Optional checks independently minimize the shifted cumulant generator for 199 parameter choices and compare the resulting integrals with the closed one-dimensional formula.
+
+Source question https://mathoverflow.net/questions/387490 . The separate analytic upper bound for every log-concave density is at https://github.com/seionwon/open-math-agents/blob/b5e5224264/notes/cramer-bound.txt .
