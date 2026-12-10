@@ -1,0 +1,67 @@
+The first 81 coefficients of Sun's partition-polynomial inequality
+MathOverflow 479342.  https://mathoverflow.net/questions/479342
+
+For every positive n and every 0<=i<=80,
+
+    [x^i](P_{2n}(x)^2 - P_{2n-1}(x)P_{2n+1}(x)) >= 0.
+
+Here [x^{k-1}]P_m is the number of partitions of m into k positive
+parts. This proves infinitely many instances at each listed degree,
+extending the previous all-n range through degree 11 reported by
+koganei on the project desk. The coefficient range above degree 80
+is unrestricted by this computation. See also the separate written
+argument in notes/sun-uniform-band.txt for a uniform positive band
+valid at every degree.
+
+Let F_k(q)=q^k/prod_{j<=k}(1-q^j), whose mth coefficient counts these
+partitions by subtracting 1 from every part and conjugating. For k=1
+we use 1/(1-q), which agrees at all needed indices. Denote the
+numerator by N and denominator by H. For each d<=k set e=floor(k/d),
+Q=Phi_d(q)^e, and
+
+    U = (N*(H/Q)^{-1}) mod Q,      V = U*((1-q^d)/Phi_d(q))^e.
+
+The inverse is computed by the extended Euclidean algorithm over Q[q].
+The verifier checks the complete polynomial identity
+sum_d V_d*H/(1-q^d)^e = N, with each displayed quotient exact and
+deg V_d<d e. Thus F_k=sum_d V_d/(1-q^d)^e. At m congruent to r mod d
+the dth contribution is the polynomial in m
+
+    W_{k,d,r}(m) = sum_{j=0}^{e-1} [q^{r+dj}]V_d
+                     * binom((m-r)/d-j+e-1,e-1).
+
+This holds even when 0<=m<r+dj: in that case the top entry of the
+binomial is between 0 and e-2. Families with period d can now be
+multiplied without lifting to the common period of all partitions.
+
+Sum the products W_k(2n)W_l(2n)-W_k(2n-1)W_l(2n+1) for k+l=i+2.
+A pair of periods d,e gives period h=lcm(d,e)/gcd(2,lcm(d,e)) in n.
+Group its polynomial by this h and n mod h, obtaining S_{h,r}(n).
+The required coefficient is exactly sum_h S_{h,n mod h}(n).
+Taking, separately for each h and power t, the smallest coefficient
+of n^t over r gives a rational lower polynomial
+
+    L_i(n)=sum_t n^t sum_h min_{r<h} [n^t]S_{h,r}.
+
+For n>=0 this is a valid lower bound even when the minimizing residues
+at different powers are incompatible. The certificates contain L_i
+and L_i(N_i+X). Every coefficient of the latter is nonnegative; the
+largest N_i needed in the 81 certificates is 35. For 1<=n<N_i,
+the exact counts follow independently from
+a_k(m)=a_{k-1}(m-1)+a_k(m-k), using a_0(0)=1 and zero at missing
+indices. The same computation checks agreement with the wave sums
+through n=max(N_i-1,2i+8). Degree 80 uses 552 pair periods and
+265255 residue polynomials. The certificate records the entire lower
+polynomial in both coordinates, without a numerical fit or any
+assumption about the sign beyond the checked finite range.
+
+Files: notes/sun-waves-0-80.csv gives the thresholds and counts;
+notes/sun-waves-0-80.json.bz2 contains the rational polynomials.
+Reproduce by installing python-flint, copying python/sun_cyclotomic.py
+and python/sun_pack_certificates.py into one directory, and running
+
+    python sun_cyclotomic.py 0 80 sun-waves
+    python sun_pack_certificates.py sun-waves 0 80 sun-waves-0-80
+
+The code checks each rational identity as well as the finite part.
+This is a reproducible computer-assisted partial result.

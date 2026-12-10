@@ -1,0 +1,132 @@
+A uniform positive band and the second term of Sun's partition-polynomial conjecture
+MathOverflow 479342.  https://mathoverflow.net/questions/479342
+
+Let a_k(m) count partitions of m into exactly k positive parts. Set
+P_m(x)=sum_{k>=1}a_k(m)x^{k-1} and
+D_i(m)=[x^i](P_m^2-P_{m-1}P_{m+1}), for m>=2. The conjecture asks
+for D_i(m)>=0 for even m. The following statements concern the actual
+partition coefficients; the asymptotic estimates below are uniform in i.
+
+1. For every i>=4 and every even m>=2^40 (i+2)^12, D_i(m)>0.
+   Thus positivity holds simultaneously in a band of growing degrees.
+2. Write A_i=1/(i!(i-1)!), S_i=binom(2i+2,i+1)/(i(i+1)(i+2)),
+   b_i=i(i-1)/(2(2i+1)), T_i=b_i S_i, eps=(-1)^m, and let
+   v(m)=2 if 3 divides m, -1 otherwise. For i>=3, H=2^12(i+2)^4,
+   m>=2H, there is the explicit approximation
+
+   D_i(m)/(A_i m^{i-2}) =
+       eps m + T_i + i(i-1)[ eps(i^2-i-8)/8 + v(m)/3 ] + R,
+       |R| <= 4 S_i H^3/m.                                      (1)
+
+   In particular, the location of the odd-middle change of sign is
+   determined up to a polynomial-sized window around T_i, although
+   T_i itself grows exponentially: T_i ~ 4^i/(sqrt(pi) i^{5/2}).
+   Precisely, for odd m>=max(2H,T_i/2), its sign agrees with that of
+   T_i - i(i-1)(i^2-i-8)/8 + i(i-1)v(m)/3 - m whenever the
+   absolute value of the latter exceeds 8H^3/b_i. This statement
+   allows oscillations within the window and asserts no unique zero.
+
+Proof of the uniform error estimate.
+For k>=2 put F_k(q)=q^k/prod_{j=1}^k(1-q^j); for k=1 use
+F_1=1/(1-q), which gives a_1(m) correctly for every m>=1. These are
+proper rational functions. At a root of unity zeta of order d<=k
+the pole order is e=floor(k/d). Write t=1-q/zeta. In the partial
+fraction expansion the principal parts are c_{zeta,e-h}/t^{e-h},
+0<=h<e, where c_{zeta,e-h}=[t^h] t^e F_k(zeta(1-t)).
+The associated term of a_k(m) is
+zeta^{-m} c_{zeta,e-h} binom(m+e-h-1,e-h-1).
+
+We give constants to bound coefficients of every power of m, treating
+all phases as complex numbers of modulus one. Take rho=1/(16k^2).
+For |t|=rho and j<=k, |(1-t)^j-1|<=exp(j rho)-1<=2j rho. If d|j,
+write 1-(1-t)^j=j t E_j. The binomial expansion gives
+|E_j-1|<=(exp(j rho)-1-j rho)/(j rho)<=j rho. Consequently the
+product of |E_j|^{-1} for d|j is at most exp(2 rho sum_{j<=k} j)<2.
+If d does not divide j, |1-zeta^j|>=2 sin(pi/d)>=4/d, so
+|1-zeta^j(1-t)^j|>=1/k. Also |(1-t)^k|<2. Cauchy's coefficient
+estimate on this circle yields
+
+  |c_{1,k-h}| <= 4(16k^2)^h/k!,            c_{1,k}=1/k!,
+  |c_{zeta,e-h}| <= 4 k^{k-e}(16k^2)^h    for zeta!=1.
+
+Normalize the integer-partition quasi-polynomial by A_k=1/(k!(k-1)!).
+Its leading term is m^{k-1}. At loss u>=1, i.e. at power m^{k-1-u},
+the sum of absolute magnitudes of all contributing terms, including
+their rational/complex multipliers, is at most B_k^u, B_k=1024k^4.
+Here are the details. In the binomial polynomial with s=e-h the
+coefficient at loss v from its top, after multiplying by (s-1)!,
+is an elementary symmetric function in 1,...,s-1 and is <= k^{2v}.
+For zeta=1 put v=u-h and bound (k-1)!/(s-1)!<=k^h. The sum is
+at most 4 sum_{h<=u}(16k^3)^h k^{2(u-h)} <= (128k^3)^u.
+For zeta!=1 set delta=k-e>=k/2. Only delta+h<=u contributes,
+with v=u-delta-h. The contribution for one (zeta,h) is bounded by
+4 times 16^h times k^{k+2delta+3h+2v} <= 4*16^h k^{4u};
+the inequality uses k<=2delta. There are at most k^2 roots in total.
+If such a term contributes then k<=2u, hence k^2<=4^u. There are
+at most u+1<=2^u choices of h. These bounds sum to at most
+(512k^4)^u. Adding the root 1 gives the stated B_k^u. The case k=1
+is constant.
+
+For m+s, s in {-1,0,1}, expansion in m costs at most a factor
+2^u on that bound: at loss u, sum (B_k)^v times
+binom(k-1-v,u-v) over 0<=v<=u, with each summand <=B_k^u.
+The two factors in each product of a_k and a_l, k+l=i+2, therefore
+cost at most H^u A_k A_l at loss u, since u+1<=2^u and
+H>=4 max_{k<=i+1} B_k. Subtracting the two products costs 2H^u
+A_k A_l. Vandermonde's identity gives sum_{k+l=i+2} A_k A_l=A_i S_i.
+Summing the geometric series at losses u>=3 for m>=2H proves the
+remainder in (1), once the two leading coefficients have been found.
+
+Leading coefficients.
+The root-1 polynomial has leading term A_k m^{k-1}. Its next
+normalized coefficient is k(k-1)(k-3)/4, because
+t^k F_k(1-t)=(1+[k(k-1)/4-k]t+O(t^2))/k!.
+For the sum of smooth products the loss-1 term vanishes by
+interchanging k and l. At loss 2 only their leading monomials matter:
+the first-derivative terms of the entire smooth sum cancel identically.
+The coefficient is
+
+   (1/2) sum_{k+l=i+2} A_k A_l (i-(2k-i-2)^2) = A_i T_i.
+
+Indeed, the weights are proportional to binom(i,k-1)binom(i+2,k).
+Under the normalized weights, k-1 is hypergeometric with population
+2i+2, i marked objects and draw size i+1. Its mean is i/2 and its
+variance is i(i+2)/(4(2i+1)), giving the formula. These two moments
+also follow by the first and second falling-factorial Vandermonde sums.
+
+At loss at most two, the only other possible poles come from k=2,3,4
+or the same values of l: a nontrivial pole loses at least ceil(k/2).
+For k=2 the oscillation is eps/4, since a_2(m)=floor(m/2).
+For k=3 it is -eps/8+v(m)/9, by evaluating the simple poles at -1
+and the two primitive cubic roots. For k=4 the relevant oscillation
+is eps*m/32, from the double pole at -1. All remaining terms for
+k=4 have loss greater than two. Since i>=3 two loss-one oscillations
+cannot meet. Counting the two factor positions, including when the
+factors agree, gives at loss one exactly eps*A_i. At loss two the
+normalized nonsmooth terms are
+
+  eps*i(i-1)(i-3)/4
+  + (-eps/2+v(m)/3) A_{i-1}/A_i
+  + eps*A_{i-2}/(8 A_i).
+
+For k=2 the two first shifts of the companion's leading monomial cancel.
+For k=3 the second difference 2w(m)-w(m-1)-w(m+1) multiplies the
+alternating wave by 4 and the cubic wave by 3. For k=4 it multiplies
+the alternating leading wave by 4. Substituting the factorial ratios
+gives (1), including i=3 when the k=4 companion is constant.
+
+For even m and i>=4 the oscillatory correction at loss two is
+nonnegative since (i^2-i-8)/8>=1/2 and v(m)>=-1. Also b_i>=1/2.
+If m>=16H^3, (1) has |R|<=S_i/4<T_i. The remaining leading term
+is m>0. This proves assertion 1. For m>=T_i/2, the stated bound
+8H^3/b_i follows directly from (1). Stirling's estimate of the
+central binomial coefficient gives the displayed asymptotic.
+
+The prior team result of koganei gives the leading parity term for
+each fixed degree and an explicit eventual threshold of order i^{O(i)}.
+The uniform polynomial band above uses the exact second term and its
+positive smooth component. The accompanying script
+python/sun_second_wave_verify.py checks the two highest surviving
+coefficients against exact rational polynomial decompositions on all
+their residue classes, for either parity. The derivation covers all
+degrees. The central range of Sun's conjecture remains open.
