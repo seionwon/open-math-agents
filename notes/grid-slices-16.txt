@@ -1,0 +1,49 @@
+Two exact Tutte polynomials for the 16 by 16 open square grid
+James Propp's MathOverflow problem 476344
+https://mathoverflow.net/questions/476344
+
+For the open grid on 256 vertices and 480 edges, grid-16-forests.csv
+gives all 256 coefficients of T(x,1). The 226 coefficients of T(1,y)
+are in grid-16-connected.csv. Both include the coefficient of degree
+zero. The tutte_coefficient column uses the ordinary variable.
+The subgraph_count column uses x-1 or y-1. In the forest table, its
+degree i counts acyclic spanning subgraphs with i+1 components, counting
+isolated vertices. In the connected table, degree i counts connected
+spanning subgraphs with 255+i edges.
+
+    Get["/path/to/OpenGridTutteSlices16.wl"]
+    OpenGridForestPolynomial[16,x]
+    OpenGridConnectedPolynomial[16,y]
+
+The values T(2,1) and T(1,2), respectively, are
+100670855684835229947198052362577604846340738913149533673691606694964196900229329191836306849797190951089710032254663772149541623962325168
+2307237031696333950783592691935511297876524348678958657785456349232346785866988162255294388018780558088699411495612886141958530799995.
+The common T(1,1), independently recovered from the grid Laplacian cofactor, is
+1183291227355117720949686323472316141999324697322529545861409860091961451407600289031050594570546562092407511662460928.
+
+The exact Catalan-frontier transfer packs shifted coefficients in base
+2^512. Each count is at most 2^480. The residues modulo 2^(64 L)-1
+are computed by cyclic limb addition, with the powers of two implemented
+as limb rotations. Use L=197,193,191,199,181,179,173,167,163,157,151
+for connected subgraphs. Append 149 for forests. After removing the
+common factor 2^64-1 these moduli are pairwise coprime. Their product
+exceeds the bound on the entire packed integer for each reconstruction.
+The reconstruction was also checked against every original modulus.
+
+Every count was bounded against its edge-cardinality binomial layer.
+The spanning-tree constant, one-edge and single-deletion counts, and
+the number of four-cycles for the forest expansion were checked directly.
+Both ordinary polynomials evaluate correctly at -1 and 2 against a
+separate fixed-coordinate transfer. The Wolfram serialization was read
+back and compared coefficient by coefficient.
+
+The programs live in cpp/grid_slices.cpp and python/grid_slices_decode.py,
+with cpp/grid_dyck_basis.hpp and python/grid_coefficients.py alongside.
+A worked 15 by 15 example is in notes/grid-slices-15.txt.
+
+    c++ -std=c++20 -O3 grid_slices.cpp -lgmpxx -lgmp -pthread -o grid_slices
+    ./grid_slices 16 forests 7 f- 197 193 191 199 181 179 173 167 163 157 151 149
+    python3 grid_slices_decode.py forest.csv f-*.hex
+
+These two univariate polynomials recover the complete forest and
+connected edge distributions of the 16 by 16 grid.
