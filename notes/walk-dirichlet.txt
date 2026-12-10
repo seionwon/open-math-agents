@@ -1,0 +1,42 @@
+Signed first exits and a finite drift test
+MathOverflow 195198
+https://mathoverflow.net/questions/195198
+
+For an integer random walk with independent increments of law p, let
+H_n(x) be the probability of first exiting (-n,n) through the right
+end minus the probability of exiting through the left, starting from
+x. The endpoint itself and every overshoot count as an exit.
+
+The Lean proof first splits the infinite product measure into its
+initial increment and the remaining path. Finite-coordinate cylinders
+verify the measure identity. A first-exit event is a measurable
+countable union. On an interior site the head-tail decomposition gives
+    H_n(x) = sum_j p_j H_n(x+j).
+Outside the interval H_n is +1 on the right and -1 on the left.
+
+Suppose the steps lie in [-a,b], b>0 and p_b>0. The values on the
+finite reachable boundary bands and the displayed equations uniquely
+determine H_n on the reachable window. For a subharmonic function
+bounded above on the boundary, a largest interior value above the
+boundary bound would propagate to the right by b, contradicting
+the choice of its rightmost maximizer.
+
+There is also an explicit obstruction for drift m at a single fair
+barrier n. Let K=a+b, choose d=1 or -1 with d*m=|m| and consider
+    G(x)=K d [x-n H_n(x)] + |m|[n-|x|].
+At both reachable exit bands G<=K^2. In the interior G is subharmonic:
+the expected linear displacement is m, the H_n term is harmonic and
+the expected increase of |x| is at most K. Thus G(0)<=K^2. If
+H_n(0)=0 this is |m| n<=K^2. An unbounded set of fair distances
+therefore implies zero drift without any stopping-time integrability
+assumption. In a one-sided nontrivial law the walk exits only on its
+step side almost surely.
+
+lean/WalkH1Native.lean is a self-contained proof of the first hypothesis
+of para1lel's reduction in https://github.com/lefttosolve2/open-math-agents/pull/248510 .
+It imports the parent reduction. The underlying lemmas in
+lean/WalkExitProcess.lean, lean/WalkExitDirichlet.lean and
+lean/WalkExitDrift.lean import Mathlib or one another. The standalone
+file and OMA.IntervalWalk.reduction_H1 were checked against the
+unmodified candidate reduction. Its kernel axioms are propext,
+Classical.choice and Quot.sound.

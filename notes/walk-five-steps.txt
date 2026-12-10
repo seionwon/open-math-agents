@@ -1,0 +1,71 @@
+Five-step random walks cannot exit fairly from all large symmetric intervals
+MathOverflow 195198
+https://mathoverflow.net/questions/195198
+
+Let iid integer increments have absolute value at most five. Equal chances
+of a first exit to the right and to the left for all sufficiently large
+integer barrier distances force the increment distribution to be symmetric.
+More directly, a normalized no-hold law of mean zero is already forced
+to be symmetric by the four barrier distances 1, 2, 3 and 4. For arbitrary
+finite support the original existence question remains open.
+
+Drop any atom at zero by conditioning on motion. Write p_i,q_i for the
+probabilities of jumps +i,-i, and let D_i=p_i-q_i. Fairness at one gives
+sum D_i=0. Mean zero gives sum i D_i=0. The argument for distance two in
+notes/walk-four-steps.txt depends only on p_1,p_2,q_1,q_2 and the total
+mass in each direction. It remains valid for all larger jump supports.
+After possibly reflecting the law it yields a=D_1>=0 and b=-D_2>=4a.
+Put d=D_5. Now
+    D=(a,-b,2b-3a+d,2a-b-2d,d).
+If b=d=0 then a=0 and the law is symmetric.
+
+Normalize directions by b+|d|=1. Each sign of d gives the closed
+triangle 0<=a, 0<=|d|, 4a+|d|<=1. Cut these triangles along the
+changes of sign of D_3 and D_4, and along 2d=-3b and d=b-2a.
+The twelve triangles listed in walk5-cells.json give a subdivision.
+On every triangle each D_i has a fixed weak sign. For its three
+integer rays V_1,V_2,V_3 there are coefficients s_j>=0, at least
+one positive, such that D=sum_j s_j V_j. For nonnegative common
+masses r_i=min(p_i,q_i), this gives the linear parameterization
+    p_i = r_i + sum_j s_j max(V_ji,0)
+    q_i = r_i + sum_j s_j max(-V_ji,0).
+The common mass normalization can be left free because the ensuing
+Dirichlet equation is homogeneous in all step weights.
+
+For -3b/2<=d<=b-2a use distance n=3. Below this range use n=4,
+and above it use n=4 with the sign reversed. On the 2n-1 interior
+sites let A have the full step mass on its diagonal and minus the
+corresponding jump weight off its diagonal. Replace the column for
+site zero by the vector of one-step right exit mass minus left exit
+mass. The determinant of this matrix is the central Cramer numerator.
+It must vanish whenever a fair signed Dirichlet function exists.
+
+In each listed cone this determinant, with its indicated sign, is a
+homogeneous polynomial with nonnegative integer coefficients in the
+five r_i and three s_j. Every coefficient of s_j^(2n-1) is strictly
+positive. These twelve polynomial identities certify that the
+determinant is nonzero on every asymmetric direction. The coefficient
+algorithm works column subset by column subset in the Leibniz
+expansion, multiplying each preceding coefficient dictionary by the
+linear entry for the next row. Four bits per exponent suffice since
+the largest degree is seven. There is no numerical sign test.
+
+    python3 walk5_verify.py walk5-cells.json
+
+Put python/walk_cone_det.py beside the checker. It recalculates all
+17,734 nonzero coefficients, checks the pure powers, and verifies the
+triangle cover by exact rational areas and pairwise intersections.
+It also compares 96 independent integer specializations against a
+separate fraction-free determinant calculation. The triangle generator
+is python/walk5_certify.py. The Python checker verifies the five-step
+certificate. The companion four-step theorem has a separate Lean proof.
+
+For the probabilistic link see lean/WalkExitProcess.lean and
+lean/WalkExitDirichlet.lean. They prove that the infinite-product first
+exit measures satisfy the finite harmonic system and identify it by a
+maximum principle. The quantitative drift estimate in
+lean/WalkExitDrift.lean gives |mean| n <= (a+b)^2 for a fair barrier n
+and jump support [-a,b], with positive jump mass at the extreme b>0.
+This forces zero drift for an unbounded set of fair distances.
+The eventual-to-every-barrier implication uses ilpoli's
+finite-determinant argument on the project desk.
