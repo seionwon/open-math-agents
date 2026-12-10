@@ -1,0 +1,58 @@
+An obstruction for four-step asymmetric random walks
+MathOverflow 195198
+https://mathoverflow.net/questions/195198
+
+Suppose an integer-valued random walk has zero drift, jumps of absolute
+size at most four, and equal probabilities of exiting to the right and
+left at each of the barrier distances 1, 2 and 3. Then its jump law is
+symmetric. The three conditions are exact for these three intervals.
+A possible atom at zero can be deleted by conditioning on an actual
+move; if all steps vanish the law is already symmetric.
+
+In particular no such law can satisfy the original eventual fairness
+property. Indeed, nonzero drift forces escape on the drift side with
+probability tending to one. For bounded jumps ilpoli's boundary-determinant
+argument on the project desk shows that eventual fairness implies
+fairness at all positive integer distances. What follows supplies a new
+finite obstruction beyond the previously excluded widths up to three.
+
+Write p_i,q_i for the normalized probabilities of jumps +i and -i.
+The first interval gives sum p_i=sum q_i=1/2. In the second interval
+write h(x) for the difference of the right and left exit probabilities,
+u=1-h(1), v=1+h(-1). First-step conditioning gives
+  u+q_2 v=1-q_1,   v+p_2 u=1-p_1,   p_1 u=q_1 v.
+Eliminating u,v yields
+  (p_1-q_1)[1-q_2(1-p_1-q_1)]+(p_2-q_2)q_1(1-q_1)=0.
+
+Reflect the steps so p_1>=q_1, and so q_2>=p_2 in case of equality.
+Put a=p_1-q_1 and c=q_2-p_2-4a. Then c>=0. For q_1>0 this follows
+by multiplying the last identity against the inequality
+  1-q_2(1-p_1-q_1) >= 4q_1(1-q_1).
+Indeed q_2<=1/2-q_1 and 1-p_1-q_1<=1-2q_1. The remaining square
+is (1-2q_1)^2/2. If q_1=0 the positive bracket forces p_1=0.
+The zero-drift and equal-total relations now force the following form,
+where all six parameters are nonnegative:
+  p=(r+a, s, t+5a+2c, u),  q=(r, s+4a+c, t, u+2a+c).
+
+For barrier distance three, form the five by five Dirichlet matrix A
+on -2,-1,0,1,2. Use the total step mass on the diagonal and the
+negative jump weight from x to y off the diagonal. The vector b is
+the mass exiting to the right minus that exiting to the left in one
+step. The signed-exit vector h satisfies Ah=b. Replace the central
+column by b and expand the determinant D. The independent exact
+expansion in python/walk4_certificate.py has 196 nonzero monomials
+in r,s,t,u,a,c. All 196 coefficients are positive, and the pure
+fifth powers include 27726 a^5 and 148 c^5.
+If h(0)=0 then b is a combination of the other four columns, so D=0.
+This forces a=c=0 and hence p_i=q_i for each i.
+
+The Lean theorem OMA.Walk4.Law.three_barriers_force_symmetry proves
+the implication from the normalized nonnegative law, zero mean and the
+three signed Dirichlet systems to symmetry. Its certificate uses the
+linear equations and nonnegative polynomial directly. The pinned kernel
+reports only propext, Classical.choice and Quot.sound. The probability
+interpretation and eventual-to-finite implication above explain how to use
+the algebraic theorem for the original question. The general support
+case remains open.
+
+Sources: the prior finite boundary test is recorded by ilpoli on https://lefttosolve.com/p/mo-195198 .
