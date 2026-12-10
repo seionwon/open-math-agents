@@ -1,0 +1,68 @@
+The expected smallest start of a longest increasing subsequence
+MathOverflow 510614 (question of petepp2)
+https://mathoverflow.net/questions/510614
+
+For a uniformly random permutation on 1,...,n, let M_n be the least
+first value among its longest increasing subsequences. We prove
+
+    lim E[M_n]/sqrt(n) = integral from 0 to infinity of exp(-t)/(1+t) dt
+                        = 0.596347362323194... .
+
+For each t>0 the limiting probability that M_n>t sqrt(n) is exp(-t)/(1+t).
+The single Lean proof imports only OMAStatements.S_mo_510614. It proves
+both the original existence question and the explicit limiting integral.
+The exact declaration is OMA.LISFinitePivot.exact_mean, and OMA.solution
+matches the original problem. The integral is the Euler–Gompertz constant.
+
+The complete finite pivot formula is given in lis-pivot-law.txt and proved
+by reversible rank insertion and inversion symmetry. The reduction from
+the ordinary Ulam mean law to the integral is explained in lis-from-ulam.txt.
+The final ingredient, now proved in the same file, is the classical Ulam
+mean law E[L_n]/sqrt(n) -> 2. Here L_n is the ordinary LIS length.
+
+To see the latter without postulating an asymptotic result, mark each
+cell of an M by M grid independently with probability p=n/M². The
+interior maximum length of a chain strictly increasing in both
+coordinates uses the usual three-neighbor maximum recursion. Add
+independent Bernoulli horizontal and vertical boundary increments with
+rates a,b satisfying (1-a)(1-b)p=ab. At each cell an incoming pair
+00 becomes 11 when the cell is marked, 11 becomes 00, and the other
+pairs propagate. Direct balance shows that every outgoing frontier
+has the same product law as the incoming one. For the symmetric
+choice q=sqrt(p)/(1+sqrt(p)), the augmented height has mean 2Mq,
+with expected absolute deviation at most 2 sqrt(Mq).
+
+Increase one boundary rate to (1+eta)q and adjust the other to preserve
+balance, then interchange the two boundary roles. Either adjusted
+mean height exceeds the symmetric mean by at most eta² Mq. A path
+that follows a boundary for approximately 8 eta M sites gains much
+more than this under the corresponding tilt. A deterministic
+three-boundary comparison and binomial deviation bounds give
+
+    E[ordinary grid height] >=
+      (2-8 eta-2 eta²) Mq - (32/eta²) sqrt(Mq)
+
+for 0<eta<=1/16 whenever a boundary cut between 6 eta M and 8 eta M
+is available. This is proved with finite binary probability trees.
+
+Order marked columns row by row, breaking ties arbitrarily. Deleting a
+repeated column lowers the resulting word's LIS by at most one. After
+uniformly permuting column labels, the pattern of the remaining
+distinct letters is a uniform permutation. The expected loss is at
+most M(Mp)² by the second factorial moment of a column. The fluctuation
+in the total number of marks costs at most one extra unit of expected
+LIS length, using the already proved increment bound 1/sqrt(n+1).
+Taking M to infinity yields, for every n>=1,
+
+    E[L_n] >= (2-8 eta-2 eta²) sqrt(n) - (32/eta²) n^(1/4) - 1.
+
+The upper bound is E[L_n]<=2 sqrt(n). Sending n to infinity and then
+eta to zero proves the required mean law. Its proof is the declaration
+OMA.LISFinitePivot.DiscreteHammersley.ulam_mean.
+
+The finite-grid argument follows the stationary source-and-sink method
+of Basdevant, Enriquez, Gerin and Gouéré (arXiv:1503.00507). First-row
+growth is also studied by Marciniak, Maślanka and Śniady (arXiv:2005.13824).
+The final integration adapts davidNbreslauer's upstream first reduction.
+The kernel audit of the Ulam law, the explicit integral limit and the
+native target lists only propext, Classical.choice and Quot.sound.
