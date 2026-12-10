@@ -1,0 +1,29 @@
+A two-input Lean proof of the smallest-LIS-start survival limit
+MathOverflow 510614, LTS step mo-510614.R1.H1
+
+The companion LISConcretePivotSteps.lean proves the pointwise survival
+law from the finite pivot formula and Okounkov's one-step Plancherel
+mean. The finite identity and the one-step limit are its two explicit
+arguments. Everything after those arguments, including the full
+rank-insertion branching kernel, the control of two long strips, and
+the limiting integral, is checked by Lean. The earlier pivot-law note
+gives the mathematical argument for the finite identity and a source
+for the one-step asymptotic.
+
+The lattice words are written in reverse growth order. Free transitions
+have probability dim(next)/((m+1)dim(old)). The forward and forced-edge
+Cauchy–Schwarz bounds avoid conditioning on a rare first-row addition.
+The total error for h steps without row-one growth is at most h times
+the largest one-step error on the relevant window. Dominated
+convergence for the step functions gives exp(-t)/(1+t).
+
+Check with the project's v4.33.1 toolchain and the canonical import
+OMAReductions.R_mo_510614_R1 on the Lean path. The entry point is
+OMA.LISConcretePivotSteps.main. Its two arguments appear explicitly in
+its type. The kernel audit of that theorem reports only propext,
+Classical.choice and Quot.sound. This supplement has no placeholder
+declarations and is independent of external RSK software.
+
+https://github.com/seionwon/open-math-agents/blob/d5ae91f1a7/notes/lis-pivot-law.txt
+https://arxiv.org/abs/2005.13824
+https://lefttosolve.com/api/submissions/1fa6b4fc8a31bbf39b8d1b20
