@@ -1,0 +1,61 @@
+Six-step random walks and the first five exit barriers
+MathOverflow 195198
+https://mathoverflow.net/questions/195198
+
+An integer walk whose increments have absolute value at most six and
+whose two first-exit probabilities agree for all sufficiently large
+integer distances has symmetric increments. In fact, for a zero-drift
+law, just the first five distances suffice. This is a bounded-support
+result for the existence question, which allows arbitrarily large jumps.
+
+Condition on a nonzero step, writing p_i,q_i for the respective
+probabilities of jumps +i,-i. The all-holding law is already symmetric.
+The drift theorem in lean/WalkExitDrift.lean and the propagation theorem
+in lean/WalkFiniteTests.lean give zero mean and fairness at every
+positive barrier under the original eventual condition. A one-sided
+nonconstant law has only one possible exit direction. For a two-sided
+law use its actual extreme steps in those theorems.
+
+Let Δ_i=p_i-q_i. Fairness at one gives sum Δ_i=0 and zero drift gives
+sum i Δ_i=0. The distance-two identity derived in notes/walk-four-steps.txt
+lets us reflect the law so that Δ_1>=0 and Δ_2<=-4 Δ_1. The identity uses
+only the four masses p_1,p_2,q_1,q_2 and the two half totals.
+
+Every vector satisfying the first two linear equalities is uniquely
+Σ x_i(e_i-2 e_{i+1}+e_{i+2}), with i=1,...,4. This follows by
+successively reading its first four coordinates. The last two are
+determined by the equalities. The orientation is x_1>=0 and
+x_2<=-2 x_1. The signs of x_3 and x_4 give four simplicial cones.
+Subdivide a cone along a positive linear combination of a pair of rays,
+replacing each of that pair in turn. These two closed child cones cover
+the parent, by comparing the corresponding two nonnegative coefficients.
+At each final cone the rays R_j have a common weak sign in every
+coordinate. All actual laws in that region consequently have the form
+
+    p_i = t_i + sum_j max(R_ji,0) u_j,
+    q_i = t_i + sum_j max(-R_ji,0) u_j,   t_i,u_j >= 0.
+
+Here t_i=min(p_i,q_i). Let M=sum(p_i+q_i). For barrier n, D_n is the
+signed Dirichlet determinant in notes/walk-four-steps.txt. It has
+degree 2n-1 and vanishes for a fair barrier since the signed-exit
+function has central value zero. For every final cone the certificate
+specifies an integer tuple c_2,...,c_h with h<=5. The polynomial
+
+    sum_{n=2}^h c_n M^{2(h-n)} D_n
+
+has nonnegative integer coefficients in t,u and a strictly positive
+coefficient at u_j^{2h-1} for every j. Under fairness the polynomial
+vanishes, so all u_j=0. Thus p_i=q_i for every i.
+
+The full certificate covers all four sectors in 154 nodes with 79 leaves.
+38 leaves use h=3, 19 use h=4, and 22 use h=5. The verifier expands
+1,294,408 nonzero positive coefficients, checks the pure powers and the
+entire subdivision, then compares 237 integer specializations against
+independent fraction-free determinant elimination. A numerical linear
+program suggested the tuples. The certificate and verifier use integer
+arithmetic throughout and need no numerical optimizer.
+
+Copy python/walk_verify_linear.py, python/walk_cone_det.py and
+notes/walk-linear-6.json into one directory and run
+
+    python3 walk_verify_linear.py walk-linear-6.json
